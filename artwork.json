@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:18:09.296Z",
+ "updated": "2026-12-06T22:28:51.772Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -360,5 +360,119 @@
    "l": "https://music.apple.com/jp/album/%E5%BE%AE%E7%AC%91%E3%81%BF%E3%81%AE%E7%88%86%E5%BC%BE-cover/6812149720?i=6812149721&uo=4"
   },
   "ハレ晴レユカイ": null
+ },
+ "notFound": {
+  "ないものねだり": [
+   "ないものねだり / KANA-BOON",
+   "ないものねだり / 乃木坂46",
+   "ないものねだり / GO!GO!7188",
+   "ないものねだり (Cover ver.) / Rino Watanabe",
+   "ないものねだり (Cover) / ノートンビート",
+   "(MyGO!!!!! 전체 목록 140개 확인)"
+  ],
+  "青春コンプレックス": [
+   "青春コンプレックス / 結束バンド",
+   "青春コンプレックス / Bow",
+   "青春コンプレックス / GakuChannel",
+   "青春コンプレックス / Okea",
+   "青春コンプレックス / 雑音のない世界",
+   "(MyGO!!!!! 전체 목록 140개 확인)"
+  ],
+  "シャルル": [
+   "シャルル (Cover) / J-POP CHANNEL PROJECT",
+   "シャルル (Cover) / CocoTsuki",
+   "シャルル (Cover Ver.) / Rino Watanabe",
+   "シャルル (Cover ver.) / 平間美賀",
+   "シャルル / 96猫",
+   "(MyGO!!!!! 전체 목록 140개 확인)"
+  ],
+  "ホワイトノイズ": [
+   "ホワイトノイズ (Cover) / オルゴール・ポップスメドレー",
+   "ホワイトノイズ / Official髭男dism",
+   "ホワイトノイズ / ラグジュアリー オルゴール",
+   "ホワイトノイズ / SIX LOUNGE",
+   "ホワイトノイズ (Cover) / Smile Piano",
+   "(MyGO!!!!! 전체 목록 140개 확인)"
+  ],
+  "空に歌えば": [
+   "空に歌えば / amazarashi",
+   "空に歌えば / 緑黄色社会",
+   "空に歌えば / Nothingman",
+   "空に歌えば / リラクシュ",
+   "空に歌えば(TV edit.) / amazarashi",
+   "(MyGO!!!!! 전체 목록 140개 확인)"
+  ],
+  "残酷な天使のテーゼ": [
+   "残酷な天使のテーゼ (Cover) / Photon Maiden",
+   "残酷な天使のテーゼ (Cover) / SALTY DOG",
+   "残酷な天使のテーゼ / 高橋洋子",
+   "残酷な天使のテーゼ (Cover) / 朝倉さや",
+   "残酷な天使のテーゼ / 中川 翔子",
+   "(Ave Mujica 전체 목록 98개 확인)"
+  ],
+  "ファタール": [
+   "ファタール (Cover) / Roselia",
+   "ファタール (Cover) / 彷徨 鈴",
+   "ファタール (Cover) / Party DJ's",
+   "ファタール (Cover) / オルゴール・ポップスメドレー",
+   "ファタール (Cover Ver.) [Mixed] / minamo",
+   "(Ave Mujica 전체 목록 98개 확인)"
+  ],
+  "怪物": [
+   "怪物 (Cover) / Poppin'Party",
+   "怪物 (Cover) / Relax Lab",
+   "怪物 (Cover) / Abyssmare",
+   "怪物 (Cover) / Unvision",
+   "怪物 (Cover) / ムギタロー",
+   "(Ave Mujica 전체 목록 98개 확인)"
+  ],
+  "UNDEAD": [
+   "UNDEAD (Cover) / 凪乃ましろ",
+   "UNDEAD (Cover) / オルゴール・ポップスメドレー",
+   "UNDEAD / YOASOBI",
+   "UNDEAD / SUNGHANBIN",
+   "UNDEAD / 麻婆豆腐",
+   "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
+  ],
+  "六兆年と一夜物語": [
+   "六兆年と一夜物語 / まふまふ",
+   "六兆年と一夜物語 (カバー) / FM STAR",
+   "六兆年と一夜物語 / ぐるたみん",
+   "六兆年と一夜物語 (Cover) / Roselia",
+   "六兆年と一夜物語 / 鈴華ゆう子with和楽器バンド",
+   "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
+  ],
+  "ちゅ、多様性。": [
+   "ちゅ、多様性。 (Cover) / Poppin'Party",
+   "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
+   "ちゅ、多様性 (Cover) / 松チョコ",
+   "ちゅ、多様性。 (Cover) / Party DJ's",
+   "ちゅ、多様性。 / コロムビア・オーケストラ",
+   "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
+  ],
+  "ロウワー": [
+   "ロウワー (Cover) / オルゴール・ポップスメドレー",
+   "ロウワー / ぬゆり",
+   "ロウワー (feat. 重音テト) [Cover] / タカオカミズキ",
+   "ロウワー (feat. 青❘Sei) [ピャーノー・ボーカル・カバー] / Project Epsilon",
+   "ロウワー (feat. 宵崎奏, 朝比奈まふゆ, 東雲絵名, 暁山瑞希 & MEIKO) / 25時、ナイトコードで。",
+   "(millsage 전체 목록 21개 확인)"
+  ],
+  "Pretender": [
+   "PRETENDER (Cover) / Relax Lab",
+   "Pretender (Cover) / Peaky P-key",
+   "Pretender (Cover ver.) / acane",
+   "Pretender (Cover) / J-POP CHANNEL PROJECT",
+   "Pretender (Cover) / オルゴール・ポップスメドレー",
+   "(millsage 전체 목록 21개 확인)"
+  ],
+  "ハレ晴レユカイ": [
+   "ハレ晴レユカイ (Cover) / ストロボサイダー",
+   "ハレ晴レユカイ / Ayasa",
+   "ハレ晴レユカイ(カバー) / 下川みくに",
+   "ハレ晴レユカイ / 平野 綾, 茅原実里 & 後藤邑子",
+   "ハレ晴レユカイ / アーリャ(CV:上坂すみれ)",
+   "(一家Dumb Rock! 전체 목록 21개 확인)"
+  ]
  }
 }
