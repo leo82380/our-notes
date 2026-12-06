@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tab[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tab{gap:6px}.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:600px){
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tab{flex-direction:column;gap:3px;min-height:54px;padding:0 2px;border:0;background:transparent;font-size:11.5px;color:var(--mute)}
 .tab[aria-current=page]{background:transparent;color:var(--ink)}.tab[aria-current=page] svg{stroke:var(--pink)}
 body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
@@ -52,7 +52,7 @@ body.viewing .tools{top:58px}
 @media(max-width:600px){body.viewing .tools{top:96px}}
 </style>
 <div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
-<nav class="nav" aria-label="메뉴"><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>성과 입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>정확도 계산</span></a></nav>
+<nav class="nav" aria-label="메뉴"><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span>체감 서열</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>성과 입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>정확도 계산</span></a></nav>
 
 <style>
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:14px}
@@ -163,7 +163,7 @@ h1{font:900 clamp(30px,5vw,46px)/1.05 "Noto Sans KR",sans-serif;margin:0;text-wr
 <header>
   <div>
     <h1>아워노트 서열표</h1>
-    <p class="sub hsub">전 100곡 · 4개 난이도를 레벨별로 보고, 곡을 눌러 클리어 · FC · AP를 기록하세요. "체감 서열"을 고르고 곡을 누르면 같은 레벨 안에서 상 · 중 · 하를 매길 수 있어요. 기록은 이 브라우저에 저장돼요.</p>
+    <p class="sub hsub">전 100곡 · 4개 난이도를 레벨별로 보고, 곡을 눌러 클리어 · FC · AP를 기록하세요. 같은 레벨 안의 상 · 중 · 하는 "체감 서열" 탭에서 매겨요. 기록은 이 브라우저에 저장돼요.</p>
   </div>
   <div class="stats" aria-live="polite">
     <h2 id="sTitle">EXPERT 달성 현황</h2>
@@ -187,7 +187,7 @@ h1{font:900 clamp(30px,5vw,46px)/1.05 "Noto Sans KR",sans-serif;margin:0;text-wr
 select.pill{padding-right:8px}
 @media(max-width:600px){
 .tools .band,.inTools{gap:8px}
-#brush,#iBrush{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%}
+#brush,#iBrush{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}
 #iBrush{grid-template-columns:repeat(5,minmax(0,1fr))}
 #brush>span,#iBrush>span{grid-column:1/-1;font-size:12px;margin:0 0 -2px 2px}
 #brush .pill,#iBrush .pill{min-height:42px;padding:0 2px;border-radius:10px;font-size:13px;white-space:nowrap}
@@ -229,7 +229,6 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
       <button class="pill b-fc" data-b="2" aria-pressed="false">FC</button>
       <button class="pill b-ap" data-b="3" aria-pressed="false">AP</button>
       <button class="pill" data-b="0" aria-pressed="false">지우기</button>
-      <button class="pill b-feel" data-b="feel" aria-pressed="false" aria-label="체감 서열"><span class="lgT">체감 서열</span><span class="smT">체감</span></button>
     </div>
     <details class="flt" id="tFlt" open><summary><span>필터 · 정렬 · 저장</span><small id="fltSum"></small></summary><div class="fltIn">
     <div class="grp" id="bands"><span>밴드</span></div>
@@ -307,7 +306,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
 </style>
 <div class="band">
   <div class="board" id="board"></div>
-  <p class="sub" style="font-size:13px">곡 목록과 레벨은 일본판 공략 위키(SPICA, appmedia) 기준 100곡이고, 12월 4일 추가곡과 이벤트곡 「反照は背理」까지 반영했어요. 같은 레벨 안의 순서는 정렬에서 바꿀 수 있고, "체감 서열순"을 고르면 직접 매긴 상 · 중 · 하 순서로 보여요.</p>
+  <p class="sub" style="font-size:13px">곡 목록과 레벨은 일본판 공략 위키(SPICA, appmedia) 기준 100곡이고, 12월 4일 추가곡과 이벤트곡 「反照は背理」까지 반영했어요. 같은 레벨 안의 순서는 정렬에서 바꿀 수 있고, "체감 서열순"을 고르면 체감 서열 탭에서 매긴 상 · 중 · 하 순서로 보여요.</p>
 </div>
 
 <style>
@@ -363,6 +362,52 @@ html{overflow-x:hidden}.box{overflow:hidden}
   </div>
 </div>
 </div>
+
+<style>
+.fTools{display:grid;gap:8px;margin:14px 0 12px}
+.fTools .diffs{margin:0}
+.fOpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.fOpt select,.fOpt .pill{width:100%;min-width:0}
+.fRow{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fRow+.fRow{margin-top:10px}
+.fHead{display:flex;align-items:baseline;gap:10px;padding:8px 14px;background:var(--d);color:#fff}
+.fHead b{font:800 22px/1 "M PLUS Rounded 1c",sans-serif}.fHead small{font-size:13px;opacity:.9}
+.lane{display:grid;grid-template-columns:58px minmax(0,1fr);border-top:1px solid var(--line)}
+.fHead+.lane{border-top:0}
+.lane>span{display:grid;place-items:center;font:800 15px/1 "Noto Sans KR",sans-serif;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent)}
+.lane[data-f="0"]>span{font-size:12px}
+.lane>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:52px;align-items:center}
+.lane .none{font-size:12px;color:var(--mute);padding-left:4px}
+.fs{display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 10px 4px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font:500 13px/1.25 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;text-align:left;max-width:100%}
+.fs .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-left:4px}
+.fs img{flex:none;width:28px;height:28px;border-radius:6px;object-fit:cover}
+.fs[aria-pressed=true]{border-color:#8a5cf6;box-shadow:0 0 0 3px color-mix(in srgb,#8a5cf6 35%,transparent)}
+.fPick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;width:min(560px,calc(100% - 16px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;gap:8px}
+.fPick[hidden]{display:none}
+#feelView{padding-bottom:150px}
+.fPick p{margin:0;display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.fPick p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;padding-left:4px}
+.fPick p button{flex:none;border:0;background:transparent;color:var(--mute);font-size:22px;min-width:40px;min-height:32px}
+.fPick .act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fPick .act button{min-height:46px;border-radius:12px;border:2px solid var(--lc);background:transparent;color:var(--lc);font-weight:800;font-size:15px}
+.fPick .act button[aria-pressed=true]{background:var(--lc);color:#fff}
+@media(max-width:600px){.fPick{bottom:calc(74px + env(safe-area-inset-bottom))}.lane{grid-template-columns:44px minmax(0,1fr)}.lane>div{padding:6px;gap:5px}.fs{font-size:12.5px;min-height:36px}}
+</style>
+<div id="feelView" class="band" hidden>
+  <h1>체감 서열</h1>
+  <p class="sub hsub">같은 레벨 안에서 어렵게 느낀 곡은 상, 쉬운 곡은 하로 나눠요. 곡을 누르고 아래에서 상 · 중 · 하를 고르면 그 칸으로 옮겨져요. 다 나누면 이미지로 저장해서 공유할 수 있어요.</p>
+  <div class="fTools">
+    <div class="diffs" id="fDiffs" role="group" aria-label="난이도"></div>
+    <div class="fOpt">
+      <select id="fBand" class="pill" aria-label="밴드"></select>
+      <select id="fLv" class="pill" aria-label="레벨"></select>
+      <select id="fKind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option></select>
+      <button class="pill" id="expFeel">이미지로 저장</button>
+    </div>
+  </div>
+  <div id="fBoard"></div>
+</div>
+<div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickA"></div></div>
 
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:start}
@@ -612,12 +657,11 @@ const LBL=["미기록","클리어","FC","AP"];
 function setRec(n,di,v){const id=n+"|"+di;if(v)st.rec[id]=v;else delete st.rec[id];
   if(cascade&&v>=2)for(let k=0;k<di;k++){const j=n+"|"+k;if((st.rec[j]||0)<v)st.rec[j]=v}}
 let tt;function toast(m){$("toastT").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4000)}
-function undo(){if(!hist.length)return false;st=JSON.parse(hist.pop());save();render();iRender();if(!$("chartView").hidden){profile();charts()}return true}
+function undo(){if(!hist.length)return false;st=JSON.parse(hist.pop());save();render();iRender();fRender();if(!$("chartView").hidden){profile();charts()}return true}
 $("toastU").addEventListener("click",()=>{undo();$("toast").hidden=true});
 $("board").addEventListener("click",e=>{
   const lb=e.target.closest(".lvbtn");if(lb){openSheet(+lb.dataset.lv);return}
   const b=e.target.closest(".song");if(!b)return;const id=b.dataset.id,cur=st.rec[id]||0,n=id.slice(0,id.lastIndexOf("|"));
-  if(brush==="feel"){hist.push(JSON.stringify(st));const nf=(FL(id)+1)%4;if(nf)st.feel[id]=nf;else delete st.feel[id];save();render();toast(`${n} ${DIFFS[d][0]} 체감 → ${nf?FEEL[nf]:"미분류"}`);return}
   hist.push(JSON.stringify(st));const nv=brush==="cycle"?(cur+1)%4:+brush;setRec(n,d,nv);save();render();toast(`${n} ${DIFFS[d][0]} → ${LBL[nv]}`)});
 
 /* ---- 레벨 일괄 입력 ---- */
@@ -967,7 +1011,7 @@ function pick(s,rs){const t=norm(s.n),a=norm(ARTIST[s.b]);let best=null,bs=0;
   for(const r of rs){const tn=norm(r.trackName),an=norm(r.artistName);if(!t||!tn)continue;let v=(tn===t?4:(tn.startsWith(t)||t.startsWith(tn))?3:(tn.includes(t)||t.includes(tn))?2:0)+(an.includes(a)||a.includes(an)?3:0);if(v>bs){bs=v;best=r}}
   return bs>=5?best:null}
 const artQ=[];let artBusy=false,paintT;
-const artPaint=()=>{clearTimeout(paintT);paintT=setTimeout(()=>{render();iRender();artStat()},400)};
+const artPaint=()=>{clearTimeout(paintT);paintT=setTimeout(()=>{render();iRender();fRender();artStat()},400)};
 function artStat(){if(!ART_OK){$("artStat").textContent="Claude 페이지에서는 외부 이미지가 막혀 있어서 재킷을 쓸 수 없어요. GitHub Pages 같은 곳에 올리면 켜져요.";return}
   const songs=all(),got=songs.filter(s=>art[s.n]?.u).length;
   const miss=songs.length-got;$("artLoad").disabled=!artOn||artBusy;$("artLoad").textContent=artBusy?"불러오는 중…":"재킷 불러오기";
@@ -1037,7 +1081,7 @@ function unpackShare(code){
 }
 const shareUrl=()=>{const h=location.hostname,inFrame=/claudeusercontent|frame\.|localhost$/.test(h)||location.protocol==="blob:";
   return (inFrame?ART_URL:location.origin+location.pathname)+"#"+packShare()};
-const refreshAll=()=>{render();iRender();calc();if(!$("chartView").hidden){profile();charts()}};
+const refreshAll=()=>{render();iRender();fRender();calc();if(!$("chartView").hidden){profile();charts()}};
 function enterView(data){mine=st;st=data;view=true;document.body.classList.add("viewing");
   $("vbarT").textContent=`${data.profile.name||"이름 없음"}님의 공유 기록을 보고 있어요 · 볼 수만 있어요`;$("vbar").hidden=false;
   for(const id of["pName","pRank","pId"])$(id).readOnly=true;refreshAll()}
@@ -1065,12 +1109,85 @@ const mq=window.matchMedia?matchMedia("(max-width:600px)"):{matches:false};
 const fitFlt=()=>{for(const id of["tFlt","iFlt"])$(id).open=!mq.matches};
 fitFlt();mq.addEventListener?.("change",fitFlt);
 
+/* ---- 체감 서열 탭 ---- */
+const FCOL=["#8b8794","#e5364b","#d97a00","#2f9a42"],FORD=[1,2,3,0];
+let fBand="all",fLv="all",fKind="all",fSel="";
+$("fDiffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
+$("fBand").innerHTML=`<option value="all">전체 밴드</option>`+Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
+const fSongs=()=>all().filter(s=>(fBand==="all"||s.b===fBand)&&kindOk(s,fKind));
+function fRender(){
+  if($("feelView").hidden)return;
+  document.documentElement.style.setProperty("--d",DIFFS[d][1]);
+  $("fDiffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===d));
+  const sg=fSongs(),lvAll=[...new Set(sg.map(s=>s.L[d]))].sort((a,b)=>b-a);
+  if(fLv!=="all"&&!lvAll.includes(+fLv))fLv="all";
+  $("fLv").innerHTML=`<option value="all">모든 레벨</option>`+lvAll.map(l=>`<option value="${l}">레벨 ${l}</option>`).join("");$("fLv").value=fLv;
+  const lvs=fLv==="all"?lvAll:[+fLv],bi=Object.keys(BANDS);
+  $("fBoard").innerHTML=lvs.length?lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
+    const done=g.filter(s=>FL(s.n+"|"+d)).length;
+    return `<section class="fRow"><div class="fHead"><b>${l}</b><small>${done}/${g.length}곡 분류</small></div>${FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);
+      if(!f&&!gs.length)return"";
+      return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"미분류"}</span><div>${gs.length?gs.map(s=>{const id=s.n+"|"+d,a=artU(s);
+        return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(s.n)}</button>`}).join(""):`<span class="none">없음</span>`}</div></div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+}
+function fPickShow(){const id=fSel;if(!id){$("fPick").hidden=true;return}
+  const n=id.slice(0,id.lastIndexOf("|")),cur=FL(id);
+  $("fPickT").textContent=`${n} · ${DIFFS[d][0]} ${all().find(s=>s.n===n)?.L[d]??""}`;
+  $("fPickA").innerHTML=FORD.map(f=>`<button data-f="${f}" style="--lc:${FCOL[f]}" aria-pressed="${f===cur}">${f?FEEL[f]:"미분류"}</button>`).join("");
+  $("fPick").hidden=false;$("toast").hidden=true;
+  const ch=$("fBoard").querySelector('.fs[aria-pressed="true"]'),pk=$("fPick").getBoundingClientRect();
+  if(ch){const r=ch.getBoundingClientRect();if(r.bottom>pk.top-8)scrollBy({top:r.bottom-pk.top+16,behavior:"smooth"})}}
+$("fBoard").addEventListener("click",e=>{const b=e.target.closest(".fs");if(!b)return;fSel=fSel===b.dataset.id?"":b.dataset.id;fRender();fPickShow()});
+$("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!fSel)return;const f=+b.dataset.f,id=fSel;
+  if(FL(id)!==f){hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}
+  fSel="";fRender();$("fPick").hidden=true;toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)});
+$("fPickX").addEventListener("click",()=>{fSel="";fRender();$("fPick").hidden=true});
+$("fDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;d=+b.dataset.d;try{localStorage.setItem(KEY+"-d",d)}catch(x){}fSel="";$("fPick").hidden=true;fRender()});
+$("fBand").addEventListener("change",e=>{fBand=e.target.value;fRender()});
+$("fLv").addEventListener("change",e=>{fLv=e.target.value;fRender()});
+$("fKind").addEventListener("change",e=>{fKind=e.target.value;fRender()});
+function drawFeel(){
+  const sg=fSongs(),lvAll=[...new Set(sg.map(s=>s.L[d]))].sort((a,b)=>b-a),lvs=fLv==="all"?lvAll:[+fLv],bi=Object.keys(BANDS);
+  const m=document.createElement("canvas").getContext("2d");m.font=font(22);
+  const LBW=70,LX=PD+84+LBW+14,LW=W-PD-LX-14,CH=46,GAP=8;
+  const blocks=lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
+    const lanes=FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);if(!f&&!gs.length)return null;let x=0,y=0;
+      const chips=gs.map(s=>{const w=Math.min(LW,m.measureText(s.n).width+44);if(x&&x+w>LW){x=0;y+=CH+GAP}const p={s,x,y,w};x+=w+GAP;return p});
+      return{f,chips,h:y+CH+20}}).filter(Boolean);
+    return{l,g,lanes,h:lanes.reduce((a,b)=>a+b.h,0)}});
+  const top=180,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  c.fillStyle=X.bg;c.fillRect(0,0,W,H);
+  c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 체감 서열표",PD,84);
+  c.fillStyle=DIFFS[d][1];rrect(c,PD,108,168,44,12);c.fill();c.fillStyle="#fff";c.font=font(22,800);c.fillText(DIFFS[d][0],PD+20,138);
+  const cnt=sg.filter(s=>lvs.includes(s.L[d])),done=cnt.filter(s=>FL(s.n+"|"+d)).length;
+  c.fillStyle=X.mute;c.font=font(22);c.fillText(`${done}/${cnt.length}곡 분류${fBand!=="all"?" · "+BANDS[fBand][0]:""} · 같은 레벨 안 상대 난이도`,PD+188,138);
+  let y=top;
+  blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();
+    c.fillStyle=DIFFS[d][1];rrect(c,PD,y,84,b.h,16);c.fill();c.fillRect(PD+60,y,24,b.h);
+    c.fillStyle="#fff";c.textAlign="center";c.font=font(36,800);c.fillText(b.l,PD+42,y+b.h/2+12);c.textAlign="left";
+    let ly=y;b.lanes.forEach((ln,i)=>{
+      if(i){c.fillStyle=X.line;c.fillRect(PD+84,ly-1,W-PD*2-84,2)}
+      const col=FCOL[ln.f];c.fillStyle=col;c.globalAlpha=.16;c.fillRect(PD+84,ly,LBW,ln.h);c.globalAlpha=1;
+      c.fillStyle=col;c.textAlign="center";c.font=font(ln.f?26:18,800);c.fillText(ln.f?FEEL[ln.f]:"미분류",PD+84+LBW/2,ly+ln.h/2+(ln.f?9:6));c.textAlign="left";
+      if(!ln.chips.length){c.fillStyle=X.mute;c.font=font(18);c.fillText("없음",LX,ly+ln.h/2+6)}
+      ln.chips.forEach(p=>{const cx=LX+p.x,cy=ly+10+p.y;c.fillStyle=X.bg;rrect(c,cx,cy,p.w,CH,12);c.fill();c.strokeStyle=ln.f?col:X.line;c.lineWidth=2;c.stroke();
+        c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill();
+        c.save();c.beginPath();c.rect(cx,cy,p.w-10,CH);c.clip();c.fillStyle=X.ink;c.font=font(22);c.fillText(p.s.n,cx+32,cy+CH/2+8);c.restore()});
+      ly+=ln.h});
+    y+=b.h+14});
+  c.fillStyle=X.mute;c.font=font(18);c.fillText(`${P().name||""}${P().name?" · ":""}${stamp()} · 비공식 팬 도구`,PD,H-24);
+  return cv;
+}
+$("expFeel").addEventListener("click",()=>exportImg(drawFeel,`아워노트 체감 서열표 ${DIFFS[d][0]} ${stamp()}.png`));
+
 /* ---- 화면 전환 ---- */
-function route(){const h=location.hash.slice(1),v=["calc","chart","input"].includes(h)?h:"tier";
+function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel"].includes(h)?h:"tier";
+  $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
   $("calcView").hidden=v!=="calc";$("chartView").hidden=v!=="chart";$("tierView").hidden=v!=="tier";$("inputView").hidden=v!=="input";$("sheet").hidden=true;
   if(v==="input")iRender();
-  for(const[t,k]of[["tTier","tier"],["tInput","input"],["tChart","chart"],["tCalc","calc"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
-  if(v==="chart"){profile();charts()}if(v==="tier")render()}
+  for(const[t,k]of[["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
+  if(v==="chart"){profile();charts()}if(v==="tier")render();if(v==="feel")fRender()}
 window.addEventListener("hashchange",()=>{tryShareHash();route()});tryShareHash();route();
 }
 </script>
