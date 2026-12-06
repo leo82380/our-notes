@@ -122,6 +122,7 @@ body.viewing .tools{top:58px}
     </div></div>
     <div class="pr"><span>Player ID</span><input id="pId" inputmode="numeric" placeholder="ID 입력" aria-label="플레이어 ID" maxlength="24"></div>
     <div class="pr"><span>Last updated</span><output id="pUpd">-</output></div>
+    <div class="pr"><span>Player R <small style="color:var(--mute);font-size:12px">베스트 30곡 · 비공식</small></span><output id="pR" style="color:var(--ink);font-weight:800;font-size:20px">0</output></div>
     <table class="sum" aria-label="난이도별 달성 수">
       <thead><tr><th></th><th><span class="dp" style="--c:#2f8fe0">easy</span></th><th><span class="dp" style="--c:#3aa84a">normal</span></th><th><span class="dp" style="--c:#f08a00">hard</span></th><th><span class="dp" style="--c:#e5364b">expert</span></th></tr></thead>
       <tbody id="sumB"></tbody>
@@ -743,6 +744,7 @@ function profile(){
   for(const[k,id]of[["name","pName"],["rank","pRank"],["id","pId"]])if(document.activeElement!==$(id))$(id).value=p[k]||"";
   $("pAva").style.backgroundImage=p.ava?`url("${p.ava}")`:"";$("pAva").textContent=p.ava?"":"사진";
   if(st.updated){const t=new Date(st.updated),z=x=>String(x).padStart(2,"0");$("pUpd").textContent=`${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}`}else $("pUpd").textContent="-";
+  $("pR").textContent=playerR();
   const songs=all(),row=(min)=>DIFFS.map((_,di)=>`<td>${songs.filter(s=>(st.rec[s.n+"|"+di]||0)>=min).length}</td>`).join("");
   $("sumB").innerHTML=`<tr><th><span class="bd p" title="ALL PERFECT">P</span></th>${row(3)}</tr><tr><th><span class="bd f" title="FULL COMBO (AP 포함)">F</span></th>${row(2)}</tr><tr><th><span class="bd c" title="CLEAR (FC·AP 포함)">C</span></th>${row(1)}</tr>`;
   $("sumF").innerHTML=`<tr><th>All</th>${DIFFS.map(()=>`<td>${songs.length}</td>`).join("")}</tr>`;
@@ -827,28 +829,102 @@ function drawTier(){
   return cv;
 }
 
+/* 레이팅(비공식): 레벨 × 배율 (클리어 5, FC 7.5, AP 8), 상위 30개 합계 */
+const RMUL=[0,5,7.5,8],BEST_N=30;
+function bestList(){const out=[];for(const s of all())for(let k=0;k<4;k++){const v=st.rec[s.n+"|"+k]||0;if(v)out.push({s,k,v,lv:s.L[k],pt:Math.round(s.L[k]*RMUL[v])})}
+  return out.sort((a,b)=>b.pt-a.pt||b.lv-a.lv||b.v-a.v||a.k-b.k)}
+const playerR=()=>bestList().slice(0,BEST_N).reduce((a,b)=>a+b.pt,0);
+const loadImg=(src,cors)=>new Promise(r=>{if(!src)return r(null);const i=new Image();if(cors)i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";
+  const t=setTimeout(()=>r(null),6000);i.onload=()=>{clearTimeout(t);r(i)};i.onerror=()=>{clearTimeout(t);r(null)};i.src=src});
+const clip=(c,t,w)=>{t=String(t);if(c.measureText(t).width<=w)return t;while(t.length&&c.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
+
 async function drawProfile(){
-  const songs=all(),p=P(),cv=document.createElement("canvas"),CH2=290,H=624+4*(CH2+20)+30;
-  cv.width=W;cv.height=H;const c=cv.getContext("2d");c.fillStyle=X.bg;c.fillRect(0,0,W,H);
-  c.fillStyle=X.card;rrect(c,PD,PD,W-PD*2,540,20);c.fill();
-  const ax=PD+80,ay=PD+80;c.save();c.beginPath();c.arc(ax,ay,52,0,7);c.clip();c.fillStyle=X.line;c.fillRect(ax-52,ay-52,104,104);
-  if(p.ava){await new Promise(r=>{const i=new Image();i.onload=()=>{c.drawImage(i,ax-52,ay-52,104,104);r()};i.onerror=r;i.src=p.ava})}c.restore();
-  c.fillStyle=X.ink;c.font=font(40,900);c.fillText(p.name||"닉네임",ax+76,ay+14);
-  c.textAlign="right";c.fillStyle=X.mute;c.font=font(20);c.fillText("Rank",W-PD-28,ay-18);c.fillStyle=X.ink;c.font=font(40,800);c.fillText(p.rank||"0",W-PD-28,ay+28);
-  const row=(y,k,v)=>{c.fillStyle=X.line;c.fillRect(PD,y,W-PD*2,2);c.textAlign="left";c.fillStyle=X.ink;c.font=font(24);c.fillText(k,PD+28,y+46);c.textAlign="right";c.fillStyle=X.mute;c.fillText(v,W-PD-28,y+46)};
-  row(PD+160,"Player ID",p.id||"-");row(PD+230,"Last updated",$("pUpd").textContent);
-  const cw=(W-PD*2-130)/4,ty=PD+350;
-  DIFFS.forEach(([n,col],i)=>{const x=PD+130+cw*i+cw/2;c.fillStyle=col;rrect(c,x-60,ty-26,120,36,18);c.fill();c.fillStyle="#fff";c.textAlign="center";c.font=font(18,800);c.fillText(n.toLowerCase(),x,ty-2)});
-  [["P",3,X.ap],["F",2,X.fc],["C",1,X.cl]].forEach(([t,min,col],r)=>{const y=ty+56+r*46;c.fillStyle=X.line;c.fillRect(PD+20,y-32,W-PD*2-40,1);c.font=font(22,800);c.textAlign="center";c.fillStyle=col;c.font=font(22,800);c.fillText(t,PD+70,y);
-    DIFFS.forEach((_,i)=>{c.fillStyle=X.ink;c.fillText(songs.filter(s=>(st.rec[s.n+"|"+i]||0)>=min).length+" / "+songs.length,PD+130+cw*i+cw/2,y)})});
-  let y=PD+540+44;c.textAlign="left";legend(c,y);y+=28;
-  DIFFS.forEach(([n,col],di)=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,CH2,18);c.fill();c.fillStyle=col;c.font=font(24,800);c.fillText(n,PD+20,y+38);
-    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b),bw=(W-PD*2-40)/lvs.length,bh=CH2-140;
-    lvs.forEach((l,i)=>{const g=songs.filter(s=>s.L[di]===l),k=[0,0,0,0];g.forEach(s=>k[st.rec[s.n+"|"+di]||0]++);
-      const x=PD+20+i*bw+4,w=bw-8,base=y+86+bh;c.fillStyle=X.line;c.fillRect(x,base-bh,w,bh);let yy=base;
-      [[1,X.cl],[2,X.fc],[3,X.ap]].forEach(([s,cc])=>{const hh=k[s]/g.length*bh;c.fillStyle=cc;c.fillRect(x,yy-hh,w,hh);yy-=hh});
-      c.textAlign="center";c.fillStyle=X.ink;c.font=font(18,800);c.fillText(l,x+w/2,base+26);c.fillStyle=X.mute;c.font=font(13);c.fillText(`${k[1]+k[2]+k[3]}/${g.length}`,x+w/2,base-bh-8)});
-    c.textAlign="left";y+=CH2+20});
+  const songs=all(),p=P(),best=bestList().slice(0,BEST_N);
+  const CW=780,FW=CW*2,G={bg:"#141317",card:"#1f1e24",line:"#34323b",ink:"#f1eef5",mute:"#a8a3b1"};
+  const STC=["",X.cl,X.fc,X.ap],STL=["","C","F","P"];
+  // 오른쪽 베스트 격자: 3열 × 10행
+  const CELL_W=CW/3,CELL_H=184,ROWS=Math.ceil(BEST_N/3);
+  // 왼쪽 높이 계산
+  const HEAD=128,ROW=88,GAP=22,TABLE=4*ROW+76,PR=96,CHART=248;
+  const leftH=HEAD+ROW*2+GAP+TABLE+GAP+PR+GAP+60+4*CHART+20;
+  const H=Math.max(leftH,ROWS*CELL_H)+56;
+  const cv=document.createElement("canvas");cv.width=FW;cv.height=H;const c=cv.getContext("2d");
+  c.fillStyle=G.card;c.fillRect(0,0,FW,H);
+  const hline=(x,y,w)=>{c.fillStyle=G.line;c.fillRect(x,y,w,2)};
+  const band=(y,h)=>{c.fillStyle=G.bg;c.fillRect(0,y,CW,h);hline(0,y,CW);hline(0,y+h-2,CW)};
+  c.textBaseline="alphabetic";
+  // ---- 프로필 머리
+  const ava=p.ava?await loadImg(p.ava,false):null;
+  c.save();c.beginPath();c.arc(72,64,44,0,7);c.clip();c.fillStyle=G.line;c.fillRect(28,20,88,88);if(ava)c.drawImage(ava,28,20,88,88);c.restore();
+  c.fillStyle=G.ink;c.font=font(36,900);c.textAlign="left";c.fillText(clip(c,p.name||"닉네임",400),140,78);
+  c.textAlign="right";c.fillStyle=G.mute;c.font=font(22);c.fillText("Rank",CW-34,48);c.fillStyle=G.ink;c.font=font(34,500);c.fillText(p.rank||"0",CW-34,96);
+  let y=HEAD;hline(0,y,CW);
+  const row=(k,v)=>{c.textAlign="left";c.fillStyle=G.ink;c.font=font(30);c.fillText(k,34,y+56);c.textAlign="right";c.fillStyle=G.mute;c.fillText(v,CW-34,y+56);y+=ROW;hline(0,y,CW)};
+  row("Player ID",p.id||"-");
+  const t=st.updated?new Date(st.updated):null,z=n=>String(n).padStart(2,"0");
+  row("Last updated",t?`${t.getFullYear()}/${z(t.getMonth()+1)}/${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}:${z(t.getSeconds())}`:"-");
+  band(y,GAP);y+=GAP;
+  // ---- P / F / C / All 표
+  const tx=150,tw=(CW-tx-24)/4;
+  DIFFS.forEach(([n,col],i)=>{const x=tx+tw*i+tw/2;c.fillStyle=col;rrect(c,x-tw/2+8,y+22,tw-16,40,20);c.fill();c.fillStyle="#fff";c.textAlign="center";c.font=font(22,700);c.fillText(n.toLowerCase(),x,y+50)});
+  y+=76;hline(tx-40,y,CW-tx+40);
+  [["P",3],["F",2],["C",1]].forEach(([lab,min])=>{
+    const bx=34,by=y+22,bw=80,bh=44;
+    if(min===3){const g=c.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,"#ff6fb5");g.addColorStop(1,"#8fd3ff");c.fillStyle=g;rrect(c,bx,by,bw,bh,14);c.fill();c.strokeStyle="#fff";c.lineWidth=3;c.stroke();c.fillStyle="#fff"}
+    else if(min===2){c.fillStyle=X.fc;rrect(c,bx,by,bw,bh,14);c.fill();c.fillStyle="#fff"}
+    else{c.strokeStyle=X.cl;c.lineWidth=3;rrect(c,bx+1.5,by+1.5,bw-3,bh-3,14);c.stroke();c.fillStyle=X.cl}
+    c.textAlign="center";c.font=font(24,800);c.fillText(lab,bx+bw/2,by+31);
+    DIFFS.forEach((_,i)=>{c.fillStyle=G.ink;c.font=font(30);c.fillText(songs.filter(s=>(st.rec[s.n+"|"+i]||0)>=min).length,tx+tw*i+tw/2,y+56)});
+    y+=ROW;hline(tx-40,y,CW-tx+40)});
+  c.fillStyle=G.mute;c.font=font(28,700);c.textAlign="center";c.fillText("All",74,y+56);
+  DIFFS.forEach((_,i)=>{c.fillStyle=G.ink;c.font=font(30);c.fillText(songs.length,tx+tw*i+tw/2,y+56)});y+=ROW;
+  band(y,GAP);y+=GAP;
+  // ---- 레이팅
+  c.textAlign="left";c.fillStyle=G.ink;c.font=font(30);c.fillText("Player R",34,y+58);
+  c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}곡 합계 · 레벨×(C 5 · F 7.5 · P 8) · 비공식`,34,y+84);
+  c.textAlign="right";c.fillStyle=G.ink;c.font=font(40,800);c.fillText(playerR(),CW-34,y+62);
+  y+=PR;band(y,GAP);y+=GAP;
+  // ---- 레벨별 그래프 (정규화 누적 영역)
+  c.textAlign="left";let lx=34;[["미기록",G.line],["클리어",X.cl],["풀콤보",X.fc],["올퍼펙트",X.ap]].forEach(([lab,col])=>{c.fillStyle=col;rrect(c,lx,y+20,22,22,5);c.fill();c.fillStyle=G.ink;c.font=font(24);c.fillText(lab,lx+32,y+40);lx+=c.measureText(lab).width+70});
+  y+=60;
+  DIFFS.forEach(([dn,dc],di)=>{
+    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b),gx=74,gw=CW-gx-34,gy=y+34,gh=CHART-90;
+    c.fillStyle=dc;c.font=font(22,800);c.textAlign="left";c.fillText(dn,gx,y+24);
+    c.fillStyle="#46444d";c.fillRect(gx,gy,gw,gh);
+    const xs=lvs.map((_,i)=>gx+(lvs.length===1?gw/2:i*gw/(lvs.length-1)));
+    const frac=lvs.map(l=>{const g=songs.filter(s=>s.L[di]===l),k=[0,0,0,0];g.forEach(s=>k[st.rec[s.n+"|"+di]||0]++);return[k[3]/g.length,(k[3]+k[2])/g.length,(k[3]+k[2]+k[1])/g.length]});
+    [[2,X.cl],[1,X.fc],[0,X.ap]].forEach(([j,col])=>{c.fillStyle=col;c.beginPath();c.moveTo(xs[0],gy+gh);xs.forEach((x,i)=>c.lineTo(x,gy+gh-frac[i][j]*gh));c.lineTo(xs[xs.length-1],gy+gh);c.closePath();c.fill()});
+    c.fillStyle="#fff";c.fillRect(gx,gy+gh-1,gw,3);
+    c.fillStyle=G.mute;c.font=font(20);c.textAlign="center";lvs.forEach((l,i)=>{c.fillRect(xs[i]-1,gy+gh+2,2,8);c.fillText(l,xs[i],gy+gh+34)});
+    y+=CHART});
+  // ---- 오른쪽 베스트 격자
+  c.fillStyle=G.line;c.fillRect(CW-1,0,2,H);
+  const jk=await Promise.all(best.map(b=>{const a=artU(b.s);return a?loadImg(a.u,true):null}));
+  for(let i=0;i<ROWS*3;i++){
+    const cx=CW+(i%3)*CELL_W,cy=Math.floor(i/3)*CELL_H;
+    c.fillStyle=G.line;c.fillRect(cx+CELL_W-1,cy,2,CELL_H);c.fillRect(cx,cy+CELL_H-1,CELL_W,2);
+    const b=best[i];if(!b)continue;
+    const jx=cx+22,jy=cy+18,js=80,bc=BANDS[b.s.b][1];
+    c.save();rrect(c,jx,jy,js,js,8);c.clip();
+    if(jk[i])c.drawImage(jk[i],jx,jy,js,js);
+    else{const g=c.createLinearGradient(jx,jy,jx+js,jy+js);g.addColorStop(0,bc);g.addColorStop(1,"#111");c.fillStyle=g;c.fillRect(jx,jy,js,js);c.fillStyle="#fff";c.font=font(17,800);c.textAlign="center";c.fillText(clip(c,b.s.n,js-10),jx+js/2,jy+js/2+6)}
+    c.restore();
+    c.textAlign="left";c.fillStyle=G.ink;c.font=font(24);c.fillText("# "+(i+1),jx+js+16,jy+26);
+    const bx=jx+js+16,by=jy+38,bw=112,bh=34;
+    c.save();rrect(c,bx,by,bw,bh,17);c.clip();
+    c.fillStyle=DIFFS[b.k][1];c.fillRect(bx,by,bw/2,bh);
+    if(b.v===3){const g=c.createLinearGradient(bx+bw/2,by,bx+bw,by);g.addColorStop(0,"#ff9ad1");g.addColorStop(1,"#8fd3ff");c.fillStyle=g}else c.fillStyle=STC[b.v];
+    c.fillRect(bx+bw/2,by,bw/2,bh);c.restore();
+    c.textAlign="center";c.font=font(22,800);c.fillStyle="#fff";c.fillText(b.lv,bx+bw/4,by+25);c.fillStyle=b.v===3?"#2a1a40":"#fff";c.fillText(STL[b.v],bx+bw*3/4,by+25);
+    c.textAlign="left";c.fillStyle=G.ink;c.font=font(25,700);c.fillText(clip(c,b.s.n,CELL_W-44),jx,jy+js+40);
+    c.fillStyle=G.mute;c.font=font(20);c.fillText(`${DIFFS[b.k][0]} ${b.lv} → ${b.pt}`,jx,jy+js+70);
+  }
+  if(!best.length){c.fillStyle=G.mute;c.font=font(24);c.textAlign="center";c.fillText("아직 기록이 없어요",CW+CW/2,120)}
+  // ---- 꼬리말
+  c.fillStyle=G.bg;c.fillRect(0,H-56,FW,56);hline(0,H-56,FW);
+  c.fillStyle=G.mute;c.font=font(20);c.textAlign="left";c.fillText("아워노트 서열표 · 비공식 팬 도구",34,H-20);
+  c.textAlign="right";c.fillText(`${stamp()}${artOn&&ART_OK?" · 재킷: Apple Music":""}`,FW-34,H-20);
+  c.textAlign="left";
   return cv;
 }
 
