@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:41:48.989Z",
+ "updated": "2026-12-06T21:55:34.694Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -131,12 +131,18 @@
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/3b/33/f43b3396-de0c-264e-c731-ccda8c245cc5/198704278808_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/symbol-i/1783821100?i=1783821101&uo=4"
   },
-  "Symbol II : 🜁": null,
+  "Symbol II : 🜁": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/99/01/739901d9-70a6-e534-4afc-0cda0e2844c2/198704278884_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/symbol-iii/1783622800?i=1783622803&uo=4"
+  },
   "Symbol III : ▽": {
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/99/01/739901d9-70a6-e534-4afc-0cda0e2844c2/198704278884_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/symbol-iii/1783622800?i=1783622803&uo=4"
   },
-  "Symbol IV : 🜃": null,
+  "Symbol IV : 🜃": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/3b/33/f43b3396-de0c-264e-c731-ccda8c245cc5/198704278808_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/symbol-i/1783821100?i=1783821101&uo=4"
+  },
   "Ether": {
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/71/2b/d3712b73-1677-14a9-7ef5-df5836890167/823375203896_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/ether/6774068458?i=6774068982&uo=4"
@@ -188,7 +194,10 @@
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/2e/66/c12e66e1-c988-2c33-9140-c1886a4e61ca/823375446217_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/abracadabra-cover/6812254717?i=6812254721&uo=4"
   },
-  "†animaるパーティ†開催中†": null,
+  "†animaるパーティ†開催中†": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/c8/f1/2ec8f114-f473-c367-6eb5-a0a9ea91cfa3/198704361388_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/anima%E3%82%8B%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3-%E9%96%8B%E5%82%AC%E4%B8%AD/1798385409?i=1798385411&uo=4"
+  },
   "エンプティパペット": {
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/c8/f1/2ec8f114-f473-c367-6eb5-a0a9ea91cfa3/198704361388_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/%E3%82%A8%E3%83%B3%E3%83%97%E3%83%86%E3%82%A3%E3%83%91%E3%83%9A%E3%83%83%E3%83%88/1798385409?i=1798385414&uo=4"
