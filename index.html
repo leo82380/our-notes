@@ -234,7 +234,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
     <div class="grp" id="bands"><span>밴드</span></div>
     <div class="grp sortG"><span>정렬</span>
       <select id="sort" class="pill" aria-label="같은 레벨 안 곡 정렬">
-        <option value="band">밴드순</option><option value="feel">체감 서열순 (상·중·하)</option><option value="name">이름순</option><option value="low">한 단계 아래 난이도 레벨 높은순</option>
+        <option value="game">게임 순서</option><option value="band">밴드순</option><option value="feel">체감 서열순 (상·중·하)</option><option value="name">이름순</option><option value="low">한 단계 아래 난이도 레벨 높은순</option>
         <option value="todo">미기록 먼저</option><option value="best">높은 기록 먼저</option><option value="acc">정확도 높은순</option>
       </select>
       <select id="kind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option><option value="new">NEW만</option></select>
@@ -491,7 +491,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <select id="iBand" class="pill" aria-label="밴드"></select>
     <select id="iKind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option><option value="new">NEW만</option></select>
     <select id="iSort" class="pill" aria-label="정렬">
-      <option value="band">밴드순</option><option value="name">이름순</option>
+      <option value="game">게임 순서 (곡 레벨순)</option><option value="band">밴드순</option><option value="name">이름순</option>
       <option value="lv3">EXPERT 레벨 높은순</option><option value="lv3a">EXPERT 레벨 낮은순</option><option value="lv2">HARD 레벨 높은순</option>
       <option value="todo">EXPERT 미기록 먼저</option><option value="best">EXPERT 높은 기록 먼저</option><option value="prog">전체 진행도 낮은순</option>
     </select>
@@ -610,6 +610,9 @@ let artOn=ART_OK;try{const v=localStorage.getItem(KEY+"-arton");if(v!==null)artO
 const artU=s=>{const a=artOn&&art[s.n];return a&&/^https:\/\//.test(a.u||"")?a:null};
 const jk=s=>{const a=artU(s);return a?`<img class="jk" src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""};
 const ijk=s=>{const a=artU(s);return a?`<a class="ijk" href="${esc(/^https:\/\//.test(a.l||"")?a.l:"https://music.apple.com/")}" target="_blank" rel="noopener" title="Apple Music에서 보기"><img src="${esc(a.u)}" alt="${esc(s.n)} 재킷" loading="lazy" referrerpolicy="no-referrer"></a>`:""};
+/* 게임 곡 선택 "곡 레벨순" 순서 (EXPERT 레벨 → 같은 레벨 안 게임 순서). 목록에 없는 곡은 같은 레벨 맨 뒤 */
+const GORD=new Map(["春日影(MyGO!!!!! ver.)", "シャルル", "Symbol III : ▽", "碧い瞳の中に", "青のすみか", "イケナイ太陽", "うちゅうのふしぎ", "Pretender", "春日影", "歩拾道", "ジャイアント・キラー・チューン", "Mela!", "サムライハート(Some Like It Hot!!)", "潜在表明", "無路矢", "チューニング", "唱", "オリオンをなぞる", "革命道中", "ハレ晴レユカイ", "残酷な天使のテーゼ", "世点彩", "ホワイトノイズ", "顔", "Symbol IV : 🜃", "KINGS", "愛は衝動", "ちゅ、多様性。", "微笑みの爆弾", "端程山", "砂寸奏", "ビッグマウス", "Face The Next", "UNDEAD", "unravel", "迷星叫", "音一会", "名無声", "青春コンプレックス", "KEEP ON", "Stellar Stellar", "アイライク・ユアライク", "聿日箋秋", "回層浮", "ないものねだり", "過去を喰らう", "Symbol II : 🜁", "Choir 'S' Choir", "ふたつの月 ~Deep Into The Forest~", "暗黒天国", "ファタール", "怪物", "コハク", "TearJerker", "in my words", "鳴らす", "影色舞", "Abracadabra", "Symbol I : △", "†animaるパーティ†開催中†", "エンプティパペット", "夢現妄想世界", "真夜中遊園地", "超惑星Xへの旅", "夢我夢中", "六兆年と一夜物語", "ドラマツルギー", "黒のバースデイ", "ロウワー", "証命讃歌", "空に歌えば", "ノンブレス・オブリージュ", "Ether", "神の名を", "堕天", "カーネーションの咲く日に", "ホーミー・タイッ！！", "ピースフル・ピーシーズ！", "The Whole Blue World", "限界現実サバイブ天使", "新人類は仮想世界の夢を見るか？", "Keep on Riddim", "壱雫空", "Ave Mujica", "これはぼくたちの生存のあらすじ", "往欄印", "KiLLKiSS", "起死開戦", "everscape", "Odd Dice", "Mas?uerade Rhapsody Re?uest", "焚音打", "Imprisoned XII", "Crucifix X", "天球(そら)のMúsica", "詩超絆", "八芒星ダンス", "碧天伴走", "迷路日々"].map((n,i)=>[n,i]));
+const gi=s=>GORD.has(s.n)?GORD.get(s.n):1e4;
 const TAG=["","C","FC","AP"],$=id=>document.getElementById(id);
 
 function render(){
@@ -619,7 +622,7 @@ function render(){
   const f=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&(!q||s.n.toLowerCase().includes(q)));
   const lvs=[...new Set(f.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
   const R=s=>st.rec[s.n+"|"+d]||0,A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS),F=s=>FL(s.n+"|"+d)||9;
-  const cmp={band:()=>0,feel:(a,b)=>F(a)-F(b),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),
+  const cmp={game:(a,b)=>gi(a)-gi(b),band:()=>0,feel:(a,b)=>F(a)-F(b),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),
     todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
   const order=(a,b)=>cmp(a,b)||bi.indexOf(a.b)-bi.indexOf(b.b);
   $("board").innerHTML=lvs.length?lvs.map(l=>{const g=f.filter(s=>s.L[d]===l).sort(order);const done=g.filter(s=>st.rec[s.n+"|"+d]).length;
@@ -676,14 +679,14 @@ $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-all]");i
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").hidden=true});
 
 /* ---- 성과 입력 ---- */
-let iBrush="cycle",iBand="all",iQ="",iSort="band",iKind="all";
+let iBrush="cycle",iBand="all",iQ="",iSort="game",iKind="all";
 $("iBand").innerHTML=`<option value="all">전체 밴드</option>`+Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
 $("iCascade").checked=cascade;
 function iRender(){
   if($("inputView").hidden)return;
   let f=all().filter(s=>(iBand==="all"||s.b===iBand)&&kindOk(s,iKind)&&(!iQ||s.n.toLowerCase().includes(iQ)));
   const R=(s,k)=>st.rec[s.n+"|"+k]||0,P=s=>[0,1,2,3].reduce((a,k)=>a+R(s,k),0);
-  const C={name:(a,b)=>a.n.localeCompare(b.n,"ja"),lv3:(a,b)=>b.L[3]-a.L[3],lv3a:(a,b)=>a.L[3]-b.L[3],lv2:(a,b)=>b.L[2]-a.L[2],
+  const C={game:(a,b)=>a.L[3]-b.L[3]||gi(a)-gi(b),name:(a,b)=>a.n.localeCompare(b.n,"ja"),lv3:(a,b)=>b.L[3]-a.L[3],lv3a:(a,b)=>a.L[3]-b.L[3],lv2:(a,b)=>b.L[2]-a.L[2],
     todo:(a,b)=>(R(a,3)?1:0)-(R(b,3)?1:0)||b.L[3]-a.L[3],best:(a,b)=>R(b,3)-R(a,3)||b.L[3]-a.L[3],prog:(a,b)=>P(a)-P(b)||b.L[3]-a.L[3]}[iSort];
   if(C)f=f.slice().sort(C);
   $("iCount").textContent=`${f.length}곡`;
@@ -847,7 +850,7 @@ function drawTier(){
   const songs=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&(!q||s.n.toLowerCase().includes(q)));
   const lvs=[...new Set(songs.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
   const R=s=>st.rec[s.n+"|"+d]||0,A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS);
-  const cmp={feel:(a,b)=>(FL(a.n+"|"+d)||9)-(FL(b.n+"|"+d)||9),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
+  const cmp={game:(a,b)=>gi(a)-gi(b),feel:(a,b)=>(FL(a.n+"|"+d)||9)-(FL(b.n+"|"+d)||9),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
   const m=document.createElement("canvas").getContext("2d");m.font=font(22);
   const LX=PD+96,LW=W-PD-LX-14,CH=50,GAP=10;
   const blocks=lvs.map(l=>{const g=songs.filter(s=>s.L[d]===l).sort((a,b)=>cmp(a,b)||bi.indexOf(a.b)-bi.indexOf(b.b));let x=0,y=0;
