@@ -85,6 +85,9 @@ body.viewing .tools{top:58px}
 .pr>span{font-size:16px}
 .pr input,.pr output{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
 .pr output{padding:4px 8px}
+.prR{grid-template-columns:minmax(0,1fr) auto;padding-block:10px}
+.prR span small{display:block;margin-top:2px;font-size:12px;color:var(--mute);line-height:1.35}
+.prR output{color:var(--ink);font:800 24px/1 "M PLUS Rounded 1c",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sum{width:100%;border-collapse:collapse;border-top:6px solid var(--bg);table-layout:fixed}
 .sum th,.sum td{padding:12px 4px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:clamp(15px,3.6vw,20px)}
 .sum thead th{border-bottom:0}
@@ -122,7 +125,7 @@ body.viewing .tools{top:58px}
     </div></div>
     <div class="pr"><span>Player ID</span><input id="pId" inputmode="numeric" placeholder="ID 입력" aria-label="플레이어 ID" maxlength="24"></div>
     <div class="pr"><span>Last updated</span><output id="pUpd">-</output></div>
-    <div class="pr"><span>Player R <small style="color:var(--mute);font-size:12px">베스트 39채보 · FC×7.5 · AP×8 · 비공식</small></span><output id="pR" style="color:var(--ink);font-weight:800;font-size:20px">0</output></div>
+    <div class="pr prR"><span>Player R<small>베스트 39채보 합계 · FC×7.5 · AP×8 · 비공식</small></span><output id="pR">0</output></div>
     <table class="sum" aria-label="난이도별 달성 수">
       <thead><tr><th></th><th><span class="dp" style="--c:#2f8fe0">easy</span></th><th><span class="dp" style="--c:#3aa84a">normal</span></th><th><span class="dp" style="--c:#f08a00">hard</span></th><th><span class="dp" style="--c:#e5364b">expert</span></th></tr></thead>
       <tbody id="sumB"></tbody>
