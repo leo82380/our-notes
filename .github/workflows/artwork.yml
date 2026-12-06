@@ -1,0 +1,33 @@
+name: 재킷 불러오기
+
+# Actions 탭에서 "Run workflow"를 눌렀을 때만 실행돼요.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artwork
+  cancel-in-progress: true
+
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: iTunes에서 재킷 주소 찾기
+        run: node scripts/fetch-artwork.mjs
+      - name: 바뀐 내용이 있으면 커밋
+        run: |
+          if git ls-files --error-unmatch artwork.json >/dev/null 2>&1 && git diff --quiet -- artwork.json; then
+            echo "바뀐 내용 없음"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artwork.json
+          git commit -m "재킷 주소 갱신"
+          git push

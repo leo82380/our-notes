@@ -320,7 +320,8 @@ html{overflow-x:hidden}.box{overflow:hidden}
   </div>
   <div class="box" id="artBox">
     <h2>앨범 재킷</h2>
-    <label class="chk"><input type="checkbox" id="artOn">재킷 표시 (iTunes에서 자동으로 찾기)</label>
+    <label class="chk"><input type="checkbox" id="artOn">재킷 표시</label>
+    <div class="act" style="margin:4px 0 0"><button class="pill b-ap" aria-pressed="true" id="artLoad">재킷 불러오기</button></div>
     <p class="msg" id="artStat"></p>
     <div class="artFix">
       <select id="artSong" aria-label="재킷을 고칠 곡"></select>
@@ -857,17 +858,24 @@ const artQ=[];let artBusy=false,paintT;
 const artPaint=()=>{clearTimeout(paintT);paintT=setTimeout(()=>{render();iRender();artStat()},400)};
 function artStat(){if(!ART_OK){$("artStat").textContent="Claude 페이지에서는 외부 이미지가 막혀 있어서 재킷을 쓸 수 없어요. GitHub Pages 같은 곳에 올리면 켜져요.";return}
   const songs=all(),got=songs.filter(s=>art[s.n]?.u).length;
-  $("artStat").textContent=artOn?`재킷 ${got}/${songs.length}곡${artQ.length?` · ${artQ.length}곡 찾는 중 (분당 약 17곡)`:""}`:"재킷 표시가 꺼져 있어요."}
-function artFill(){if(!ART_OK||!artOn)return;const now=Date.now();
-  for(const s of all()){const a=art[s.n];if(a&&(a.u||a.manual||now-(a.t||0)<7*864e5))continue;if(!artQ.includes(s.n))artQ.push(s.n)}
-  artStat();artRun()}
-async function artRun(){if(artBusy)return;artBusy=true;let fails=0;
+  const miss=songs.length-got;$("artLoad").disabled=!artOn||artBusy;$("artLoad").textContent=artBusy?"불러오는 중…":"재킷 불러오기";
+  $("artStat").textContent=!artOn?"재킷 표시가 꺼져 있어요.":`재킷 ${got}/${songs.length}곡`+(artQ.length?` · ${artQ.length}곡 찾는 중 (분당 약 17곡)`:miss?` · 없는 ${miss}곡은 "재킷 불러오기"를 누르면 iTunes에서 찾아요`:"")}
+let srvDone=false;
+async function artLoadSrv(){if(srvDone)return;srvDone=true;
+  try{const r=await fetch("artwork.json",{cache:"no-cache"});if(!r.ok)return;const j=await r.json(),now=Date.now();
+    for(const[n,v]of Object.entries(j.songs||{})){if(art[n]?.manual)continue;art[n]=v&&/^https:\/\//.test(v.u||"")?{u:v.u,l:v.l,t:now,srv:1}:{t:now,srv:1}}
+    artSave();artPaint()}catch(e){}}
+async function artFill(search){if(!ART_OK||!artOn)return;await artLoadSrv();
+  if(search)for(const s of all()){const a=art[s.n];if(a&&(a.u||a.manual))continue;if(!artQ.includes(s.n))artQ.push(s.n)}
+  artStat();if(artQ.length)artRun()}
+$("artLoad").addEventListener("click",()=>{artFill(true);toast("없는 재킷을 iTunes에서 찾기 시작했어요")});
+async function artRun(){if(artBusy)return;artBusy=true;artStat();let fails=0;
   while(artQ.length&&artOn){const n=artQ[0],s=all().find(x=>x.n===n);if(!s){artQ.shift();continue}
     try{const r=pick(s,await itSearch(`${s.n} ${ARTIST[s.b]||""}`));artQ.shift();fails=0;
       if(!art[n]?.manual){art[n]=r?{u:big(r.artworkUrl100),l:r.trackViewUrl,t:Date.now()}:{t:Date.now()};artSave();artPaint()}}
     catch(e){if(++fails>=3){artStat();$("artStat").textContent+=" · iTunes에 연결이 안 돼서 잠시 멈췄어요";break}await sleep(20000);continue}
     await sleep(3500)}
-  artBusy=false;artStat()}
+  artBusy=false;artStat();artFill2()}
 $("artOn").checked=artOn;$("artOn").disabled=!ART_OK;
 $("artOn").addEventListener("change",e=>{artOn=e.target.checked;try{localStorage.setItem(KEY+"-arton",artOn?"1":"0")}catch(x){}render();iRender();artStat();if(artOn)artFill()});
 const artFill2=()=>{$("artSong").innerHTML=Object.entries(BANDS).map(([k,[bn]])=>`<optgroup label="${esc(bn)}">${all().filter(s=>s.b===k).map(s=>`<option value="${esc(s.n)}">${art[s.n]?.u?"":"(재킷 없음) "}${esc(s.n)}</option>`).join("")}</optgroup>`).join("")};
@@ -879,8 +887,8 @@ $("artFind").addEventListener("click",async()=>{const s=artCur();if(!s||!ART_OK)
     $("artRes").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const r=rs[+b.dataset.i];art[s.n]={u:big(r.artworkUrl100),l:r.trackViewUrl,t:Date.now(),manual:true};artSave();artPaint();artFill2();$("artSong").value=s.n;$("artRes").innerHTML="";toast(`${s.n} 재킷을 바꿨어요`)}}
   catch(e){$("artRes").textContent="iTunes에 연결하지 못했어요. 잠시 후 다시 해 보세요."}});
 $("artNone").addEventListener("click",()=>{const s=artCur();if(!s)return;art[s.n]={t:Date.now(),manual:true};artSave();artPaint();artFill2();$("artSong").value=s.n;toast(`${s.n}: 재킷 안 씀`)});
-$("artAuto").addEventListener("click",()=>{const s=artCur();if(!s)return;delete art[s.n];artSave();artFill2();$("artSong").value=s.n;artFill();toast(`${s.n}: 자동으로 다시 찾을게요`)});
-artFill2();$("artSong").dispatchEvent(new Event("change"));if(!ART_OK){for(const id of["artFind","artNone","artAuto","artQ","artSong"])$(id).disabled=true}
+$("artAuto").addEventListener("click",()=>{const s=artCur();if(!s)return;delete art[s.n];artSave();artFill2();$("artSong").value=s.n;if(!artQ.includes(s.n))artQ.unshift(s.n);artStat();artRun();toast(`${s.n}: 자동으로 다시 찾을게요`)});
+artFill2();$("artSong").dispatchEvent(new Event("change"));if(!ART_OK){for(const id of["artFind","artNone","artAuto","artQ","artSong","artLoad"])$(id).disabled=true}
 artStat();artFill();
 
 /* ---- 공유 링크 ---- */
