@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아워노트 서열표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 리듬게임 유저용 도구, 빠르고 밝게
+   IDEA: 라이브 하우스 셋리스트 보드 — 레벨별 줄에 곡 스티커를 붙이고 색으로 클리어 표시
+   PICTURE: 레벨 서열 보드 자체 + 상단 달성률 스택 바
+   COLOUR and TYPE: 흰 바탕/밤엔 먹색, 난이도색(EASY 파랑·NORMAL 초록·HARD 주황·EXPERT 빨강), 클리어 하늘·FC 핑크·AP 금색
+   LAYOUT: 제목·난이도·달성률 → 입력 도구 → 레벨 보드 → 추가·백업 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#15131a);--card:light-dark(#fff,#201d27);--ink:light-dark(#18161c,#f1eef5);--mute:light-dark(#6c6774,#a29cad);--line:light-dark(#e7e3ea,#332e3c);--cl:#3aa7ff;--fc:#ff3d8b;--ap:#f2b705;--pink:#ff3d8b;--d:#e5364b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px);max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px max(4vw,14px) 0;max-width:1240px;margin:0 auto}
+.tab{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab{gap:6px}.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:600px){
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{flex-direction:column;gap:3px;min-height:54px;padding:0 2px;border:0;background:transparent;font-size:11.5px;color:var(--mute)}
+.tab[aria-current=page]{background:transparent;color:var(--ink)}.tab[aria-current=page] svg{stroke:var(--pink)}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+.toast{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+.hsub{display:none}
+.band{padding-top:16px}
+}
+[hidden]{display:none!important}
+.smT{display:none}@media(max-width:600px){.lgT{display:none}.smT{display:inline}}
+</style>
+<style>
+.shareBox{display:flex;gap:8px;margin-top:8px}
+.shareBox input{flex:1;min-height:44px;font-size:14px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.vbar{position:sticky;top:0;z-index:16;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px max(4vw,14px);background:#8a5cf6;color:#fff;font-size:14px;font-weight:700}
+.vbar span{flex:1 1 220px}
+.vbar .pill{min-height:38px;background:#fff;color:#2a1a55;border:0}
+.vbar .pill.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+body.viewing .tools{top:58px}
+@media(max-width:600px){body.viewing .tools{top:96px}}
+</style>
+<div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
+<nav class="nav" aria-label="메뉴"><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>성과 입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>정확도 계산</span></a></nav>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.charts{display:grid;gap:18px;margin-top:10px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
+.ch h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--c)}
+.ch h2 small{font:600 13px/1.2 "Noto Sans KR";color:var(--mute);white-space:nowrap}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,1vw,10px);align-items:end}
+.col{display:grid;grid-template-rows:auto 180px auto auto;gap:4px;text-align:center}
+.col .cnt{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stk{display:flex;flex-direction:column-reverse;border-radius:6px 6px 2px 2px;overflow:hidden;background:var(--line)}
+.stk i{display:block;width:100%;transition:height .4s}
+.col .lvl{font:800 14px/1 "M PLUS Rounded 1c",sans-serif;padding-top:4px;border-top:2px solid var(--ink)}
+.col .acc{font-size:11px;font-weight:700;color:var(--mute);min-height:14px;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.col{grid-template-rows:auto 140px auto auto}.col .cnt{font-size:10px}.col .acc{font-size:9px}}
+</style>
+<style>
+.prof{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px}
+.ava{width:72px;height:72px;border-radius:50%;border:2px solid var(--line);background:var(--line) center/cover;display:grid;place-content:center;color:var(--mute);font-size:12px;padding:0;overflow:hidden}
+.ph input,.pr input{font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 8px;min-height:40px;width:100%}
+.ph input:hover,.pr input:hover{border-color:var(--line)}
+#pName{font:900 clamp(22px,5vw,30px)/1.1 "Noto Sans KR",sans-serif}
+.rk{text-align:right}.rk span{display:block;font-size:13px;color:var(--mute);padding-right:8px}
+#pRank{font:800 24px/1 "M PLUS Rounded 1c",sans-serif;text-align:right;width:3.6em}
+@media(max-width:420px){.ph{gap:10px;padding:14px 12px}.ava{width:60px;height:60px}}
+.pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 16px;min-height:56px}
+.pr>span{font-size:16px}
+.pr input,.pr output{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.pr output{padding:4px 8px}
+.sum{width:100%;border-collapse:collapse;border-top:6px solid var(--bg);table-layout:fixed}
+.sum th,.sum td{padding:12px 4px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:clamp(15px,3.6vw,20px)}
+.sum thead th{border-bottom:0}
+.sum th:first-child{width:clamp(56px,14vw,90px)}
+.dp{display:inline-block;max-width:100%;padding:5px clamp(4px,1.5vw,12px);border-radius:99px;font:800 clamp(10px,2.6vw,14px)/1 "M PLUS Rounded 1c",sans-serif;background:var(--c);color:#fff}
+.bd{display:inline-grid;place-content:center;width:clamp(44px,11vw,64px);height:34px;border-radius:12px;font:800 16px/1 "M PLUS Rounded 1c",sans-serif}
+.bd.p{background:linear-gradient(180deg,#ff6fb5,#8fd3ff);color:#fff;border:2px solid #fff}.bd.f{background:var(--fc);color:#fff}.bd.c{border:2px solid var(--cl);color:var(--cl)}
+.sum tfoot td,.sum tfoot th{color:var(--mute);border-bottom:0}
+</style>
+<div id="chartView" class="band" hidden>
+  <section class="prof" aria-label="내 프로필">
+    <div class="ph">
+      <button class="ava" id="pAva" aria-label="프로필 사진 바꾸기">사진</button>
+      <input id="pName" placeholder="닉네임" aria-label="닉네임" maxlength="20">
+      <div class="rk"><span>Rank</span><input id="pRank" type="number" min="0" inputmode="numeric" placeholder="0" aria-label="플레이어 랭크"></div>
+    </div>
+    <input type="file" id="pFile" accept="image/*" hidden>
+    <style>
+    .crop{position:fixed;inset:0;z-index:45;background:rgba(10,8,14,.9);display:grid;place-items:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+    .cropIn{width:min(100%,400px);display:grid;gap:14px;color:#f1eef5}
+    .cropIn h2{margin:0;font-size:18px;text-align:center}
+    .cropIn p{margin:-6px 0 0;font-size:13px;opacity:.75;text-align:center}
+    #cropCv{width:100%;aspect-ratio:1;border-radius:16px;background:#000;touch-action:none;cursor:grab;display:block}
+    #cropCv:active{cursor:grabbing}
+    .zoomRow{display:flex;align-items:center;gap:12px;font-size:13px}
+    .zoomRow input{flex:1;accent-color:#ff3d8b;min-height:32px}
+    .cropIn .act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+    .cropIn .pill{min-height:46px;border-radius:12px}
+    </style>
+    <div class="crop" id="crop" role="dialog" aria-modal="true" aria-labelledby="cropT" hidden><div class="cropIn">
+      <h2 id="cropT">보일 부분 맞추기</h2><p>사진을 끌어서 옮기고, 아래 막대나 두 손가락으로 확대하세요.</p>
+      <canvas id="cropCv" width="720" height="720" aria-label="사진 위치 편집 영역"></canvas>
+      <div class="zoomRow"><span>축소</span><input type="range" id="cropZ" min="1" max="4" step="0.01" value="1" aria-label="확대"><span>확대</span></div>
+      <div class="act"><button class="pill" id="cropNew">사진 바꾸기</button><button class="pill" id="cropCancel">취소</button><button class="pill b-ap" aria-pressed="true" id="cropOk">적용</button></div>
+    </div></div>
+    <div class="pr"><span>Player ID</span><input id="pId" inputmode="numeric" placeholder="ID 입력" aria-label="플레이어 ID" maxlength="24"></div>
+    <div class="pr"><span>Last updated</span><output id="pUpd">-</output></div>
+    <table class="sum" aria-label="난이도별 달성 수">
+      <thead><tr><th></th><th><span class="dp" style="--c:#2f8fe0">easy</span></th><th><span class="dp" style="--c:#3aa84a">normal</span></th><th><span class="dp" style="--c:#f08a00">hard</span></th><th><span class="dp" style="--c:#e5364b">expert</span></th></tr></thead>
+      <tbody id="sumB"></tbody>
+      <tfoot id="sumF"></tfoot>
+    </table>
+  </section>
+  <div class="act" style="margin:-8px 0 6px"><button class="pill" id="expProf">내 기록 이미지로 저장</button><button class="pill b-ap" aria-pressed="true" id="shareBtn">공유 링크 만들기</button></div>
+  <div class="shareBox" id="shareBox" hidden><input id="shareUrl" readonly aria-label="공유 링크"><button class="pill" id="shareCopy">복사</button></div>
+  <p class="msg" id="shareMsg" style="margin:0 0 18px"></p>
+  <h1>레벨별 달성 그래프</h1>
+  <p class="sub">난이도마다 각 레벨의 곡이 어디까지 달성됐는지 보여줘요. 막대 아래 %는 정확도 계산기로 기록한 곡의 레벨별 평균 정확도예요.</p>
+  <div class="legend"><span><i style="background:var(--line)"></i>미기록</span><span><i style="background:var(--cl)"></i>클리어</span><span><i style="background:var(--fc)"></i>FC</span><span><i style="background:var(--ap)"></i>AP</span></div>
+  <div class="charts" id="charts"></div>
+</div>
+<div id="tierView">
+
+<style>
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 32px;align-items:end}
+h1{font:900 clamp(30px,5vw,46px)/1.05 "Noto Sans KR",sans-serif;margin:0;text-wrap:balance}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.diffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.diff{min-height:46px;border-radius:12px;border:2px solid var(--c);background:transparent;color:var(--c);font:800 15px/1 "M PLUS Rounded 1c",sans-serif;letter-spacing:.02em}
+.diff[aria-pressed=true]{background:var(--c);color:#fff}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stats h2{font-size:14px;margin:0 0 10px;color:var(--mute);font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.n b{display:block;font:800 clamp(22px,4vw,32px)/1 "M PLUS Rounded 1c",sans-serif}
+.n span{font-size:13px;color:var(--mute)}
+.n.ap b{color:var(--ap)}.n.fc b{color:var(--fc)}.n.cl b{color:var(--cl)}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%;transition:width .4s}
+@media(max-width:720px){header{grid-template-columns:1fr}}
+</style>
+<div class="band">
+<header>
+  <div>
+    <h1>아워노트 서열표</h1>
+    <p class="sub hsub">전 100곡 · 4개 난이도를 레벨별로 보고, 곡을 눌러 클리어 · FC · AP를 기록하세요. "체감 서열"을 고르고 곡을 누르면 같은 레벨 안에서 상 · 중 · 하를 매길 수 있어요. 기록은 이 브라우저에 저장돼요.</p>
+  </div>
+  <div class="stats" aria-live="polite">
+    <h2 id="sTitle">EXPERT 달성 현황</h2>
+    <div class="nums">
+      <div class="n ap"><b id="sAP">0</b><span>AP</span></div>
+      <div class="n fc"><b id="sFC">0</b><span>FC</span></div>
+      <div class="n cl"><b id="sCL">0</b><span>클리어</span></div>
+      <div class="n"><b id="sNO">0</b><span>미기록</span></div>
+    </div>
+    <div class="bar" id="bar"></div>
+  </div>
+</header>
+</div>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.tools .band{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:13px;color:var(--mute);margin-right:2px;white-space:nowrap}
+.pill.b-feel[aria-pressed=true]{background:#8a5cf6;border-color:#8a5cf6;color:#fff}
+select.pill{padding-right:8px}
+@media(max-width:600px){
+.tools .band,.inTools{gap:8px}
+#brush,#iBrush{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%}
+#iBrush{grid-template-columns:repeat(5,minmax(0,1fr))}
+#brush>span,#iBrush>span{grid-column:1/-1;font-size:12px;margin:0 0 -2px 2px}
+#brush .pill,#iBrush .pill{min-height:42px;padding:0 2px;border-radius:10px;font-size:13px;white-space:nowrap}
+.fltIn>.grp{width:100%;flex-wrap:wrap}
+#bands .pill{min-height:36px;padding:0 12px;font-size:13px}
+.sortG{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sortG>span{grid-column:1/-1}
+.sortG select{width:100%;min-width:0}
+.sortG #sort{grid-column:1/-1}
+.fltIn input[type=search]{flex:1 1 0;width:auto}
+.inTools select,.inTools input[type=search]{flex:1 1 40%;width:auto}
+}
+.pill{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.b-cl[aria-pressed=true]{background:var(--cl);border-color:var(--cl);color:#fff}
+.pill.b-fc[aria-pressed=true]{background:var(--fc);border-color:var(--fc);color:#fff}
+.pill.b-ap[aria-pressed=true]{background:var(--ap);border-color:var(--ap);color:#221a00}
+.tools .diffs{margin:0;flex:1 1 100%;max-width:560px}
+.flt{flex:1 1 100%}.flt>summary{display:none}
+.fltIn{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+@media(max-width:600px){
+.tools .band{padding-block:8px;gap:8px}
+.tools .diffs{max-width:none;gap:4px}.tools .diff{min-height:36px;font-size:13px;border-radius:10px}
+.flt>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;list-style:none}
+.flt>summary::-webkit-details-marker{display:none}
+.flt>summary small{color:var(--mute);font-weight:500;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flt[open]>summary{margin-bottom:8px}.fltIn{gap:8px}
+header h1{font-size:28px}.stats{padding:12px 14px}.stats h2{margin-bottom:6px}.nums{margin-bottom:8px}
+}
+input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(220px,100%)}
+</style>
+<div class="tools">
+  <div class="band">
+    <div class="diffs" id="diffs" role="group" aria-label="난이도"></div>
+    <div class="grp" id="brush"><span>곡을 누르면</span>
+      <button class="pill" data-b="cycle" aria-pressed="true">순환</button>
+      <button class="pill b-cl" data-b="1" aria-pressed="false">클리어</button>
+      <button class="pill b-fc" data-b="2" aria-pressed="false">FC</button>
+      <button class="pill b-ap" data-b="3" aria-pressed="false">AP</button>
+      <button class="pill" data-b="0" aria-pressed="false">지우기</button>
+      <button class="pill b-feel" data-b="feel" aria-pressed="false" aria-label="체감 서열"><span class="lgT">체감 서열</span><span class="smT">체감</span></button>
+    </div>
+    <details class="flt" id="tFlt" open><summary><span>필터 · 정렬 · 저장</span><small id="fltSum"></small></summary><div class="fltIn">
+    <div class="grp" id="bands"><span>밴드</span></div>
+    <div class="grp sortG"><span>정렬</span>
+      <select id="sort" class="pill" aria-label="같은 레벨 안 곡 정렬">
+        <option value="band">밴드순</option><option value="feel">체감 서열순 (상·중·하)</option><option value="name">이름순</option><option value="low">한 단계 아래 난이도 레벨 높은순</option>
+        <option value="todo">미기록 먼저</option><option value="best">높은 기록 먼저</option><option value="acc">정확도 높은순</option>
+      </select>
+      <select id="kind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option><option value="new">NEW만</option></select>
+      <select id="lvOrder" class="pill" aria-label="레벨 순서"><option value="desc">높은 레벨부터</option><option value="asc">낮은 레벨부터</option></select>
+    </div>
+    <input type="search" id="q" placeholder="곡 검색" aria-label="곡 검색">
+    <button class="pill" id="expTier">이미지로 저장</button>
+    </div></details>
+  </div>
+</div>
+
+<style>
+.board{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lv{display:grid;place-content:center;text-align:center;background:var(--d);color:#fff;padding:10px 4px}
+.lv b{font:800 30px/1 "M PLUS Rounded 1c",sans-serif}
+.lv small{font-size:12px;opacity:.85;margin-top:4px}
+.songs{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.song{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:500 14px/1.25 "M PLUS Rounded 1c","Noto Sans KR","Noto Sans Symbols",sans-serif;text-align:left;max-width:100%;transition:transform .12s}
+.song:active{transform:scale(.96)}
+.song .dot{flex:none;width:10px;height:10px;border-radius:50%}
+.song .tag{flex:none;font:800 11px/1 "Noto Sans KR";padding:3px 6px;border-radius:6px;margin-left:2px}
+.song.s1{border-color:var(--cl);background:color-mix(in srgb,var(--cl) 14%,var(--bg))}
+.song.s1 .tag{background:var(--cl);color:#fff}
+.song.s2{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 14%,var(--bg))}
+.song.s2 .tag{background:var(--fc);color:#fff}
+.song.s3{border-color:var(--ap);background:linear-gradient(120deg,color-mix(in srgb,var(--ap) 28%,var(--bg)),color-mix(in srgb,#ff9ad1 22%,var(--bg)),color-mix(in srgb,#8fd3ff 22%,var(--bg)))}
+.song.s3 .tag{background:var(--ap);color:#221a00}
+.song .cv{font-size:11px;color:var(--mute)}
+.jk{flex:none;width:28px;height:28px;border-radius:6px;object-fit:cover;margin:-2px 0 -2px -2px;background:var(--line)}
+.ijk{flex:none;display:block;width:40px;height:40px;border-radius:8px;overflow:hidden;background:var(--line)}.ijk img{width:100%;height:100%;object-fit:cover;display:block}
+.artFix{display:grid;gap:8px;margin-top:6px}.artFix select{min-height:44px;font-size:16px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.artRes{display:grid;gap:6px}.artRes button{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.artRes img{width:40px;height:40px;border-radius:6px;flex:none;object-fit:cover}.artRes small{display:block;color:var(--mute)}
+.nw{flex:none;font:800 10px/1 "M PLUS Rounded 1c",sans-serif;padding:3px 5px;border-radius:5px;background:#ff3d8b;color:#fff;letter-spacing:.03em}
+.fl{flex:none;font:800 11px/1 "Noto Sans KR",sans-serif;padding:3px 6px;border-radius:6px;background:var(--card);border:1.5px solid currentColor}
+.fl.f1{color:#e5364b}.fl.f2{color:#d97a00}.fl.f3{color:#2f9a42}
+.fgl{flex-basis:100%;font-size:12px;font-weight:700;color:var(--mute);margin:2px 0 -2px}
+@media(min-width:900px){.song{font-size:15px}}
+.empty{color:var(--mute);padding:30px;text-align:center}
+@media(max-width:600px){
+.row{display:block}
+.lv{display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 14px;place-content:initial;text-align:left}
+.lv b{font-size:20px}.lv small{margin:0;font-size:13px}
+.lvbtn::after{content:"일괄 입력 ›";margin-left:auto;font-size:12px;opacity:.85}
+.songs{padding:8px;gap:6px}
+.song{min-height:40px;padding:5px 10px 5px 8px;font-size:13px;gap:6px}
+}
+</style>
+<div class="band">
+  <div class="board" id="board"></div>
+  <p class="sub" style="font-size:13px">곡 목록과 레벨은 일본판 공략 위키(SPICA, appmedia) 기준 100곡이고, 12월 4일 추가곡과 이벤트곡 「反照は背理」까지 반영했어요. 같은 레벨 안의 순서는 정렬에서 바꿀 수 있고, "체감 서열순"을 고르면 직접 매긴 상 · 중 · 하 순서로 보여요.</p>
+</div>
+
+<style>
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{font-size:18px;margin:0 0 10px}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.form input,.form select,textarea{min-height:44px;font-size:16px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.form .wide{grid-column:span 2}
+.form label{font-size:12px;color:var(--mute);display:grid;gap:2px}
+textarea{min-height:80px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:vertical;max-width:100%;display:block}
+html{overflow-x:hidden}.box{overflow:hidden}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.msg{font-size:13px;color:var(--mute);min-height:1.4em;margin:6px 0 0}
+</style>
+<div class="band more">
+  <form class="box" id="add">
+    <h2>새 곡 추가</h2>
+    <div class="form">
+      <input class="wide" id="aName" placeholder="곡 이름" required aria-label="곡 이름">
+      <select class="wide" id="aBand" aria-label="밴드"></select>
+      <label>EASY<input id="a0" type="number" min="1" max="40" value="7"></label>
+      <label>NORMAL<input id="a1" type="number" min="1" max="40" value="13"></label>
+      <label>HARD<input id="a2" type="number" min="1" max="40" value="19"></label>
+      <label>EXPERT<input id="a3" type="number" min="1" max="40" value="25"></label>
+    </div>
+    <div class="act"><button class="pill" type="submit">추가하기</button><button class="pill" type="button" id="undo">되돌리기</button></div>
+    <p class="msg" id="addMsg"></p>
+  </form>
+  <div class="box">
+    <h2>기록 백업</h2>
+    <textarea id="code" aria-label="백업 코드" placeholder="여기에 백업 코드를 붙여넣고 불러오기"></textarea>
+    <div class="act"><button class="pill" id="copy">코드 복사</button><button class="pill" id="load">불러오기</button><button class="pill" id="reset">전체 초기화</button></div>
+    <p class="msg" id="bMsg"></p>
+  </div>
+  <div class="box" id="artBox">
+    <h2>앨범 재킷</h2>
+    <label class="chk"><input type="checkbox" id="artOn">재킷 표시 (iTunes에서 자동으로 찾기)</label>
+    <p class="msg" id="artStat"></p>
+    <div class="artFix">
+      <select id="artSong" aria-label="재킷을 고칠 곡"></select>
+      <div class="shareBox" style="margin:0"><input id="artQ" placeholder="검색어 (곡 이름 + 밴드)" aria-label="재킷 검색어"><button class="pill" id="artFind">검색</button></div>
+      <div class="act" style="margin:0"><button class="pill" id="artNone">이 곡은 재킷 안 쓰기</button><button class="pill" id="artAuto">자동 검색으로 되돌리기</button></div>
+      <div class="artRes" id="artRes"></div>
+    </div>
+    <p class="sub" style="font-size:12px">재킷 이미지와 곡 링크는 Apple Music(iTunes)에서 제공돼요. 성과 입력 탭에서 재킷을 누르면 Apple Music 곡 페이지가 열려요.</p>
+  </div>
+</div>
+</div>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:start}
+.calc h1{margin-bottom:6px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:16px 0}
+.pick select,.pick input{min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.cdiffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.jd{display:grid;gap:8px}
+.j{display:grid;grid-template-columns:92px minmax(0,1fr) 44px 44px;gap:6px;align-items:center}
+.j b{font:800 15px/1 "M PLUS Rounded 1c",sans-serif;color:var(--jc)}
+.j input{min-height:46px;font:800 20px/1 "M PLUS Rounded 1c",sans-serif;text-align:right;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.j button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.j.just{opacity:.85}.j.just b{font-size:13px}
+.res{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden}
+.res .big{font:800 clamp(48px,10vw,84px)/1 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.res .big small{font-size:.4em}
+.rank{display:inline-block;font:800 15px/1 "Noto Sans KR";padding:7px 12px;border-radius:99px;background:var(--line)}
+.rank.r3{background:linear-gradient(110deg,#f2b705,#ff9ad1,#8fd3ff);color:#221a00}.rank.r2{background:var(--fc);color:#fff}.rank.r1{background:var(--cl);color:#fff}
+.jbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:16px 0}
+.jbar i{display:block;height:100%}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{color:#d9480f;font-size:14px;min-height:1.4em;margin:10px 0 0}
+details{margin-top:16px;font-size:14px}
+summary{cursor:pointer;color:var(--mute);min-height:32px}
+.wts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.wts label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+.wts input{min-height:40px;font-size:16px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;text-align:right}
+.rmini{display:none}
+@media(max-width:760px){.calc{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:600px){.rmini{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:14;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.rmini b{font:800 24px/1 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums}.rmini small{margin-left:auto;font-size:12px;opacity:.75;white-space:nowrap}
+.rmini .rank{font-size:12px;padding:5px 9px}.calc h1{font-size:28px}.j{grid-template-columns:80px minmax(0,1fr) 44px 44px}}
+</style>
+<style>
+.inTools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0}
+#iFlt{margin-bottom:10px}#iFlt .inTools{margin:0}
+@media(max-width:600px){.iBar{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,14px));padding:8px max(4vw,14px);border-bottom:1px solid var(--line)}.ihead{position:static}#inputView h1{font-size:28px}}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:40px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pink)}
+.ilist{display:grid;gap:6px}
+.ihead,.irow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,clamp(48px,13vw,72px));gap:6px;align-items:center}
+.ihead{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;font:800 11px/1 "M PLUS Rounded 1c",sans-serif;text-align:center}
+.ihead span:first-child{text-align:left;color:var(--mute);font:600 13px/1 "Noto Sans KR"}
+.irow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
+.irow .nm{font:500 14px/1.25 "M PLUS Rounded 1c","Noto Sans KR","Noto Sans Symbols",sans-serif;display:flex;gap:8px;align-items:center}
+.irow .nm .dot{flex:none;width:10px;height:10px;border-radius:50%}
+@media(max-width:600px){.ihead,.irow{grid-template-columns:repeat(4,minmax(0,1fr))}.ihead span:first-child,.irow .nm{grid-column:1/-1}.irow{padding:8px;row-gap:8px}.irow .nm{padding:0 4px;font-size:15px}}
+.st{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-content:center;line-height:1.05}
+.st b{font:800 13px/1 "M PLUS Rounded 1c",sans-serif}
+.st{border-top-width:4px}.st[data-d="0"]{border-top-color:#2f8fe0}.st[data-d="1"]{border-top-color:#3aa84a}.st[data-d="2"]{border-top-color:#f08a00}.st[data-d="3"]{border-top-color:#e5364b}
+.st small{font-size:10px;color:var(--mute)}
+.st.s1{border-color:var(--cl);background:var(--cl);color:#fff}.st.s2{border-color:var(--fc);background:var(--fc);color:#fff}
+.st.s3{border-color:var(--ap);background:linear-gradient(120deg,#f2b705,#ff9ad1,#8fd3ff);color:#221a00}
+.st.s1 small,.st.s2 small,.st.s3 small{color:inherit;opacity:.8}
+.lvbtn{border:0;color:#fff;cursor:pointer;font:inherit}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px max(4vw,14px) calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
+.sheet h2{font-size:17px;margin:0 0 4px}.sheet p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.sheet .act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet .pill{min-height:48px;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;font-size:14px;max-width:calc(100% - 24px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.toast{width:max-content}.toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast button{flex:none;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--pink);color:#fff;font-weight:700;white-space:nowrap}
+</style>
+<div id="inputView" class="band" hidden>
+  <h1>성과 입력</h1>
+  <p class="sub hsub">곡마다 4개 난이도를 한 줄에서 바로 입력하세요. 칸을 누를 때마다 미기록 → 클리어 → FC → AP로 바뀌고, 위에서 상태를 골라두면 누르는 칸이 그 상태로 바로 찍혀요.</p>
+  <div class="inTools iBar">
+    <div class="grp" id="iBrush"><span>칸을 누르면</span>
+      <button class="pill" data-b="cycle" aria-pressed="true">순환</button>
+      <button class="pill b-cl" data-b="1" aria-pressed="false">클리어</button>
+      <button class="pill b-fc" data-b="2" aria-pressed="false">FC</button>
+      <button class="pill b-ap" data-b="3" aria-pressed="false">AP</button>
+      <button class="pill" data-b="0" aria-pressed="false">지우기</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="iCascade">FC·AP 찍으면 하위 난이도도 채우기</label>
+  </div>
+  <details class="flt" id="iFlt" open><summary><span>필터 · 정렬</span><small id="iFltSum"></small></summary>
+  <div class="inTools fltIn">
+    <select id="iBand" class="pill" aria-label="밴드"></select>
+    <select id="iKind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option><option value="new">NEW만</option></select>
+    <select id="iSort" class="pill" aria-label="정렬">
+      <option value="band">밴드순</option><option value="name">이름순</option>
+      <option value="lv3">EXPERT 레벨 높은순</option><option value="lv3a">EXPERT 레벨 낮은순</option><option value="lv2">HARD 레벨 높은순</option>
+      <option value="todo">EXPERT 미기록 먼저</option><option value="best">EXPERT 높은 기록 먼저</option><option value="prog">전체 진행도 낮은순</option>
+    </select>
+    <input type="search" id="iQ" placeholder="곡 검색" aria-label="곡 검색">
+  </div></details>
+  <div class="ilist">
+    <div class="ihead" aria-hidden="true"><span id="iCount">곡</span><span style="color:#2f8fe0">EASY</span><span style="color:#3aa84a">NORMAL</span><span style="color:#f08a00">HARD</span><span style="color:#e5364b">EXPERT</span></div>
+    <div id="iList" class="ilist"></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="shT" hidden>
+  <h2 id="shT">레벨 일괄 입력</h2>
+  <p id="shP"></p>
+  <div class="act">
+    <button class="pill b-cl" aria-pressed="true" data-all="1">모두 클리어 이상</button>
+    <button class="pill b-fc" aria-pressed="true" data-all="2">모두 FC 이상</button>
+    <button class="pill b-ap" aria-pressed="true" data-all="3">모두 AP</button>
+    <button class="pill" data-all="0">모두 지우기</button>
+  </div>
+  <div class="act" style="grid-template-columns:1fr;margin-top:8px"><button class="pill" data-all="x">닫기</button></div>
+</div>
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,8,14,.82);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:16px max(4vw,14px) calc(16px + env(safe-area-inset-bottom))}
+.ov .imgw{overflow:auto;border-radius:12px;display:grid;place-items:start center}
+.ov img{width:min(100%,720px);height:auto;border-radius:12px;display:block}
+.ov>div:last-child{position:relative;z-index:1}
+.ov .act{justify-content:center}.ov .pill{min-height:48px}
+.ov p{margin:0;text-align:center;color:#e8e4ee;font-size:14px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="이미지 미리보기" hidden>
+  <div class="imgw"><img id="ovImg" alt="내보낸 이미지 미리보기"></div>
+  <div><p id="ovMsg">저장이 안 되면 이미지를 길게 눌러 저장하세요.</p>
+  <div class="act"><button class="pill b-ap" aria-pressed="true" id="ovSave">PNG로 저장</button><button class="pill" id="ovClose">닫기</button></div></div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastU">되돌리기</button></div>
+
+<div id="calcView" class="band" hidden>
+  <div class="calc">
+    <div>
+      <h1>정확도 계산</h1>
+      <p class="sub">판정 개수를 넣으면 정확도와 AP · FC 여부를 바로 보여줘요. 전부 PERFECT면 100%예요.</p>
+      <div class="pick">
+        <select id="cSong" aria-label="곡 선택 (선택 사항)"></select>
+        <div class="cdiffs" id="cDiffs" role="group" aria-label="난이도"></div>
+        <input id="cTotal" type="number" min="0" inputmode="numeric" placeholder="총 노트 수 (선택 · 입력하면 개수 검산)" aria-label="총 노트 수">
+      </div>
+      <div class="jd" id="jd"></div>
+      <div class="act"><button class="pill" id="cClear">모두 0으로</button><button class="pill" id="cSave">서열표에 기록</button></div>
+      <p class="msg" id="cMsg"></p>
+    </div>
+    <div class="rmini" id="rMini" aria-hidden="true"><span class="rank" id="mRank">입력 대기</span><b id="mAcc">0.00%</b><small id="mInfo"></small></div>
+    <div class="res" aria-live="polite">
+      <span class="rank" id="rRank">입력 대기</span>
+      <div class="big" id="rAcc">0.00<small>%</small></div>
+      <div class="jbar" id="rBar"></div>
+      <dl class="kv">
+        <dt>총 노트</dt><dd id="rTot">0</dd>
+        <dt>PERFECT 비율</dt><dd id="rPer">0.00%</dd>
+        <dt>JUST 비율 (PERFECT 중)</dt><dd id="rJust">–</dd>
+        <dt>AP까지 남은 판정</dt><dd id="rToAP">–</dd>
+        <dt>콤보 끊긴 횟수 (BAD+MISS)</dt><dd id="rBrk">0</dd>
+        <dt>판정 점수 합</dt><dd id="rPts">0 / 0</dd>
+      </dl>
+      <p class="warn" id="rWarn"></p>
+      <details>
+        <summary>정확도 가중치 바꾸기</summary>
+        <p class="sub" style="font-size:13px">아워노트는 정확도 공식을 공개하지 않아서, 기본값은 PERFECT 3 · GREAT 2 · GOOD 1 · BAD/MISS 0 점으로 계산해요. 원하는 비율로 바꿀 수 있어요.</p>
+        <div class="wts" id="wts"></div>
+        <div class="act"><button class="pill" id="wReset">기본값</button></div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const BANDS={mygo:["MyGO!!!!!","#3388bb"],ave:["Ave Mujica","#8a1c3c"],yume:["夢限大みゅーたいぷ","#ff6fb5"],mill:["millsage","#38b28e"],dumb:["一家Dumb Rock!","#f08a24"],etc:["기타","#9aa3ad"]};
+const DIFFS=[["EASY","#2f8fe0"],["NORMAL","#3aa84a"],["HARD","#f08a00"],["EXPERT","#e5364b"]];
+// [곡, 밴드, 커버여부, EASY, NORMAL, HARD, EXPERT]
+const BASE=[
+["迷星叫","mygo",0,9,13,20,25],["壱雫空","mygo",0,7,14,21,27],["碧天伴走","mygo",0,7,12,19,27],["影色舞","mygo",0,6,11,18,25],["潜在表明","mygo",0,6,15,18,23],["音一会","mygo",0,8,13,18,25],["春日影(MyGO!!!!! ver.)","mygo",0,6,11,15,20],["詩超絆","mygo",0,11,14,19,26],["迷路日々","mygo",0,7,12,17,27],["無路矢","mygo",0,8,13,17,23],["名無声","mygo",0,6,10,20,25],["歩拾道","mygo",0,6,16,19,23],["端程山","mygo",0,10,13,19,24],["砂寸奏","mygo",0,6,13,20,24],["焚音打","mygo",0,10,15,23,29],["聿日箋秋","mygo",0,8,11,17,25],["往欄印","mygo",0,8,15,23,28],["証命讃歌","mygo",0,8,13,22,26],["世点彩","mygo",0,7,13,17,24],["回層浮","mygo",0,8,13,20,25],["春日影","etc",0,5,11,16,22],
+["ないものねだり","mygo",1,7,13,21,25],["青春コンプレックス","mygo",1,8,13,20,25],["シャルル","mygo",1,6,12,16,21],["ホワイトノイズ","mygo",1,6,13,18,24],["空に歌えば","mygo",1,7,15,22,26],["過去を喰らう","mygo",1,7,13,19,25],["ノンブレス・オブリージュ","mygo",1,7,14,20,26],
+["Ave Mujica","ave",0,8,13,21,27],["KiLLKiSS","ave",0,8,13,21,28],["Imprisoned XII","ave",0,7,12,17,22],["Crucifix X","ave",0,8,11,16,23],["八芒星ダンス","ave",0,7,15,17,26],["顔","ave",0,7,11,17,24],["天球(そら)のMúsica","ave",0,7,15,18,25],["Symbol I : △","ave",0,8,13,19,26],["Symbol II : 🜁","ave",0,8,11,20,25],["Symbol III : ▽","ave",0,5,9,15,21],["Symbol IV : 🜃","ave",0,8,13,17,24],["Ether","ave",0,8,11,18,26],["黒のバースデイ","ave",0,6,13,20,26],["Choir 'S' Choir","ave",0,6,13,18,25],["Mas?uerade Rhapsody Re?uest","ave",0,10,15,22,28],["碧い瞳の中に","ave",0,5,9,15,21],["The Whole Blue World","ave",0,10,13,19,27],["神の名を","ave",0,6,11,18,26],["ふたつの月 ~Deep Into The Forest~","ave",0,6,11,18,25],
+["堕天","ave",1,9,14,18,26],["残酷な天使のテーゼ","ave",1,6,13,17,23],["暗黒天国","ave",1,6,12,20,25],["KINGS","ave",1,7,12,17,24],["ファタール","ave",1,7,13,17,25],["怪物","ave",1,7,11,17,25],["Abracadabra","ave",1,6,12,18,25],
+["†animaるパーティ†開催中†","yume",0,7,12,19,26],["エンプティパペット","yume",0,9,14,18,26],["限界現実サバイブ天使","yume",0,8,12,19,27],["ビッグマウス","yume",0,7,13,17,24],["夢現妄想世界","yume",0,6,12,19,26],["コハク","yume",0,8,14,19,25],["真夜中遊園地","yume",0,9,14,21,26],["チューニング","yume",0,5,11,17,23],["超惑星Xへの旅","yume",0,6,13,20,26],["TearJerker","yume",0,8,14,18,25],["Face The Next","yume",0,8,13,18,24],["in my words","yume",0,7,14,19,25],["愛は衝動","yume",0,7,13,18,24],["これはぼくたちの生存のあらすじ","yume",0,9,14,23,27],["うちゅうのふしぎ","yume",0,5,10,16,22],["夢我夢中","yume",0,7,15,19,26],["新人類は仮想世界の夢を見るか？","yume",0,8,13,22,27],["KEEP ON","yume",0,7,12,16,25],
+["オリオンをなぞる","yume",1,6,12,19,23],["唱","yume",1,8,12,17,23],["UNDEAD","yume",1,9,14,20,24],["六兆年と一夜物語","yume",1,7,13,21,26],["ちゅ、多様性。","yume",1,8,13,19,24],
+["起死開戦","mill",0,8,13,21,28],["カーネーションの咲く日に","mill",0,7,14,20,26],["鳴らす","mill",0,8,13,18,25],["everscape","mill",0,7,14,20,28],["Odd Dice","mill",0,7,15,22,28],["反照は背理","mill",0,9,16,23,28],
+["ロウワー","mill",1,6,13,19,26],["Pretender","mill",1,5,11,17,22],["青のすみか","mill",1,6,10,16,21],["unravel","mill",1,5,13,18,24],["Stellar Stellar","mill",1,7,13,18,25],["ドラマツルギー","mill",1,8,13,18,26],
+["ホーミー・タイッ！！","dumb",0,10,15,22,26],["ピースフル・ピーシーズ！","dumb",0,7,14,20,26],["Keep on Riddim","dumb",0,9,14,22,27],["ジャイアント・キラー・チューン","dumb",0,5,14,20,23],["アイライク・ユアライク","dumb",0,7,12,17,25],
+["イケナイ太陽","dumb",1,8,13,17,21],["革命道中","dumb",1,6,11,17,23],["Mela!","dumb",1,5,10,17,23],["サムライハート(Some Like It Hot!!)","dumb",1,5,12,17,23],["微笑みの爆弾","dumb",1,7,12,17,24],["ハレ晴レユカイ","dumb",1,7,14,17,23]
+];
+const KEY="ournotes-tier-v2";
+// 출시(9/24) 이후 추가된 곡의 추가일
+const ADDED={"ちゅ、多様性。":"2026-09-25","空に歌えば":"2026-09-26","Stellar Stellar":"2026-09-27","ファタール":"2026-09-28","微笑みの爆弾":"2026-09-29","過去を喰らう":"2026-10-03","夢我夢中":"2026-10-08","神の名を":"2026-10-16","Odd Dice":"2026-10-17","新人類は仮想世界の夢を見るか？":"2026-10-23","アイライク・ユアライク":"2026-10-26","ノンブレス・オブリージュ":"2026-10-28","怪物":"2026-10-28","Abracadabra":"2026-10-31","ハレ晴レユカイ":"2026-11-02","世点彩":"2026-11-11","ふたつの月 ~Deep Into The Forest~":"2026-11-17","KEEP ON":"2026-11-27","回層浮":"2026-11-28","反照は背理":"2026-11-29","ドラマツルギー":"2026-12-04"};
+const NEW_DAYS=21,FEEL=["","상","중","하"];
+let view=false,mine=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={rec:{},extra:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.rec)st=s;else{const o=JSON.parse(localStorage.getItem("ournotes-tier-v1"));if(o&&o.rec){for(const[k,v]of Object.entries(o.rec))st.rec[k.replace(/^[a-z]+:/,"")+"|3"]=v}}}catch(e){}
+const store=()=>{if(view)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>{st.updated=Date.now();store()};
+st.feel=st.feel||{};
+let brush="cycle",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind="all";
+try{const o=JSON.parse(localStorage.getItem(KEY+"-sort"));if(o){sortBy=o.s||sortBy;lvOrder=o.l||lvOrder;kind=o.k||kind}}catch(e){}
+try{const v=+localStorage.getItem(KEY+"-d");if(v>=0&&v<4&&localStorage.getItem(KEY+"-d")!==null)d=v}catch(e){}
+const all=()=>BASE.map(([n,b,c,...L])=>({n,b,c,L,t:ADDED[n]})).concat(st.extra.map(x=>({n:x.n,b:x.b,c:0,L:x.L,t:x.t})));
+const isNew=s=>{if(!s.t)return false;const t=typeof s.t==="number"?new Date(s.t):new Date(+s.t.slice(0,4),+s.t.slice(5,7)-1,+s.t.slice(8,10));return (Date.now()-t)/864e5<NEW_DAYS};
+const kindOk=(s,k)=>k==="all"||(k==="orig"&&!s.c)||(k==="cover"&&s.c)||(k==="new"&&isNew(s));
+const FL=id=>(st.feel||{})[id]||0;
+/* 앨범 재킷: GitHub Pages 같은 일반 호스팅에서만 켜져요 (Claude 아티팩트는 외부 이미지를 막아요) */
+const ART_OK=!/claudeusercontent|frame\./.test(location.hostname)&&/^https?:$/.test(location.protocol);
+const AK=KEY+"-art";let art={};try{art=JSON.parse(localStorage.getItem(AK))||{}}catch(e){}
+let artOn=ART_OK;try{const v=localStorage.getItem(KEY+"-arton");if(v!==null)artOn=ART_OK&&v==="1"}catch(e){}
+const artU=s=>{const a=artOn&&art[s.n];return a&&/^https:\/\//.test(a.u||"")?a:null};
+const jk=s=>{const a=artU(s);return a?`<img class="jk" src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""};
+const ijk=s=>{const a=artU(s);return a?`<a class="ijk" href="${esc(/^https:\/\//.test(a.l||"")?a.l:"https://music.apple.com/")}" target="_blank" rel="noopener" title="Apple Music에서 보기"><img src="${esc(a.u)}" alt="${esc(s.n)} 재킷" loading="lazy" referrerpolicy="no-referrer"></a>`:""};
+const TAG=["","C","FC","AP"],$=id=>document.getElementById(id);
+
+function render(){
+  document.documentElement.style.setProperty("--d",DIFFS[d][1]);
+  $("diffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===d));
+  $("sTitle").textContent=DIFFS[d][0]+" 달성 현황";
+  const f=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&(!q||s.n.toLowerCase().includes(q)));
+  const lvs=[...new Set(f.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
+  const R=s=>st.rec[s.n+"|"+d]||0,A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS),F=s=>FL(s.n+"|"+d)||9;
+  const cmp={band:()=>0,feel:(a,b)=>F(a)-F(b),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),
+    todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
+  const order=(a,b)=>cmp(a,b)||bi.indexOf(a.b)-bi.indexOf(b.b);
+  $("board").innerHTML=lvs.length?lvs.map(l=>{const g=f.filter(s=>s.L[d]===l).sort(order);const done=g.filter(s=>st.rec[s.n+"|"+d]).length;
+    return `<section class="row"><button class="lv lvbtn" data-lv="${l}" aria-label="레벨 ${l} 일괄 입력"><b>${l}</b><small>${done}/${g.length}</small></button><div class="songs">${g.map((s,i)=>{const id=s.n+"|"+d,v=st.rec[id]||0,fl=FL(id);
+    const head=sortBy==="feel"&&g.some(x=>FL(x.n+"|"+d))&&(i===0||F(g[i-1])!==F(s))?`<span class="fgl">${fl?"체감 "+FEEL[fl]:"미분류"}</span>`:"";
+    return head+`<button class="song s${v}" data-id="${esc(id)}" aria-label="${esc(s.n)} ${["미기록","클리어","FC","AP"][v]}${fl?" 체감 "+FEEL[fl]:""}"><span class="dot" style="background:${BANDS[s.b][1]}"></span>${jk(s)}${esc(s.n)}${isNew(s)?'<span class="nw">NEW</span>':""}${s.c?'<span class="cv">커버</span>':""}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${v?`<span class="tag">${TAG[v]}</span>`:""}</button>`}).join("")}</div></section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+  const opt=id=>{const e=$(id);return e.options[e.selectedIndex]?.text||""};
+  $("fltSum").textContent=[band==="all"?"전체 밴드":BANDS[band][0],opt("kind"),opt("sort").replace(/ \(.*\)/,""),q?`"${q}"`:""].filter(Boolean).join(" · ");
+  const tot=f.length,c=[0,0,0,0];f.forEach(s=>c[st.rec[s.n+"|"+d]||0]++);
+  $("sAP").textContent=c[3];$("sFC").textContent=c[2];$("sCL").textContent=c[1];$("sNO").textContent=c[0];
+  $("bar").innerHTML=[[3,"--ap"],[2,"--fc"],[1,"--cl"]].map(([k,v])=>`<i style="width:${tot?c[k]/tot*100:0}%;background:var(${v})" title="${TAG[k]} ${c[k]}"></i>`).join("");
+}
+
+$("diffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
+$("bands").insertAdjacentHTML("beforeend",`<button class="pill" data-k="all" aria-pressed="true">전체</button>`+Object.entries(BANDS).map(([k,[n]])=>`<button class="pill" data-k="${k}" aria-pressed="false">${esc(n)}</button>`).join(""));
+$("aBand").innerHTML=Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
+
+$("diffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;d=+b.dataset.d;try{localStorage.setItem(KEY+"-d",d)}catch(e){}render()});
+$("bands").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;band=b.dataset.k;$("bands").querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("brush").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;brush=b.dataset.b;$("brush").querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+$("sort").value=sortBy;$("lvOrder").value=lvOrder;
+const sortSave=()=>{try{localStorage.setItem(KEY+"-sort",JSON.stringify({s:sortBy,l:lvOrder,k:kind}))}catch(e){}};
+$("kind").value=kind;$("kind").addEventListener("change",e=>{kind=e.target.value;sortSave();render()});
+$("sort").addEventListener("change",e=>{sortBy=e.target.value;sortSave();render()});
+$("lvOrder").addEventListener("change",e=>{lvOrder=e.target.value;sortSave();render()});
+let cascade=false;try{cascade=localStorage.getItem(KEY+"-cascade")==="1"}catch(e){}
+const LBL=["미기록","클리어","FC","AP"];
+function setRec(n,di,v){const id=n+"|"+di;if(v)st.rec[id]=v;else delete st.rec[id];
+  if(cascade&&v>=2)for(let k=0;k<di;k++){const j=n+"|"+k;if((st.rec[j]||0)<v)st.rec[j]=v}}
+let tt;function toast(m){$("toastT").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4000)}
+function undo(){if(!hist.length)return false;st=JSON.parse(hist.pop());save();render();iRender();if(!$("chartView").hidden){profile();charts()}return true}
+$("toastU").addEventListener("click",()=>{undo();$("toast").hidden=true});
+$("board").addEventListener("click",e=>{
+  const lb=e.target.closest(".lvbtn");if(lb){openSheet(+lb.dataset.lv);return}
+  const b=e.target.closest(".song");if(!b)return;const id=b.dataset.id,cur=st.rec[id]||0,n=id.slice(0,id.lastIndexOf("|"));
+  if(brush==="feel"){hist.push(JSON.stringify(st));const nf=(FL(id)+1)%4;if(nf)st.feel[id]=nf;else delete st.feel[id];save();render();toast(`${n} ${DIFFS[d][0]} 체감 → ${nf?FEEL[nf]:"미분류"}`);return}
+  hist.push(JSON.stringify(st));const nv=brush==="cycle"?(cur+1)%4:+brush;setRec(n,d,nv);save();render();toast(`${n} ${DIFFS[d][0]} → ${LBL[nv]}`)});
+
+/* ---- 레벨 일괄 입력 ---- */
+let shLv=0;
+const lvSongs=l=>all().filter(s=>s.L[d]===l&&(band==="all"||s.b===band)&&(!q||s.n.toLowerCase().includes(q)));
+function openSheet(l){shLv=l;$("shT").textContent=`${DIFFS[d][0]} 레벨 ${l} 일괄 입력`;
+  $("shP").textContent=`지금 보이는 ${lvSongs(l).length}곡에 적용돼요. 이미 더 높은 기록은 그대로 둬요.`;$("sheet").hidden=false;$("sheet").querySelector("button").focus()}
+$("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;const a=b.dataset.all;$("sheet").hidden=true;if(a==="x")return;
+  const v=+a,g=lvSongs(shLv);hist.push(JSON.stringify(st));
+  g.forEach(s=>{const cur=st.rec[s.n+"|"+d]||0;setRec(s.n,d,v===0?0:Math.max(cur,v))});save();render();
+  toast(`레벨 ${shLv} ${g.length}곡 → ${v?LBL[v]+(v<3?" 이상":""):"지움"}`)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").hidden=true});
+
+/* ---- 성과 입력 ---- */
+let iBrush="cycle",iBand="all",iQ="",iSort="band",iKind="all";
+$("iBand").innerHTML=`<option value="all">전체 밴드</option>`+Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
+$("iCascade").checked=cascade;
+function iRender(){
+  if($("inputView").hidden)return;
+  let f=all().filter(s=>(iBand==="all"||s.b===iBand)&&kindOk(s,iKind)&&(!iQ||s.n.toLowerCase().includes(iQ)));
+  const R=(s,k)=>st.rec[s.n+"|"+k]||0,P=s=>[0,1,2,3].reduce((a,k)=>a+R(s,k),0);
+  const C={name:(a,b)=>a.n.localeCompare(b.n,"ja"),lv3:(a,b)=>b.L[3]-a.L[3],lv3a:(a,b)=>a.L[3]-b.L[3],lv2:(a,b)=>b.L[2]-a.L[2],
+    todo:(a,b)=>(R(a,3)?1:0)-(R(b,3)?1:0)||b.L[3]-a.L[3],best:(a,b)=>R(b,3)-R(a,3)||b.L[3]-a.L[3],prog:(a,b)=>P(a)-P(b)||b.L[3]-a.L[3]}[iSort];
+  if(C)f=f.slice().sort(C);
+  $("iCount").textContent=`${f.length}곡`;
+  $("iFltSum").textContent=[$("iBand").options[$("iBand").selectedIndex].text,$("iKind").options[$("iKind").selectedIndex].text,$("iSort").options[$("iSort").selectedIndex].text,iQ?`"${iQ}"`:""].filter(Boolean).join(" · ");
+  $("iList").innerHTML=f.length?f.map(s=>`<div class="irow"><span class="nm">${ijk(s)}<span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(s.n)}</span>${isNew(s)?'<span class="nw">NEW</span>':""}</span>${s.L.map((l,di)=>{const v=st.rec[s.n+"|"+di]||0;
+    return `<button class="st s${v}" data-n="${esc(s.n)}" data-d="${di}" aria-label="${esc(s.n)} ${DIFFS[di][0]} 레벨 ${l} ${LBL[v]}"><b>${v?TAG[v]:l}</b><small>${v?"Lv."+l:"–"}</small></button>`}).join("")}</div>`).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+}
+$("iList").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const n=b.dataset.n,di=+b.dataset.d,cur=st.rec[n+"|"+di]||0;
+  hist.push(JSON.stringify(st));const nv=iBrush==="cycle"?(cur+1)%4:+iBrush;setRec(n,di,nv);save();iRender();toast(`${n} ${DIFFS[di][0]} → ${LBL[nv]}`)});
+$("iBrush").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;iBrush=b.dataset.b;$("iBrush").querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("iBand").addEventListener("change",e=>{iBand=e.target.value;iRender()});
+$("iSort").addEventListener("change",e=>{iSort=e.target.value;iRender()});
+$("iKind").addEventListener("change",e=>{iKind=e.target.value;iRender()});
+$("iQ").addEventListener("input",e=>{iQ=e.target.value.trim().toLowerCase();iRender()});
+$("iCascade").addEventListener("change",e=>{cascade=e.target.checked;try{localStorage.setItem(KEY+"-cascade",cascade?"1":"0")}catch(x){}});
+$("add").addEventListener("submit",e=>{e.preventDefault();const n=$("aName").value.trim(),L=[0,1,2,3].map(i=>+$("a"+i).value);if(!n||L.some(x=>!x))return;
+  if(all().some(s=>s.n===n)){$("addMsg").textContent="이미 있는 곡이에요";return}
+  hist.push(JSON.stringify(st));st.extra.push({n,b:$("aBand").value,L,t:Date.now()});save();render();$("aName").value="";$("addMsg").textContent=`"${n}" 추가했어요`});
+$("undo").addEventListener("click",()=>{if(!hist.length){$("addMsg").textContent="되돌릴 기록이 없어요";return}st=JSON.parse(hist.pop());save();render();$("addMsg").textContent="마지막 변경을 되돌렸어요"});
+$("copy").addEventListener("click",async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("code").value=code;
+  try{await navigator.clipboard.writeText(code);$("bMsg").textContent="복사했어요. 다른 기기에서 붙여넣고 불러오기 하세요."}catch(e){$("bMsg").textContent="위 코드를 직접 복사해 주세요."}});
+$("load").addEventListener("click",()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob($("code").value.trim()))));if(!s.rec)throw 0;hist.push(JSON.stringify(st));st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();render();$("bMsg").textContent="기록을 불러왔어요."}catch(e){$("bMsg").textContent="코드가 올바르지 않아요."}});
+let armed=false;$("reset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;e.target.textContent="전체 초기화"},3000);return}
+  hist.push(JSON.stringify(st));st={rec:{},extra:[],acc:{},feel:{},profile:st.profile};save();render();armed=false;e.target.textContent="전체 초기화";$("bMsg").textContent="초기화했어요. 되돌리기로 복구할 수 있어요."});
+render();
+
+/* ---- 정확도 계산 ---- */
+const J=[["PERFECT","#f2b705"],["GREAT","#ff3d8b"],["GOOD","#3aa7ff"],["BAD","#8a8f98"],["MISS","#555a63"]];
+const WDEF=[3,2,1,0,0],CK=KEY+"-calc";
+let cs={n:[0,0,0,0,0],just:0,w:WDEF.slice(),song:"",d:3,total:""};
+try{const s=JSON.parse(localStorage.getItem(CK));if(s&&s.n)cs={...cs,...s}}catch(e){}
+const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(cs))}catch(e){}};
+const fmt=x=>(Math.floor(x*100)/100).toFixed(2);
+
+$("cSong").innerHTML=`<option value="">곡 선택 안 함</option>`+Object.entries(BANDS).map(([k,[bn]])=>`<optgroup label="${esc(bn)}">${all().filter(s=>s.b===k).map(s=>`<option value="${esc(s.n)}">${esc(s.n)}</option>`).join("")}</optgroup>`).join("");
+$("cDiffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
+$("jd").innerHTML=`<div class="j just" style="--jc:#c99700"><b>JUST</b><input id="jJ" type="number" min="0" inputmode="numeric" aria-label="JUST 개수 (PERFECT에 포함)"><button data-s="J" data-v="-1" aria-label="JUST 1 감소">−</button><button data-s="J" data-v="1" aria-label="JUST 1 증가">+</button></div>`
+ +J.map(([n,c],i)=>`<div class="j" style="--jc:${c}"><b>${n}</b><input id="j${i}" type="number" min="0" inputmode="numeric" aria-label="${n} 개수"><button data-s="${i}" data-v="-1" aria-label="${n} 1 감소">−</button><button data-s="${i}" data-v="1" aria-label="${n} 1 증가">+</button></div>`).join("");
+$("wts").innerHTML=J.map(([n],i)=>`<label>${n}<input id="w${i}" type="number" min="0" step="0.1" inputmode="decimal"></label>`).join("");
+
+function calc(){
+  $("cSong").value=cs.song;$("cTotal").value=cs.total;
+  $("cDiffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cs.d));
+  cs.n.forEach((v,i)=>{if(document.activeElement!==$("j"+i))$("j"+i).value=v||""});
+  if(document.activeElement!==$("jJ"))$("jJ").value=cs.just||"";
+  cs.w.forEach((v,i)=>{if(document.activeElement!==$("w"+i))$("w"+i).value=v});
+  const n=cs.n,tot=n.reduce((a,b)=>a+b,0),wmax=Math.max(...cs.w)||1;
+  const pts=n.reduce((a,v,i)=>a+v*cs.w[i],0),acc=tot?pts/(tot*wmax)*100:0;
+  $("rAcc").innerHTML=`${fmt(acc)}<small>%</small>`;
+  const r=!tot?0:(n[1]+n[2]+n[3]+n[4]===0?3:(n[3]+n[4]===0?2:1));
+  $("rRank").className="rank r"+r;$("rRank").textContent=["입력 대기","CLEAR","FULL COMBO","ALL PERFECT"][r];
+  $("mRank").className="rank r"+r;$("mRank").textContent=["입력 대기","CLEAR","FC","AP"][r];$("mAcc").textContent=fmt(acc)+"%";
+  $("mInfo").textContent=tot?(r===3?"AP 달성":`AP까지 ${n[1]+n[2]+n[3]+n[4]}개`):"";
+  $("rBar").innerHTML=tot?n.map((v,i)=>`<i style="width:${v/tot*100}%;background:${J[i][1]}" title="${J[i][0]} ${v}"></i>`).join(""):"";
+  $("rTot").textContent=tot;$("rPer").textContent=fmt(tot?n[0]/tot*100:0)+"%";
+  $("rJust").textContent=cs.just&&n[0]?fmt(cs.just/n[0]*100)+"%":"–";
+  $("rToAP").textContent=tot?(r===3?"달성!":`${n[1]+n[2]+n[3]+n[4]}개`):"–";
+  $("rBrk").textContent=n[3]+n[4];
+  $("rPts").textContent=`${+pts.toFixed(1)} / ${+(tot*wmax).toFixed(1)}`;
+  const T=+cs.total,w=[];
+  if(T&&tot!==T)w.push(tot<T?`총 노트보다 ${T-tot}개 적어요`:`총 노트보다 ${tot-T}개 많아요`);
+  if(cs.just>n[0])w.push("JUST는 PERFECT 개수보다 많을 수 없어요");
+  $("rWarn").textContent=w.join(" · ");
+  csave();
+}
+const setN=(k,v)=>{v=Math.max(0,Math.floor(+v||0));if(k==="J")cs.just=v;else cs.n[+k]=v};
+$("jd").addEventListener("input",e=>{const id=e.target.id;if(!id)return;setN(id==="jJ"?"J":id.slice(1),e.target.value);calc()});
+$("jd").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s,cur=k==="J"?cs.just:cs.n[+k];setN(k,cur+ +b.dataset.v);calc()});
+$("wts").addEventListener("input",e=>{const i=+e.target.id.slice(1);cs.w[i]=Math.max(0,+e.target.value||0);calc()});
+$("wReset").addEventListener("click",()=>{cs.w=WDEF.slice();calc()});
+$("cSong").addEventListener("change",e=>{cs.song=e.target.value;calc()});
+$("cTotal").addEventListener("input",e=>{cs.total=e.target.value;calc()});
+$("cDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;cs.d=+b.dataset.d;calc()});
+$("cClear").addEventListener("click",()=>{cs.n=[0,0,0,0,0];cs.just=0;calc();$("cMsg").textContent="판정 개수를 비웠어요"});
+$("cSave").addEventListener("click",()=>{const n=cs.n,tot=n.reduce((a,b)=>a+b,0);
+  if(!cs.song){$("cMsg").textContent="먼저 곡을 선택해 주세요";return}
+  if(!tot){$("cMsg").textContent="판정 개수를 입력해 주세요";return}
+  const r=n[1]+n[2]+n[3]+n[4]===0?3:(n[3]+n[4]===0?2:1),id=cs.song+"|"+cs.d,cur=st.rec[id]||0;
+  const wmax=Math.max(...cs.w)||1,acc=+(n.reduce((a,v,i)=>a+v*cs.w[i],0)/(tot*wmax)*100).toFixed(2);
+  st.acc=st.acc||{};const prevAcc=st.acc[id]||0;
+  if(r<=cur&&acc<=prevAcc){$("cMsg").textContent=`이미 ${["","클리어","FC","AP"][cur]} · ${prevAcc}% 기록이 있어서 그대로 뒀어요`;return}
+  hist.push(JSON.stringify(st));if(r>cur)st.rec[id]=r;if(acc>prevAcc)st.acc[id]=acc;save();render();
+  $("cMsg").textContent=`${cs.song} ${DIFFS[cs.d][0]}: ${["","클리어","FC","AP"][Math.max(r,cur)]} · 최고 정확도 ${Math.max(acc,prevAcc)}%로 기록했어요`});
+calc();
+
+/* ---- 달성 그래프 ---- */
+function charts(){
+  const songs=all(),acc=st.acc||{};
+  $("charts").innerHTML=DIFFS.map(([dn,dc],di)=>{
+    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b);
+    let tc=[0,0,0,0];
+    const cols=lvs.map(l=>{const g=songs.filter(s=>s.L[di]===l),c=[0,0,0,0],as=[];
+      g.forEach(s=>{const id=s.n+"|"+di;c[st.rec[id]||0]++;if(acc[id])as.push(acc[id])});c.forEach((v,i)=>tc[i]+=v);
+      const done=c[1]+c[2]+c[3],avg=as.length?as.reduce((a,b)=>a+b,0)/as.length:0;
+      const seg=[[1,"--cl"],[2,"--fc"],[3,"--ap"]].map(([k,v])=>c[k]?`<i style="height:${c[k]/g.length*100}%;background:var(${v})" title="${["","클리어","FC","AP"][k]} ${c[k]}곡"></i>`:"").join("");
+      return `<div class="col" aria-label="레벨 ${l}: ${g.length}곡 중 AP ${c[3]}, FC ${c[2]}, 클리어 ${c[1]}"><span class="cnt">${done}/${g.length}</span><div class="stk">${seg}</div><span class="lvl">${l}</span><span class="acc">${avg?fmt(avg)+"%":""}</span></div>`}).join("");
+    const T=songs.length,pct=x=>Math.round(x/T*100);
+    return `<section class="ch" style="--c:${dc}"><h2>${dn}<small>AP ${tc[3]} · FC ${tc[2]} · 클리어 ${tc[1]} / ${T}곡 (${pct(tc[1]+tc[2]+tc[3])}%)</small></h2><div class="cols">${cols}</div></section>`}).join("");
+}
+
+/* ---- 프로필 ---- */
+const P=()=>st.profile||(st.profile={});
+function profile(){
+  const p=P();
+  for(const[k,id]of[["name","pName"],["rank","pRank"],["id","pId"]])if(document.activeElement!==$(id))$(id).value=p[k]||"";
+  $("pAva").style.backgroundImage=p.ava?`url("${p.ava}")`:"";$("pAva").textContent=p.ava?"":"사진";
+  if(st.updated){const t=new Date(st.updated),z=x=>String(x).padStart(2,"0");$("pUpd").textContent=`${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}`}else $("pUpd").textContent="-";
+  const songs=all(),row=(min)=>DIFFS.map((_,di)=>`<td>${songs.filter(s=>(st.rec[s.n+"|"+di]||0)>=min).length}</td>`).join("");
+  $("sumB").innerHTML=`<tr><th><span class="bd p" title="ALL PERFECT">P</span></th>${row(3)}</tr><tr><th><span class="bd f" title="FULL COMBO (AP 포함)">F</span></th>${row(2)}</tr><tr><th><span class="bd c" title="CLEAR (FC·AP 포함)">C</span></th>${row(1)}</tr>`;
+  $("sumF").innerHTML=`<tr><th>All</th>${DIFFS.map(()=>`<td>${songs.length}</td>`).join("")}</tr>`;
+}
+for(const[k,id]of[["name","pName"],["rank","pRank"],["id","pId"]])$(id).addEventListener("input",e=>{P()[k]=e.target.value.trim();store()});
+/* 프로필 사진 위치 편집 */
+const CV=$("cropCv"),CX=CV.getContext("2d"),CS=CV.width;
+let cImg=null,cSrc="",cz=1,cox=0,coy=0;const ptrs=new Map();let pinch=null;
+const cBase=()=>CS/Math.min(cImg.width,cImg.height);
+function cClamp(){const sc=cBase()*cz,mx=Math.max(0,(cImg.width*sc-CS)/2),my=Math.max(0,(cImg.height*sc-CS)/2);cox=Math.min(mx,Math.max(-mx,cox));coy=Math.min(my,Math.max(-my,coy))}
+function cDraw(){if(!cImg)return;cClamp();const sc=cBase()*cz,w=cImg.width*sc,h=cImg.height*sc;
+  CX.clearRect(0,0,CS,CS);CX.drawImage(cImg,CS/2+cox-w/2,CS/2+coy-h/2,w,h);
+  CX.fillStyle="rgba(0,0,0,.55)";CX.beginPath();CX.rect(0,0,CS,CS);CX.arc(CS/2,CS/2,CS/2-6,0,Math.PI*2,true);CX.fill("evenodd");
+  CX.strokeStyle="rgba(255,255,255,.9)";CX.lineWidth=4;CX.beginPath();CX.arc(CS/2,CS/2,CS/2-6,0,Math.PI*2);CX.stroke()}
+function openCrop(src,crop){const im=new Image();im.onload=()=>{cImg=im;cSrc=src;cz=crop?.z||1;cox=(crop?.x||0)*CS;coy=(crop?.y||0)*CS;$("cropZ").value=cz;$("crop").hidden=false;cDraw();$("cropOk").focus()};im.src=src}
+const toCv=e=>{const r=CV.getBoundingClientRect();return CS/r.width};
+CV.addEventListener("pointerdown",e=>{CV.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cz}}});
+CV.addEventListener("pointermove",e=>{const p=ptrs.get(e.pointerId);if(!p)return;const k=toCv();
+  if(ptrs.size===1){cox+=(e.clientX-p.x)*k;coy+=(e.clientY-p.y)*k}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()];cz=Math.min(4,Math.max(1,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));$("cropZ").value=cz}
+  cDraw()});
+const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null};
+CV.addEventListener("pointerup",endP);CV.addEventListener("pointercancel",endP);
+CV.addEventListener("wheel",e=>{e.preventDefault();cz=Math.min(4,Math.max(1,cz*(e.deltaY<0?1.08:1/1.08)));$("cropZ").value=cz;cDraw()},{passive:false});
+$("cropZ").addEventListener("input",e=>{cz=+e.target.value;cDraw()});
+$("cropCancel").addEventListener("click",()=>{$("crop").hidden=true});
+$("cropNew").addEventListener("click",()=>$("pFile").click());
+$("cropOk").addEventListener("click",()=>{cClamp();hist.push(JSON.stringify(st));const o=document.createElement("canvas"),S=200,f=S/CS,sc=cBase()*cz*f;o.width=o.height=S;
+  o.getContext("2d").drawImage(cImg,S/2+cox*f-cImg.width*sc/2,S/2+coy*f-cImg.height*sc/2,cImg.width*sc,cImg.height*sc);
+  const p=P();p.ava=o.toDataURL("image/jpeg",.88);p.avaSrc=cSrc;p.crop={z:+cz.toFixed(3),x:+(cox/CS).toFixed(4),y:+(coy/CS).toFixed(4)};
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){p.avaSrc="";toast("저장 공간이 부족해서 원본은 빼고 저장했어요")}
+  store();profile();$("crop").hidden=true;toast("프로필 사진을 바꿨어요")});
+$("pAva").addEventListener("click",()=>{const p=P();if(p.avaSrc)openCrop(p.avaSrc,p.crop);else $("pFile").click()});
+$("pFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const M=900,k=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);openCrop(c.toDataURL("image/jpeg",.85),null)};
+  img.onerror=()=>{URL.revokeObjectURL(u);toast("이 사진은 열 수 없어요")};img.src=u});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("crop").hidden=true});
+
+/* ---- 이미지로 내보내기 ---- */
+const X={bg:"#15131a",card:"#201d27",line:"#332e3c",ink:"#f1eef5",mute:"#a29cad",cl:"#3aa7ff",fc:"#ff3d8b",ap:"#f2b705"};
+const FF='"Noto Sans KR","M PLUS Rounded 1c","Noto Sans Symbols",sans-serif';
+const font=(s,w=500)=>`${w} ${s}px ${FF}`;
+const rrect=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const stFill=(c,v,x,y,w,h)=>{if(v===3){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,X.ap);g.addColorStop(.55,"#ff9ad1");g.addColorStop(1,"#8fd3ff");return g}return[X.card,X.cl,X.fc][v]};
+const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,"0");return `${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())}`};
+const W=1080,PD=40;
+function legend(c,y){let x=PD;[["미기록",X.line],["클리어",X.cl],["FC",X.fc],["AP",X.ap]].forEach(([t,col])=>{c.fillStyle=col;rrect(c,x,y-16,20,20,5);c.fill();c.fillStyle=X.mute;c.font=font(20);c.fillText(t,x+28,y);x+=c.measureText(t).width+60})}
+
+function drawTier(){
+  const songs=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&(!q||s.n.toLowerCase().includes(q)));
+  const lvs=[...new Set(songs.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
+  const R=s=>st.rec[s.n+"|"+d]||0,A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS);
+  const cmp={feel:(a,b)=>(FL(a.n+"|"+d)||9)-(FL(b.n+"|"+d)||9),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
+  const m=document.createElement("canvas").getContext("2d");m.font=font(22);
+  const LX=PD+96,LW=W-PD-LX-14,CH=50,GAP=10;
+  const blocks=lvs.map(l=>{const g=songs.filter(s=>s.L[d]===l).sort((a,b)=>cmp(a,b)||bi.indexOf(a.b)-bi.indexOf(b.b));let x=0,y=0;
+    const chips=g.map(s=>{let w=Math.min(LW,m.measureText(s.n).width+46+(FL(s.n+"|"+d)?36:0));if(x&&x+w>LW){x=0;y+=CH+GAP}const p={s,x,y,w};x+=w+GAP;return p});
+    return{l,g,chips,h:Math.max(y+CH+28,96)}});
+  const top=210,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+70;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  c.fillStyle=X.bg;c.fillRect(0,0,W,H);
+  c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 서열표",PD,84);
+  c.fillStyle=DIFFS[d][1];rrect(c,PD,108,168,44,12);c.fill();c.fillStyle="#fff";c.font=font(22,800);c.fillText(DIFFS[d][0],PD+20,138);
+  const cnt=[0,0,0,0];songs.forEach(s=>cnt[R(s)]++);
+  c.fillStyle=X.mute;c.font=font(22);c.fillText(`AP ${cnt[3]} · FC ${cnt[2]} · 클리어 ${cnt[1]} / ${songs.length}곡${band!=="all"?" · "+BANDS[band][0]:""}`,PD+188,138);
+  legend(c,186);
+  let y=top;
+  blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();
+    c.fillStyle=DIFFS[d][1];rrect(c,PD,y,84,b.h,16);c.fill();c.fillRect(PD+60,y,24,b.h);
+    c.fillStyle="#fff";c.textAlign="center";c.font=font(36,800);c.fillText(b.l,PD+42,y+b.h/2+8);
+    c.font=font(17);c.fillText(`${b.g.filter(s=>R(s)).length}/${b.g.length}`,PD+42,y+b.h/2+34);c.textAlign="left";
+    b.chips.forEach(p=>{const cx=LX+p.x,cy=y+14+p.y,v=R(p.s);c.fillStyle=stFill(c,v,cx,cy,p.w,CH);rrect(c,cx,cy,p.w,CH,12);c.fill();
+      if(!v){c.strokeStyle=X.line;c.lineWidth=2;c.stroke()}
+      c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill();
+      const fl=FL(p.s.n+"|"+d),tw=fl?36:0;c.save();c.beginPath();c.rect(cx,cy,p.w-12-tw,CH);c.clip();c.fillStyle=v===3?"#221a00":v?"#fff":X.ink;c.font=font(22);c.fillText(p.s.n,cx+32,cy+CH/2+8);c.restore();
+      if(fl){const fx=cx+p.w-38,fy=cy+12;c.fillStyle=X.card;rrect(c,fx,fy,28,26,6);c.fill();c.strokeStyle=["","#e5364b","#d97a00","#2f9a42"][fl];c.lineWidth=2;c.stroke();c.fillStyle=c.strokeStyle;c.font=font(15,800);c.textAlign="center";c.fillText(FEEL[fl],fx+14,fy+19);c.textAlign="left"}});
+    y+=b.h+14});
+  c.fillStyle=X.mute;c.font=font(18);c.fillText(`${P().name||""}${P().name?" · ":""}${stamp()}`,PD,H-28);
+  return cv;
+}
+
+async function drawProfile(){
+  const songs=all(),p=P(),cv=document.createElement("canvas"),CH2=290,H=624+4*(CH2+20)+30;
+  cv.width=W;cv.height=H;const c=cv.getContext("2d");c.fillStyle=X.bg;c.fillRect(0,0,W,H);
+  c.fillStyle=X.card;rrect(c,PD,PD,W-PD*2,540,20);c.fill();
+  const ax=PD+80,ay=PD+80;c.save();c.beginPath();c.arc(ax,ay,52,0,7);c.clip();c.fillStyle=X.line;c.fillRect(ax-52,ay-52,104,104);
+  if(p.ava){await new Promise(r=>{const i=new Image();i.onload=()=>{c.drawImage(i,ax-52,ay-52,104,104);r()};i.onerror=r;i.src=p.ava})}c.restore();
+  c.fillStyle=X.ink;c.font=font(40,900);c.fillText(p.name||"닉네임",ax+76,ay+14);
+  c.textAlign="right";c.fillStyle=X.mute;c.font=font(20);c.fillText("Rank",W-PD-28,ay-18);c.fillStyle=X.ink;c.font=font(40,800);c.fillText(p.rank||"0",W-PD-28,ay+28);
+  const row=(y,k,v)=>{c.fillStyle=X.line;c.fillRect(PD,y,W-PD*2,2);c.textAlign="left";c.fillStyle=X.ink;c.font=font(24);c.fillText(k,PD+28,y+46);c.textAlign="right";c.fillStyle=X.mute;c.fillText(v,W-PD-28,y+46)};
+  row(PD+160,"Player ID",p.id||"-");row(PD+230,"Last updated",$("pUpd").textContent);
+  const cw=(W-PD*2-130)/4,ty=PD+350;
+  DIFFS.forEach(([n,col],i)=>{const x=PD+130+cw*i+cw/2;c.fillStyle=col;rrect(c,x-60,ty-26,120,36,18);c.fill();c.fillStyle="#fff";c.textAlign="center";c.font=font(18,800);c.fillText(n.toLowerCase(),x,ty-2)});
+  [["P",3,X.ap],["F",2,X.fc],["C",1,X.cl]].forEach(([t,min,col],r)=>{const y=ty+56+r*46;c.fillStyle=X.line;c.fillRect(PD+20,y-32,W-PD*2-40,1);c.font=font(22,800);c.textAlign="center";c.fillStyle=col;c.font=font(22,800);c.fillText(t,PD+70,y);
+    DIFFS.forEach((_,i)=>{c.fillStyle=X.ink;c.fillText(songs.filter(s=>(st.rec[s.n+"|"+i]||0)>=min).length+" / "+songs.length,PD+130+cw*i+cw/2,y)})});
+  let y=PD+540+44;c.textAlign="left";legend(c,y);y+=28;
+  DIFFS.forEach(([n,col],di)=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,CH2,18);c.fill();c.fillStyle=col;c.font=font(24,800);c.fillText(n,PD+20,y+38);
+    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b),bw=(W-PD*2-40)/lvs.length,bh=CH2-140;
+    lvs.forEach((l,i)=>{const g=songs.filter(s=>s.L[di]===l),k=[0,0,0,0];g.forEach(s=>k[st.rec[s.n+"|"+di]||0]++);
+      const x=PD+20+i*bw+4,w=bw-8,base=y+86+bh;c.fillStyle=X.line;c.fillRect(x,base-bh,w,bh);let yy=base;
+      [[1,X.cl],[2,X.fc],[3,X.ap]].forEach(([s,cc])=>{const hh=k[s]/g.length*bh;c.fillStyle=cc;c.fillRect(x,yy-hh,w,hh);yy-=hh});
+      c.textAlign="center";c.fillStyle=X.ink;c.font=font(18,800);c.fillText(l,x+w/2,base+26);c.fillStyle=X.mute;c.font=font(13);c.fillText(`${k[1]+k[2]+k[3]}/${g.length}`,x+w/2,base-bh-8)});
+    c.textAlign="left";y+=CH2+20});
+  return cv;
+}
+
+let ovBlob=null,ovName="",dl=null;
+(async()=>{try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){dl=null}
+  if(!dl&&!window.claude&&"download" in document.createElement("a"))dl={save:({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:"saved"})}}})();
+async function exportImg(make,name){
+  try{await Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  let cv;try{cv=await make()}catch(e){console.error(e);toast("이미지를 만들지 못했어요: "+(e&&e.message||e));return}
+  cv.toBlob(b=>{if(!b){toast("이미지를 만들지 못했어요");return}ovBlob=b;ovName=name;
+    const old=$("ovImg").src;if(old.startsWith("blob:"))URL.revokeObjectURL(old);$("ovImg").src=URL.createObjectURL(b);
+    $("ovMsg").textContent=dl?"저장 버튼을 누르거나, 이미지를 길게 눌러 저장하세요.":"이미지를 길게 눌러 저장하세요.";$("ovSave").hidden=!dl;$("toast").hidden=true;$("ov").hidden=false;$("ovSave").focus()},"image/png");
+}
+$("expTier").addEventListener("click",()=>exportImg(drawTier,`아워노트 서열표 ${DIFFS[d][0]} ${stamp()}.png`));
+$("expProf").addEventListener("click",()=>exportImg(drawProfile,`아워노트 내 기록 ${stamp()}.png`));
+$("ovClose").addEventListener("click",()=>{$("ov").hidden=true});
+$("ovSave").addEventListener("click",async()=>{if(!dl||!ovBlob)return;
+  try{await dl.save({filename:ovName,data:ovBlob});$("ovMsg").textContent="저장했어요."}
+  catch(e){const c=e&&e.code;$("ovMsg").textContent=c==="declined"?"저장을 취소했어요.":c==="rate_limited"?"잠시 후 다시 눌러 주세요.":"여기서는 저장이 안 돼요. 이미지를 길게 눌러 저장하세요.";
+    if(["unavailable","host_unavailable","not_granted","capability_disabled","capability_removed"].includes(c))$("ovSave").hidden=true}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true});
+
+/* ---- 앨범 재킷 (iTunes Search API, 키 없이 사용) ---- */
+const ARTIST={mygo:"MyGO!!!!!",ave:"Ave Mujica",yume:"夢限大みゅーたいぷ",mill:"millsage",dumb:"一家Dumb Rock!",etc:"CRYCHIC"};
+const artSave=()=>{try{localStorage.setItem(AK,JSON.stringify(art))}catch(e){}};
+const norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[\s・·!?、。,.\-~〜()（）'"’‘“”†:：]/g,"");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let jn=0;
+function jsonp(url){return new Promise((res,rej)=>{const cb="__itunes"+(++jn),sc=document.createElement("script");
+  const done=()=>{clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove()};
+  const t=setTimeout(()=>{done();rej(new Error("timeout"))},12000);
+  window[cb]=d=>{done();res(d)};sc.onerror=()=>{done();rej(new Error("network"))};
+  sc.src=url+"&callback="+cb;document.head.appendChild(sc)})}
+const itSearch=(term,limit=10)=>jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=jp&media=music&entity=song&limit=${limit}`).then(d=>d&&d.results||[]);
+const big=u=>String(u||"").replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/,"/200x200bb.jpg");
+function pick(s,rs){const t=norm(s.n),a=norm(ARTIST[s.b]);let best=null,bs=0;
+  for(const r of rs){const tn=norm(r.trackName),an=norm(r.artistName);let v=(tn===t?4:(tn.includes(t)||t.includes(tn))?2:0)+(an.includes(a)?3:0);if(v>bs){bs=v;best=r}}
+  return bs>=5?best:null}
+const artQ=[];let artBusy=false,paintT;
+const artPaint=()=>{clearTimeout(paintT);paintT=setTimeout(()=>{render();iRender();artStat()},400)};
+function artStat(){if(!ART_OK){$("artStat").textContent="Claude 페이지에서는 외부 이미지가 막혀 있어서 재킷을 쓸 수 없어요. GitHub Pages 같은 곳에 올리면 켜져요.";return}
+  const songs=all(),got=songs.filter(s=>art[s.n]?.u).length;
+  $("artStat").textContent=artOn?`재킷 ${got}/${songs.length}곡${artQ.length?` · ${artQ.length}곡 찾는 중 (분당 약 17곡)`:""}`:"재킷 표시가 꺼져 있어요."}
+function artFill(){if(!ART_OK||!artOn)return;const now=Date.now();
+  for(const s of all()){const a=art[s.n];if(a&&(a.u||a.manual||now-(a.t||0)<7*864e5))continue;if(!artQ.includes(s.n))artQ.push(s.n)}
+  artStat();artRun()}
+async function artRun(){if(artBusy)return;artBusy=true;let fails=0;
+  while(artQ.length&&artOn){const n=artQ[0],s=all().find(x=>x.n===n);if(!s){artQ.shift();continue}
+    try{const r=pick(s,await itSearch(`${s.n} ${ARTIST[s.b]||""}`));artQ.shift();fails=0;
+      if(!art[n]?.manual){art[n]=r?{u:big(r.artworkUrl100),l:r.trackViewUrl,t:Date.now()}:{t:Date.now()};artSave();artPaint()}}
+    catch(e){if(++fails>=3){artStat();$("artStat").textContent+=" · iTunes에 연결이 안 돼서 잠시 멈췄어요";break}await sleep(20000);continue}
+    await sleep(3500)}
+  artBusy=false;artStat()}
+$("artOn").checked=artOn;$("artOn").disabled=!ART_OK;
+$("artOn").addEventListener("change",e=>{artOn=e.target.checked;try{localStorage.setItem(KEY+"-arton",artOn?"1":"0")}catch(x){}render();iRender();artStat();if(artOn)artFill()});
+const artFill2=()=>{$("artSong").innerHTML=Object.entries(BANDS).map(([k,[bn]])=>`<optgroup label="${esc(bn)}">${all().filter(s=>s.b===k).map(s=>`<option value="${esc(s.n)}">${art[s.n]?.u?"":"(재킷 없음) "}${esc(s.n)}</option>`).join("")}</optgroup>`).join("")};
+const artCur=()=>all().find(s=>s.n===$("artSong").value);
+$("artSong").addEventListener("change",()=>{const s=artCur();$("artQ").value=s?`${s.n} ${ARTIST[s.b]||""}`:"";$("artRes").innerHTML=""});
+$("artFind").addEventListener("click",async()=>{const s=artCur();if(!s||!ART_OK)return;$("artRes").textContent="검색 중…";
+  try{const rs=await itSearch($("artQ").value.trim()||s.n,8);
+    $("artRes").innerHTML=rs.length?rs.map((r,i)=>`<button data-i="${i}"><img src="${esc(big(r.artworkUrl100))}" alt="" referrerpolicy="no-referrer"><span>${esc(r.trackName)}<small>${esc(r.artistName)} · ${esc(r.collectionName||"")}</small></span></button>`).join(""):"검색 결과가 없어요. 검색어를 바꿔 보세요.";
+    $("artRes").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const r=rs[+b.dataset.i];art[s.n]={u:big(r.artworkUrl100),l:r.trackViewUrl,t:Date.now(),manual:true};artSave();artPaint();artFill2();$("artSong").value=s.n;$("artRes").innerHTML="";toast(`${s.n} 재킷을 바꿨어요`)}}
+  catch(e){$("artRes").textContent="iTunes에 연결하지 못했어요. 잠시 후 다시 해 보세요."}});
+$("artNone").addEventListener("click",()=>{const s=artCur();if(!s)return;art[s.n]={t:Date.now(),manual:true};artSave();artPaint();artFill2();$("artSong").value=s.n;toast(`${s.n}: 재킷 안 씀`)});
+$("artAuto").addEventListener("click",()=>{const s=artCur();if(!s)return;delete art[s.n];artSave();artFill2();$("artSong").value=s.n;artFill();toast(`${s.n}: 자동으로 다시 찾을게요`)});
+artFill2();$("artSong").dispatchEvent(new Event("change"));if(!ART_OK){for(const id of["artFind","artNone","artAuto","artQ","artSong"])$(id).disabled=true}
+artStat();artFill();
+
+/* ---- 공유 링크 ---- */
+const ART_URL="https://claude.ai/artifact/3g879mRaBovh3NW9xwFLW9";
+const B62="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",TE=new TextEncoder(),TD=new TextDecoder();
+function toB62(bytes){let n=0n;for(const b of bytes)n=n*256n+BigInt(b);let o="";while(n>0n){o=B62[Number(n%62n)]+o;n/=62n}return o||"0"}
+function fromB62(str){let n=0n;for(const c of str){const v=B62.indexOf(c);if(v<0)throw new Error("bad");n=n*62n+BigInt(v)}const o=[];while(n>0n){o.unshift(Number(n%256n));n/=256n}return o}
+function packShare(){
+  const N=BASE.length,b=[1,N];
+  const pk=m=>{for(let i=0;i<N;i++){let v=0;for(let k=0;k<4;k++)v|=((m[BASE[i][0]+"|"+k]||0)&3)<<(k*2);b.push(v)}};
+  pk(st.rec);pk(st.feel||{});
+  const ac=[];BASE.forEach((r,i)=>{for(let k=0;k<4;k++){const a=(st.acc||{})[r[0]+"|"+k];if(a)ac.push([i,k,Math.min(10000,Math.round(a*100))])}});
+  b.push(ac.length>>8,ac.length&255);ac.forEach(([i,k,a])=>b.push(i,k,a>>8,a&255));
+  const p=st.profile||{};for(const f of["name","rank","id"]){const u=[...TE.encode(String(p[f]||""))].slice(0,60);b.push(u.length,...u)}
+  const t=Math.floor((st.updated||Date.now())/6e4);b.push(t>>>24&255,t>>>16&255,t>>>8&255,t&255);
+  return "v1-"+toB62(b);
+}
+function unpackShare(code){
+  const b=fromB62(code);let o=0;const r=()=>{if(o>=b.length)throw new Error("short");return b[o++]};
+  if(r()!==1)throw new Error("ver");const N=r();if(N!==BASE.length)throw new Error("songs");
+  const up=()=>{const m={};for(let i=0;i<N;i++){const v=r();for(let k=0;k<4;k++){const x=(v>>(k*2))&3;if(x)m[BASE[i][0]+"|"+k]=x}}return m};
+  const rec=up(),feel=up(),na=(r()<<8)|r(),acc={};
+  for(let j=0;j<na;j++){const i=r(),k=r(),a=((r()<<8)|r())/100;if(BASE[i]&&k<4)acc[BASE[i][0]+"|"+k]=a}
+  const profile={};for(const f of["name","rank","id"]){const L=r();profile[f]=TD.decode(new Uint8Array(b.slice(o,o+L)));o+=L}
+  const t=((r()<<24)|(r()<<16)|(r()<<8)|r())>>>0;
+  return{rec,feel,acc,profile,extra:[],updated:t*6e4};
+}
+const shareUrl=()=>{const h=location.hostname,inFrame=/claudeusercontent|frame\.|localhost$/.test(h)||location.protocol==="blob:";
+  return (inFrame?ART_URL:location.origin+location.pathname)+"#"+packShare()};
+const refreshAll=()=>{render();iRender();calc();if(!$("chartView").hidden){profile();charts()}};
+function enterView(data){mine=st;st=data;view=true;document.body.classList.add("viewing");
+  $("vbarT").textContent=`${data.profile.name||"이름 없음"}님의 공유 기록을 보고 있어요 · 볼 수만 있어요`;$("vbar").hidden=false;
+  for(const id of["pName","pRank","pId"])$(id).readOnly=true;refreshAll()}
+function exitView(){if(!view)return;st=mine;mine=null;view=false;document.body.classList.remove("viewing");$("vbar").hidden=true;
+  for(const id of["pName","pRank","pId"])$(id).readOnly=false;try{if(/^#v1-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}refreshAll()}
+function tryShareHash(){const m=/^#(v1-[0-9A-Za-z]+)$/.exec(location.hash);if(!m)return false;
+  try{const data=unpackShare(m[1].slice(3));if(view)exitView();enterView(data);return true}
+  catch(e){toast(e.message==="songs"?"곡 목록이 달라서 이 링크를 읽을 수 없어요":"공유 링크가 올바르지 않아요");return false}}
+$("vExit").addEventListener("click",exitView);
+let impArmed=false;
+$("vImport").addEventListener("click",e=>{if(!impArmed){impArmed=true;e.target.textContent="한 번 더 누르면 내 기록을 덮어써요";setTimeout(()=>{impArmed=false;e.target.textContent="이 기록 가져오기"},3500);return}
+  const shared=st,keep=mine;exitView();hist.push(JSON.stringify(st));st={...keep,rec:shared.rec,feel:shared.feel,acc:shared.acc};save();refreshAll();
+  impArmed=false;e.target.textContent="이 기록 가져오기";toast("공유 기록을 내 기록으로 가져왔어요")});
+document.addEventListener("click",e=>{if(!view)return;
+  const t=e.target.closest(".song,.st,.lvbtn,[data-all],#cSave,#add button[type=submit],#undo,#load,#reset,#pAva,#toastU,#iCascade");
+  if(t){e.preventDefault();e.stopPropagation();toast("공유 받은 기록은 볼 수만 있어요. 가져오려면 위 보라색 줄을 이용하세요")}},true);
+$("shareBtn").addEventListener("click",async()=>{
+  const url=shareUrl();$("shareUrl").value=url;$("shareBox").hidden=false;
+  let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+  $("shareMsg").textContent=(ok?"링크를 복사했어요. ":"아래 링크를 복사해서 보내세요. ")+"받는 사람이 열려면 이 페이지가 공유 설정돼 있어야 해요. 프로필 사진과 직접 추가한 곡은 링크에 안 들어가요."});
+$("shareCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareMsg").textContent="복사했어요."}catch(e){$("shareUrl").select();$("shareMsg").textContent="링크를 길게 눌러 복사하세요."}});
+
+/* ---- 폰에서는 필터 접기 ---- */
+const mq=window.matchMedia?matchMedia("(max-width:600px)"):{matches:false};
+const fitFlt=()=>{for(const id of["tFlt","iFlt"])$(id).open=!mq.matches};
+fitFlt();mq.addEventListener?.("change",fitFlt);
+
+/* ---- 화면 전환 ---- */
+function route(){const h=location.hash.slice(1),v=["calc","chart","input"].includes(h)?h:"tier";
+  $("calcView").hidden=v!=="calc";$("chartView").hidden=v!=="chart";$("tierView").hidden=v!=="tier";$("inputView").hidden=v!=="input";$("sheet").hidden=true;
+  if(v==="input")iRender();
+  for(const[t,k]of[["tTier","tier"],["tInput","input"],["tChart","chart"],["tCalc","calc"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
+  if(v==="chart"){profile();charts()}if(v==="tier")render()}
+window.addEventListener("hashchange",()=>{tryShareHash();route()});tryShareHash();route();
+}
+</script>
+</body>
+</html>
