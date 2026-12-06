@@ -122,7 +122,7 @@ body.viewing .tools{top:58px}
     </div></div>
     <div class="pr"><span>Player ID</span><input id="pId" inputmode="numeric" placeholder="ID 입력" aria-label="플레이어 ID" maxlength="24"></div>
     <div class="pr"><span>Last updated</span><output id="pUpd">-</output></div>
-    <div class="pr"><span>Player R <small style="color:var(--mute);font-size:12px">베스트 30곡 · 비공식</small></span><output id="pR" style="color:var(--ink);font-weight:800;font-size:20px">0</output></div>
+    <div class="pr"><span>Player R <small style="color:var(--mute);font-size:12px">베스트 39채보 · FC×7.5 · AP×8 · 비공식</small></span><output id="pR" style="color:var(--ink);font-weight:800;font-size:20px">0</output></div>
     <table class="sum" aria-label="난이도별 달성 수">
       <thead><tr><th></th><th><span class="dp" style="--c:#2f8fe0">easy</span></th><th><span class="dp" style="--c:#3aa84a">normal</span></th><th><span class="dp" style="--c:#f08a00">hard</span></th><th><span class="dp" style="--c:#e5364b">expert</span></th></tr></thead>
       <tbody id="sumB"></tbody>
@@ -829,9 +829,9 @@ function drawTier(){
   return cv;
 }
 
-/* 레이팅(비공식): 레벨 × 배율 (클리어 5, FC 7.5, AP 8), 상위 30개 합계 */
-const RMUL=[0,5,7.5,8],BEST_N=30;
-function bestList(){const out=[];for(const s of all())for(let k=0;k<4;k++){const v=st.rec[s.n+"|"+k]||0;if(v)out.push({s,k,v,lv:s.L[k],pt:Math.round(s.L[k]*RMUL[v])})}
+/* 레이팅(비공식, 셐포스 방식): 채보 점수 = 레벨 × 배율 (FC 7.5, AP 8, 반올림), 베스트 39개 합계. 클리어는 제외 */
+const RMUL=[0,0,7.5,8],BEST_N=39;
+function bestList(){const out=[];for(const s of all())for(let k=0;k<4;k++){const v=st.rec[s.n+"|"+k]||0;if(v>=2)out.push({s,k,v,lv:s.L[k],pt:Math.round(s.L[k]*RMUL[v])})}
   return out.sort((a,b)=>b.pt-a.pt||b.lv-a.lv||b.v-a.v||a.k-b.k)}
 const playerR=()=>bestList().slice(0,BEST_N).reduce((a,b)=>a+b.pt,0);
 const loadImg=(src,cors)=>new Promise(r=>{if(!src)return r(null);const i=new Image();if(cors)i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";
@@ -881,7 +881,7 @@ async function drawProfile(){
   band(y,GAP);y+=GAP;
   // ---- 레이팅
   c.textAlign="left";c.fillStyle=G.ink;c.font=font(30);c.fillText("Player R",34,y+58);
-  c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}곡 합계 · 레벨×(C 5 · F 7.5 · P 8) · 비공식`,34,y+84);
+  c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}채보 합계 · 레벨 × (FC 7.5 · AP 8) · 비공식`,34,y+84);
   c.textAlign="right";c.fillStyle=G.ink;c.font=font(40,800);c.fillText(playerR(),CW-34,y+62);
   y+=PR;band(y,GAP);y+=GAP;
   // ---- 레벨별 그래프 (정규화 누적 영역)
@@ -917,9 +917,9 @@ async function drawProfile(){
     c.fillRect(bx+bw/2,by,bw/2,bh);c.restore();
     c.textAlign="center";c.font=font(22,800);c.fillStyle="#fff";c.fillText(b.lv,bx+bw/4,by+25);c.fillStyle=b.v===3?"#2a1a40":"#fff";c.fillText(STL[b.v],bx+bw*3/4,by+25);
     c.textAlign="left";c.fillStyle=G.ink;c.font=font(25,700);c.fillText(clip(c,b.s.n,CELL_W-44),jx,jy+js+40);
-    c.fillStyle=G.mute;c.font=font(20);c.fillText(`${DIFFS[b.k][0]} ${b.lv} → ${b.pt}`,jx,jy+js+70);
+    c.fillStyle=G.mute;c.font=font(20);c.fillText(`${DIFFS[b.k][0]} · ${b.lv}.0? → ${b.pt}`,jx,jy+js+70);
   }
-  if(!best.length){c.fillStyle=G.mute;c.font=font(24);c.textAlign="center";c.fillText("아직 기록이 없어요",CW+CW/2,120)}
+  if(!best.length){c.fillStyle=G.mute;c.font=font(24);c.textAlign="center";c.fillText("아직 FC · AP 기록이 없어요",CW+CW/2,120)}
   // ---- 꼬리말
   c.fillStyle=G.bg;c.fillRect(0,H-56,FW,56);hline(0,H-56,FW);
   c.fillStyle=G.mute;c.font=font(20);c.textAlign="left";c.fillText("아워노트 서열표 · 비공식 팬 도구",34,H-20);
