@@ -3,6 +3,11 @@ name: 재킷 불러오기
 # Actions 탭에서 "Run workflow"를 눌렀을 때만 실행돼요.
 on:
   workflow_dispatch:
+    inputs:
+      missing_only:
+        description: "재킷 없는 곡만 다시 찾기 (끄면 100곡 전체를 다시 찾아요)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -21,6 +26,8 @@ jobs:
           node-version: 20
       - name: iTunes에서 재킷 주소 찾기
         run: node scripts/fetch-artwork.mjs
+        env:
+          MISSING_ONLY: ${{ inputs.missing_only }}
       - name: 바뀐 내용이 있으면 커밋
         run: |
           if git ls-files --error-unmatch artwork.json >/dev/null 2>&1 && git diff --quiet -- artwork.json; then

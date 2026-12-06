@@ -846,7 +846,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true}
 /* ---- 앨범 재킷 (iTunes Search API, 키 없이 사용) ---- */
 const ARTIST={mygo:"MyGO!!!!!",ave:"Ave Mujica",yume:"夢限大みゅーたいぷ",mill:"millsage",dumb:"一家Dumb Rock!",etc:"CRYCHIC"};
 const artSave=()=>{try{localStorage.setItem(AK,JSON.stringify(art))}catch(e){}};
-const norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[\s・·!?、。,.\-~〜()（）'"’‘“”†:：]/g,"");
+const norm=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[\p{P}\p{S}\s]/gu,"");
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let jn=0;
 function jsonp(url){return new Promise((res,rej)=>{const cb="__itunes"+(++jn),sc=document.createElement("script");
@@ -857,7 +857,7 @@ function jsonp(url){return new Promise((res,rej)=>{const cb="__itunes"+(++jn),sc
 const itSearch=(term,limit=10)=>jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=jp&media=music&entity=song&limit=${limit}`).then(d=>d&&d.results||[]);
 const big=u=>String(u||"").replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/,"/200x200bb.jpg");
 function pick(s,rs){const t=norm(s.n),a=norm(ARTIST[s.b]);let best=null,bs=0;
-  for(const r of rs){const tn=norm(r.trackName),an=norm(r.artistName);let v=(tn===t?4:(tn.includes(t)||t.includes(tn))?2:0)+(an.includes(a)?3:0);if(v>bs){bs=v;best=r}}
+  for(const r of rs){const tn=norm(r.trackName),an=norm(r.artistName);if(!t||!tn)continue;let v=(tn===t?4:(tn.startsWith(t)||t.startsWith(tn))?3:(tn.includes(t)||t.includes(tn))?2:0)+(an.includes(a)||a.includes(an)?3:0);if(v>bs){bs=v;best=r}}
   return bs>=5?best:null}
 const artQ=[];let artBusy=false,paintT;
 const artPaint=()=>{clearTimeout(paintT);paintT=setTimeout(()=>{render();iRender();artStat()},400)};
