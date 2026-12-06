@@ -33,32 +33,46 @@ function pick(name, band, results) {
 }
 
 let calls = 0;
-async function search(term, limit = 25) {
-  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=jp&media=music&entity=song&limit=${limit}`;
+async function search(term, limit = 50, entity = "song") {
+  return get(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=jp&media=music&entity=${entity}&limit=${limit}`);
+}
+async function get(url) {
   for (let attempt = 0; attempt < 4; attempt++) {
     if (calls++) await sleep(3200);            // 분당 약 20회 제한을 지켜요
     const res = await fetch(url, { headers: { "User-Agent": "ournotes-tier (GitHub Pages fan tool)" } });
     if (res.ok) return (await res.json()).results || [];
     await sleep(30000 * (attempt + 1));        // 제한에 걸리면 기다렸다가 다시 시도
   }
-  throw new Error(`검색 실패: ${term}`);
+  throw new Error(`검색 실패: ${url}`);
 }
 
-// 밴드 이름으로 크게 한 번 검색한 결과는 재사용해요
-const byArtist = {};
-async function artistSongs(band) {
-  if (!byArtist[band]) byArtist[band] = await search(ARTIST[band], 200).catch(() => []);
-  return byArtist[band];
+// 밴드의 전체 곡·앨범(싱글) 목록을 한 번만 받아서 재사용해요
+const catalog = {};
+async function bandCatalog(band) {
+  if (catalog[band]) return catalog[band];
+  const out = [];
+  try {
+    const want = norm(ARTIST[band]);
+    const artists = (await search(plain(ARTIST[band]), 10, "musicArtist")).filter(a => norm(a.artistName) === want || norm(a.artistName).includes(want));
+    for (const a of artists.slice(0, 2)) {
+      const songs = (await get(`https://itunes.apple.com/lookup?id=${a.artistId}&entity=song&limit=200&country=jp`)).filter(r => r.wrapperType === "track");
+      const albums = (await get(`https://itunes.apple.com/lookup?id=${a.artistId}&entity=album&limit=200&country=jp`)).filter(r => r.wrapperType === "collection")
+        // 싱글 이름을 곡 이름처럼 비교할 수 있게 바꿔요 ("○○ - Single" 같은 꼬리 제거)
+        .map(c => ({ trackName: String(c.collectionName).replace(/\s*-\s*(Single|EP)$/i, ""), artistName: c.artistName, artworkUrl100: c.artworkUrl100, trackViewUrl: c.collectionViewUrl }));
+      out.push(...songs, ...albums);
+    }
+  } catch (e) { console.log(`! ${ARTIST[band]} 목록을 못 받았어요: ${e.message}`); }
+  return (catalog[band] = out);
 }
 
 // 여러 방법으로 차례대로 찾아봐요
 async function find(name, band) {
-  const terms = [...new Set([`${name} ${ARTIST[band]}`, `${plain(name)} ${ARTIST[band]}`, plain(name)])];
+  const terms = [...new Set([`${name} ${ARTIST[band]}`, `${plain(name)} ${plain(ARTIST[band])}`, plain(name)])];
   for (const term of terms) {
     const r = pick(name, band, await search(term));
     if (r) return r;
   }
-  return pick(name, band, await artistSongs(band));
+  return pick(name, band, await bandCatalog(band));
 }
 
 let old = {};
