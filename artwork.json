@@ -1,0 +1,355 @@
+{
+ "updated": "2026-12-06T16:41:48.989Z",
+ "source": "iTunes Search API (country=jp)",
+ "songs": {
+  "迷星叫": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/b2/f8/88b2f80a-6688-c72e-9ca6-c6066f30c0d8/198704278525_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%BF%B7%E6%98%9F%E5%8F%AB/1783644603?i=1783644604&uo=4"
+  },
+  "壱雫空": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/c7/f7/f4c7f7d9-504b-1350-85a8-4b02ae30ab96/198704226816_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%A3%B1%E9%9B%AB%E7%A9%BA/1777382323?i=1777382324&uo=4"
+  },
+  "碧天伴走": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/b2/f8/88b2f80a-6688-c72e-9ca6-c6066f30c0d8/198704278525_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%A2%A7%E5%A4%A9%E4%BC%B4%E8%B5%B0/1783644603?i=1783644610&uo=4"
+  },
+  "影色舞": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/24/97/8d/24978da1-c9f2-b252-b3d9-0fb9f8346fa7/198704278938_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%BD%B1%E8%89%B2%E8%88%9E/1783599950?i=1783599951&uo=4"
+  },
+  "潜在表明": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/b2/f8/88b2f80a-6688-c72e-9ca6-c6066f30c0d8/198704278525_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%BD%9C%E5%9C%A8%E8%A1%A8%E6%98%8E/1783644603?i=1783644615&uo=4"
+  },
+  "音一会": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/cf/5f/cccf5f78-0872-e946-e105-ad67fb8aff4d/198704278945_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%9F%B3%E4%B8%80%E4%BC%9A/1783601084?i=1783601085&uo=4"
+  },
+  "春日影(MyGO!!!!! ver.)": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/b2/f8/88b2f80a-6688-c72e-9ca6-c6066f30c0d8/198704278525_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%98%A5%E6%97%A5%E5%BD%B1-mygo-ver/1783644603?i=1783644617&uo=4"
+  },
+  "詩超絆": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/0d/9d/a70d9df4-3400-51d4-c29d-a172ccdcd279/198704278983_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%A9%A9%E8%B6%85%E7%B5%86/1783498125?i=1783498251&uo=4"
+  },
+  "迷路日々": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/b2/f8/88b2f80a-6688-c72e-9ca6-c6066f30c0d8/198704278525_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%BF%B7%E8%B7%AF%E6%97%A5%E3%80%85/1783644603?i=1783645039&uo=4"
+  },
+  "無路矢": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/34/69/583469b5-06b6-f408-c987-5827b935fa58/198704278853_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%84%A1%E8%B7%AF%E7%9F%A2/1783540564?i=1783540641&uo=4"
+  },
+  "名無声": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/b2/f8/88b2f80a-6688-c72e-9ca6-c6066f30c0d8/198704278525_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%90%8D%E7%84%A1%E5%A3%B0/1783644603?i=1783645044&uo=4"
+  },
+  "歩拾道": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/5b/f4/af5bf4c8-993a-7f34-c3e2-66b75267e840/198704213816_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%AD%A9%E6%8B%BE%E9%81%93/1775842203?i=1775842204&uo=4"
+  },
+  "端程山": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b5/f3/d6/b5f3d6b2-4d2c-532f-ea62-5ed068c24058/198704278655_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%AB%AF%E7%A8%8B%E5%B1%B1/1783498428?i=1783498579&uo=4"
+  },
+  "砂寸奏": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/eb/d0/8cebd0e6-2d92-1734-106c-3b44d5517309/198704283772_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%A0%82%E5%AF%B8%E5%A5%8F/1784376314?i=1784376318&uo=4"
+  },
+  "焚音打": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/89/36/9089368f-65b1-98fb-43b6-799812189c08/198704278785_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%84%9A%E9%9F%B3%E6%89%93/1783541009?i=1783541012&uo=4"
+  },
+  "聿日箋秋": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/43/d0/4e43d061-bab3-5b55-e26a-6e1376e69c3a/823375263548_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%81%BF%E6%97%A5%E7%AE%8B%E7%A7%8B/6784529612?i=6784529633&uo=4"
+  },
+  "往欄印": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/43/d0/4e43d061-bab3-5b55-e26a-6e1376e69c3a/823375263548_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%BE%80%E6%AC%84%E5%8D%B0/6784529612?i=6784529639&uo=4"
+  },
+  "証命讃歌": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/12/cc/0f/12cc0fe8-6682-5dc5-985e-82492afeadb6/823375015567_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%A8%BC%E5%91%BD%E8%AE%83%E6%AD%8C/1878078139?i=1878078140&uo=4"
+  },
+  "世点彩": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4e/70/63/4e70638b-a53a-61f9-0097-8769244d0043/823375552543_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E4%B8%96%E7%82%B9%E5%BD%A9/6825653597?i=6825653600&uo=4"
+  },
+  "回層浮": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/eb/d0/8cebd0e6-2d92-1734-106c-3b44d5517309/198704283772_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%9B%9E%E5%B1%A4%E6%B5%AE/1784376314?i=1784376470&uo=4"
+  },
+  "春日影": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/11/c8/5211c810-12bc-de41-bc16-df31e7559f99/198704461637_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%98%A5%E6%97%A5%E5%BD%B1-from-the-first-take/1807945456?i=1807945731&uo=4"
+  },
+  "ないものねだり": null,
+  "青春コンプレックス": null,
+  "シャルル": null,
+  "ホワイトノイズ": null,
+  "空に歌えば": null,
+  "過去を喰らう": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/da/d7/b7/dad7b764-988f-f3bf-ea51-81890a237b07/823375041856_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%81%8E%E5%8E%BB%E3%82%92%E5%96%B0%E3%82%89%E3%81%86-cover/1882668794?i=1882668795&uo=4"
+  },
+  "ノンブレス・オブリージュ": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1a/11/43/1a1143e5-b254-8821-f5ef-33bc003e0e55/198704278877_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%8E%E3%83%B3%E3%83%96%E3%83%AC%E3%82%B9-%E3%82%AA%E3%83%96%E3%83%AA%E3%83%BC%E3%82%B8%E3%83%A5-cover/1783598402?i=1783598405&uo=4"
+  },
+  "Ave Mujica": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/62/8b/d5628b36-9375-bbd4-483a-ac642b28cdec/198704278358_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/ave-mujica/1783405584?i=1783405594&uo=4"
+  },
+  "KiLLKiSS": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/dd/e4/62dde4e9-701b-3331-9c78-f5449b6a96ae/198704270253_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/killkiss/1783599221?i=1783599226&uo=4"
+  },
+  "Imprisoned XII": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/55/b6/0f/55b60f0d-e68e-dfb0-60f1-502e9aa91f87/198704368547_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/imprisoned-xii/1796790567?i=1796790572&uo=4"
+  },
+  "Crucifix X": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/59/b7/29/59b72910-8c0c-8378-29cd-a64b51668a2d/198704368554_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/crucifix-x/1796791812?i=1796791814&uo=4"
+  },
+  "八芒星ダンス": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/2f/e9/d82fe9a7-cf92-fa6f-5e74-5eb463647b78/198704454127_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%85%AB%E8%8A%92%E6%98%9F%E3%83%80%E3%83%B3%E3%82%B9/1807241685?i=1807242081&uo=4"
+  },
+  "顔": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/00/c3/0000c317-180d-f71b-911e-1efea09bddf6/198704445354_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%A1%94/1806042107?i=1806042108&uo=4"
+  },
+  "天球(そら)のMúsica": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d2/a7/60/d2a760b1-6952-6830-2dcd-1dfdd44f003f/198704414107_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%A4%A9%E7%90%83-%E3%81%9D%E3%82%89-%E3%81%AEm%C3%BAsica/1802816611?i=1802816613&uo=4"
+  },
+  "Symbol I : △": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/3b/33/f43b3396-de0c-264e-c731-ccda8c245cc5/198704278808_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/symbol-i/1783821100?i=1783821101&uo=4"
+  },
+  "Symbol II : 🜁": null,
+  "Symbol III : ▽": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/99/01/739901d9-70a6-e534-4afc-0cda0e2844c2/198704278884_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/symbol-iii/1783622800?i=1783622803&uo=4"
+  },
+  "Symbol IV : 🜃": null,
+  "Ether": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/71/2b/d3712b73-1677-14a9-7ef5-df5836890167/823375203896_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/ether/6774068458?i=6774068982&uo=4"
+  },
+  "黒のバースデイ": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/62/8b/d5628b36-9375-bbd4-483a-ac642b28cdec/198704278358_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%BB%92%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B9%E3%83%87%E3%82%A4/1783405584?i=1783405586&uo=4"
+  },
+  "Choir 'S' Choir": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/62/8b/d5628b36-9375-bbd4-483a-ac642b28cdec/198704278358_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/choir-s-choir/1783405584?i=1783405591&uo=4"
+  },
+  "Mas?uerade Rhapsody Re?uest": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/28/db/6328db20-c4d3-7190-651c-f0748e0e15cf/198704278440_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/mas-uerade-rhapsody-re-uest/1783405257?i=1783405258&uo=4"
+  },
+  "碧い瞳の中に": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/71/2b/d3712b73-1677-14a9-7ef5-df5836890167/823375203896_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%A2%A7%E3%81%84%E7%9E%B3%E3%81%AE%E4%B8%AD%E3%81%AB/6774068458?i=6774068734&uo=4"
+  },
+  "The Whole Blue World": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/71/2b/d3712b73-1677-14a9-7ef5-df5836890167/823375203896_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/the-whole-blue-world/6774068458?i=6774068712&uo=4"
+  },
+  "神の名を": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/fb/ef/37fbefa1-aaee-67bc-8213-6809ba539435/823375487760_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%A5%9E%E3%81%AE%E5%90%8D%E3%82%92/6816841824?i=6816842008&uo=4"
+  },
+  "ふたつの月 ~Deep Into The Forest~": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/a6/c3/25a6c392-431b-2935-8707-bb77f6323521/198704278754_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%81%B5%E3%81%9F%E3%81%A4%E3%81%AE%E6%9C%88-deep-into-the-forest/1783498389?i=1783498392&uo=4"
+  },
+  "堕天": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/f9/bc/49f9bccc-1cc8-931e-b9cf-45c53b427043/198704278723_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%A0%95%E5%A4%A9-cover/1783600947?i=1783601291&uo=4"
+  },
+  "残酷な天使のテーゼ": null,
+  "暗黒天国": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/f9/bc/49f9bccc-1cc8-931e-b9cf-45c53b427043/198704278723_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%9A%97%E9%BB%92%E5%A4%A9%E5%9B%BD-cover/1783600947?i=1783601283&uo=4"
+  },
+  "KINGS": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/f9/bc/49f9bccc-1cc8-931e-b9cf-45c53b427043/198704278723_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/kings-cover/1783600947?i=1783601571&uo=4"
+  },
+  "ファタール": null,
+  "怪物": null,
+  "Abracadabra": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/2e/66/c12e66e1-c988-2c33-9140-c1886a4e61ca/823375446217_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/abracadabra-cover/6812254717?i=6812254721&uo=4"
+  },
+  "†animaるパーティ†開催中†": null,
+  "エンプティパペット": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/c8/f1/2ec8f114-f473-c367-6eb5-a0a9ea91cfa3/198704361388_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%A8%E3%83%B3%E3%83%97%E3%83%86%E3%82%A3%E3%83%91%E3%83%9A%E3%83%83%E3%83%88/1798385409?i=1798385414&uo=4"
+  },
+  "限界現実サバイブ天使": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/79/c8/ac/79c8ace7-7d44-15a0-e705-952aa1d57818/198704362583_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%99%90%E7%95%8C%E7%8F%BE%E5%AE%9F%E3%82%B5%E3%83%90%E3%82%A4%E3%83%96%E5%A4%A9%E4%BD%BF/1796308863?i=1796308864&uo=4"
+  },
+  "ビッグマウス": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/c8/f1/2ec8f114-f473-c367-6eb5-a0a9ea91cfa3/198704361388_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%93%E3%83%83%E3%82%B0%E3%83%9E%E3%82%A6%E3%82%B9/1798385409?i=1798385418&uo=4"
+  },
+  "夢現妄想世界": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/44/f5/59/44f55914-d74b-0660-f3a4-7c1d0bf60fa0/198704365430_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%A4%A2%E7%8F%BE%E5%A6%84%E6%83%B3%E4%B8%96%E7%95%8C/1797678439?i=1797678440&uo=4"
+  },
+  "コハク": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/f2/36/e6f2363f-d4a2-27d9-05df-43a929412b3d/198704883040_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%B3%E3%83%8F%E3%82%AF/1856873390?i=1856874163&uo=4"
+  },
+  "真夜中遊園地": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/f2/36/e6f2363f-d4a2-27d9-05df-43a929412b3d/198704883040_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E7%9C%9F%E5%A4%9C%E4%B8%AD%E9%81%8A%E5%9C%92%E5%9C%B0/1856873390?i=1856873638&uo=4"
+  },
+  "チューニング": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0f/d7/26/0fd726d3-4562-5637-e0c2-ad43f34cae02/198704674006_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/1833206026?i=1833206567&uo=4"
+  },
+  "超惑星Xへの旅": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/da/2f/d8da2fb4-ff35-247c-8eb0-1a69f16a4458/823375120735_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%B6%85%E6%83%91%E6%98%9Fx%E3%81%B8%E3%81%AE%E6%97%85/1893562549?i=1893562767&uo=4"
+  },
+  "TearJerker": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/bc/6a/d1bc6a1f-460a-8788-0729-fdbcf77cf198/823375302957_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/tearjerker/6789437796?i=6789437797&uo=4"
+  },
+  "Face The Next": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/f4/4a/0cf44ad7-ebf8-8324-f241-dbb4396f3065/823375302971_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/face-the-next/6789439357?i=6789439358&uo=4"
+  },
+  "in my words": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/f0/67/49f0672a-be24-1bfb-cfb8-f562890e051c/823375381754_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/in-my-words/6802903008?i=6802903011&uo=4"
+  },
+  "愛は衝動": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/36/e2/e136e273-06b5-f5ae-a989-3e7b2d741d79/823375381785_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%84%9B%E3%81%AF%E8%A1%9D%E5%8B%95/6802903780?i=6802903782&uo=4"
+  },
+  "これはぼくたちの生存のあらすじ": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c9/56/4d/c9564d8c-57a2-85f3-af39-1555f64f808e/823375216230_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%81%93%E3%82%8C%E3%81%AF%E3%81%BC%E3%81%8F%E3%81%9F%E3%81%A1%E3%81%AE%E7%94%9F%E5%AD%98%E3%81%AE%E3%81%82%E3%82%89%E3%81%99%E3%81%98/6776133858?i=6776133863&uo=4"
+  },
+  "うちゅうのふしぎ": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/60/ba/0760ba9e-6115-d611-03a2-f125a0d1f5e7/823375435105_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%81%86%E3%81%A1%E3%82%85%E3%81%86%E3%81%AE%E3%81%B5%E3%81%97%E3%81%8E/6810902017?i=6810902019&uo=4"
+  },
+  "夢我夢中": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/6c/08/0a6c080d-5dec-33c0-0cab-07e2fbed029e/823375459040_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%A4%A2%E6%88%91%E5%A4%A2%E4%B8%AD/6814317904?i=6814317907&uo=4"
+  },
+  "新人類は仮想世界の夢を見るか？": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/f2/36/e6f2363f-d4a2-27d9-05df-43a929412b3d/198704883040_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E6%96%B0%E4%BA%BA%E9%A1%9E%E3%81%AF%E4%BB%AE%E6%83%B3%E4%B8%96%E7%95%8C%E3%81%AE%E5%A4%A2%E3%82%92%E8%A6%8B%E3%82%8B%E3%81%8B/1856873390?i=1856873892&uo=4"
+  },
+  "KEEP ON": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ea/68/4d/ea684d48-62c5-2505-b4bb-22e98c522c7c/823375563631_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/keep-on-feat-aiobahn-81/6827813392?i=6827813393&uo=4"
+  },
+  "オリオンをなぞる": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/1c/0e/ac1c0e08-20a8-f7c2-7e77-df3e4ac6fbde/823375446149_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%AA%E3%83%AA%E3%82%AA%E3%83%B3%E3%82%92%E3%81%AA%E3%81%9E%E3%82%8B-cover/6812210934?i=6812210937&uo=4"
+  },
+  "唱": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c0/2d/80/c02d808f-285e-00cf-5db7-eea8a556afce/823375437444_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%94%B1-cover/6811782193?i=6811782196&uo=4"
+  },
+  "UNDEAD": null,
+  "六兆年と一夜物語": null,
+  "ちゅ、多様性。": null,
+  "起死開戦": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/51/16/e85116f0-3311-d0a7-e47a-d9016c4beb3d/823375008965_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E8%B5%B7%E6%AD%BB%E9%96%8B%E6%88%A6/1877872978?i=1877872980&uo=4"
+  },
+  "カーネーションの咲く日に": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/df/d7/16dfd74a-1d67-d713-6f37-9b41bae3431e/823375446163_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E5%92%B2%E3%81%8F%E6%97%A5%E3%81%AB/6812254000?i=6812254006&uo=4"
+  },
+  "鳴らす": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/16/df/d7/16dfd74a-1d67-d713-6f37-9b41bae3431e/823375446163_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%B3%B4%E3%82%89%E3%81%99/6812254000?i=6812254004&uo=4"
+  },
+  "everscape": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/ee/27/3fee273f-d868-da1a-c93d-25a82f49b2c4/823375371564_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/everscape/6803362738?i=6803362739&uo=4"
+  },
+  "Odd Dice": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/cc/d4/0dccd49e-0d24-545c-4f7d-767900870668/823375529569_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/odd-dice/6821803548?i=6821803549&uo=4"
+  },
+  "反照は背理": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/4e/8d/d54e8d11-6ebb-eec7-87f5-0a8ea73a6ca4/823375584759_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%8F%8D%E7%85%A7%E3%81%AF%E8%83%8C%E7%90%86/6832659528?i=6832659530&uo=4"
+  },
+  "ロウワー": null,
+  "Pretender": null,
+  "青のすみか": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/f9/78/82f97860-3bac-5b71-50c5-50019f555e79/823375397588_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%9D%92%E3%81%AE%E3%81%99%E3%81%BF%E3%81%8B-cover/6804610344?i=6804610345&uo=4"
+  },
+  "unravel": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/eb/25/ddeb25a7-3f18-bf96-1116-d67c9d8d3dac/823375375401_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/unravel-cover/6802200003?i=6802200005&uo=4"
+  },
+  "Stellar Stellar": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/15/b6/bb15b638-9f11-d4a9-8c48-987bbac2c88f/823375446644_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/stellar-stellar-cover/6812712315?i=6812712319&uo=4"
+  },
+  "ドラマツルギー": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ea/2d/71/ea2d71b9-b305-c2ce-49de-2a9f55f40a8a/823375630036_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%89%E3%83%A9%E3%83%9E%E3%83%84%E3%83%AB%E3%82%AE%E3%83%BC-cover/6841309366?i=6841309641&uo=4"
+  },
+  "ホーミー・タイッ！！": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/de/f5/95def5ca-8182-2e11-23ad-62700a62147a/823375009047_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%9B%E3%83%BC%E3%83%9F%E3%83%BC-%E3%82%BF%E3%82%A4%E3%83%83/1877873129?i=1877873132&uo=4"
+  },
+  "ピースフル・ピーシーズ！": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/b5/aa/43b5aa73-c5e5-1542-33ce-791c02a7c167/823375446248_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%94%E3%83%BC%E3%82%B9%E3%83%95%E3%83%AB-%E3%83%94%E3%83%BC%E3%82%B7%E3%83%BC%E3%82%BA/6812706510?i=6812706512&uo=4"
+  },
+  "Keep on Riddim": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/b5/aa/43b5aa73-c5e5-1542-33ce-791c02a7c167/823375446248_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/keep-on-riddim/6812706510?i=6812706519&uo=4"
+  },
+  "ジャイアント・キラー・チューン": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c7/ee/5d/c7ee5d45-b8f7-c638-2cf9-0f11b95799a7/823375387572_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%B8%E3%83%A3%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88-%E3%82%AD%E3%83%A9%E3%83%BC-%E3%83%81%E3%83%A5%E3%83%BC%E3%83%B3/6803363410?i=6803363415&uo=4"
+  },
+  "アイライク・ユアライク": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f6/58/a4/f658a410-0be4-b0a1-6d30-d16f96769333/823375548867_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%A2%E3%82%A4%E3%83%A9%E3%82%A4%E3%82%AF-%E3%83%A6%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%AF/6825181061?i=6825181064&uo=4"
+  },
+  "イケナイ太陽": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/65/85/41/658541ba-f0aa-7564-36fe-c99eae6968bd/823375431671_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%A4%E3%82%B1%E3%83%8A%E3%82%A4%E5%A4%AA%E9%99%BD-cover/6810087993?i=6810088005&uo=4"
+  },
+  "革命道中": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/a3/fc/cda3fc5f-c3b4-8475-900a-dc0b55e100ba/823375418603_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E9%9D%A9%E5%91%BD%E9%81%93%E4%B8%AD-cover/6808455694?i=6808455696&uo=4"
+  },
+  "Mela!": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/74/7f/10747f7e-630b-2c06-eb03-dec74d088c38/823375437369_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/mela-cover/6810991233?i=6810991234&uo=4"
+  },
+  "サムライハート(Some Like It Hot!!)": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/3d/ac/823daca8-fa20-07f4-83dd-5ddab7e872b6/823375437604_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%82%B5%E3%83%A0%E3%83%A9%E3%82%A4%E3%83%8F%E3%83%BC%E3%83%88-some-like-it-hot-cover/6812150296?i=6812150297&uo=4"
+  },
+  "微笑みの爆弾": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/0a/af/320aafa3-d156-522f-93bd-01b05541af3b/823375437567_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%BE%AE%E7%AC%91%E3%81%BF%E3%81%AE%E7%88%86%E5%BC%BE-cover/6812149720?i=6812149721&uo=4"
+  },
+  "ハレ晴レユカイ": null
+ }
+}
