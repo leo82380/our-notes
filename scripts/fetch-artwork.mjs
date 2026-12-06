@@ -18,9 +18,11 @@ const plain = x => String(x || "").normalize("NFKC").replace(/[\p{S}\p{P}]/gu, "
 const big = u => String(u || "").replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/, "/200x200bb.jpg");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// "(Cover)", "[cover ver.]", "カバー" 같은 꼬리를 떼고 비교해요
+const uncover = x => String(x || "").replace(/[\(\[（【]\s*(cover|カバー)[^\)\]）】]*[\)\]）】]|\s*-\s*cover\b.*$/gi, "");
 function score(name, band, r) {
   const t = norm(name), a = norm(ARTIST[band]);
-  const tn = norm(r.trackName), an = norm(r.artistName);
+  const tn = norm(uncover(r.trackName)), an = norm(r.artistName);
   if (!t || !tn) return 0;
   const title = tn === t ? 4 : (tn.startsWith(t) || t.startsWith(tn)) ? 3 : (tn.includes(t) || t.includes(tn)) ? 2 : 0;
   const artist = an.includes(a) || a.includes(an) ? 3 : 0;
@@ -66,13 +68,29 @@ async function bandCatalog(band) {
 }
 
 // 여러 방법으로 차례대로 찾아봐요
-async function find(name, band) {
-  const terms = [...new Set([`${name} ${ARTIST[band]}`, `${plain(name)} ${plain(ARTIST[band])}`, plain(name)])];
+const near = {};   // 못 찾은 곡의 가까운 후보 (원인 확인용)
+async function find(name, band, isCover) {
+  const p = plain(name), a = plain(ARTIST[band]);
+  const terms = [...new Set([`${name} ${ARTIST[band]}`, `${p} ${a}`, ...(isCover ? [`${p} cover ${a}`, `${p} (cover)`] : []), p])];
+  const seen = [];
   for (const term of terms) {
-    const r = pick(name, band, await search(term));
+    const rs = await search(term);
+    const r = pick(name, band, rs);
     if (r) return r;
+    seen.push(...rs);
   }
-  return pick(name, band, await bandCatalog(band));
+  const cat = await bandCatalog(band);
+  const r = pick(name, band, cat);
+  if (r) return r;
+  // 제목이 비슷한 후보를 점수순으로 5개 남겨요
+  const t = norm(name);
+  near[name] = [...seen, ...cat]
+    .map(x => ({ x, v: score(name, band, x) + (norm(uncover(x.trackName)).includes(t.slice(0, 3)) ? 1 : 0) }))
+    .filter(o => o.v > 0).sort((a, b) => b.v - a.v)
+    .filter((o, i, arr) => arr.findIndex(q => q.x.trackName === o.x.trackName && q.x.artistName === o.x.artistName) === i)
+    .slice(0, 5).map(o => `${o.x.trackName} / ${o.x.artistName}`);
+  near[name].push(`(${ARTIST[band]} 전체 목록 ${cat.length}개 확인)`);
+  return null;
 }
 
 let old = {};
@@ -82,7 +100,7 @@ try { overrides = JSON.parse(await readFile(new URL("../artwork-overrides.json",
 
 const songs = {};
 let found = 0;
-for (const [name, band] of BASE) {
+for (const [name, band, isCover] of BASE) {
   const ov = overrides[name];
   if (ov === null || (ov && /^https:\/\//.test(ov.u || ""))) {   // 직접 지정: null이면 재킷 없음, u가 있으면 그 재킷 (u가 비어 있으면 자동 검색)
     songs[name] = ov ? { u: ov.u, l: /^https:\/\//.test(ov.l || "") ? ov.l : "https://music.apple.com/" } : null;
@@ -95,7 +113,7 @@ for (const [name, band] of BASE) {
     continue;
   }
   try {
-    const r = await find(name, band);
+    const r = await find(name, band, isCover);
     songs[name] = r ? { u: big(r.artworkUrl100), l: r.trackViewUrl } : null;
     if (r) found++;
     console.log(`${r ? "O" : "-"} ${name}${r ? ` → ${r.trackName} / ${r.artistName}` : ""}`);
@@ -107,5 +125,5 @@ for (const [name, band] of BASE) {
 }
 
 await writeFile(new URL("../artwork.json", import.meta.url),
-  JSON.stringify({ updated: new Date().toISOString(), source: "iTunes Search API (country=jp)", songs }, null, 1) + "\n");
+  JSON.stringify({ updated: new Date().toISOString(), source: "iTunes Search API (country=jp)", songs, notFound: near }, null, 1) + "\n");
 console.log(`\n${found}/${BASE.length}곡 재킷을 찾았어요 (검색 ${calls}회)`);
