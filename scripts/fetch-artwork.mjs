@@ -43,9 +43,10 @@ try { overrides = JSON.parse(await readFile(new URL("../artwork-overrides.json",
 const songs = {};
 let found = 0;
 for (const [name, band] of BASE) {
-  if (overrides[name] !== undefined) {           // 직접 지정한 값이 있으면 그대로 사용
-    songs[name] = overrides[name];
-    if (overrides[name]?.u) found++;
+  const ov = overrides[name];
+  if (ov === null || (ov && /^https:\/\//.test(ov.u || ""))) {   // 직접 지정: null이면 재킷 없음, u가 있으면 그 재킷 (u가 비어 있으면 자동 검색)
+    songs[name] = ov ? { u: ov.u, l: /^https:\/\//.test(ov.l || "") ? ov.l : "https://music.apple.com/" } : null;
+    if (ov) found++;
     continue;
   }
   try {

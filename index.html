@@ -321,7 +321,12 @@ html{overflow-x:hidden}.box{overflow:hidden}
   <div class="box" id="artBox">
     <h2>앨범 재킷</h2>
     <label class="chk"><input type="checkbox" id="artOn">재킷 표시</label>
-    <div class="act" style="margin:4px 0 0"><button class="pill b-ap" aria-pressed="true" id="artLoad">재킷 불러오기</button></div>
+    <div class="act" style="margin:4px 0 0"><button class="pill b-ap" aria-pressed="true" id="artLoad">재킷 불러오기</button><button class="pill" id="artMiss">재킷 없는 곡 내보내기</button></div>
+    <div id="missBox" hidden style="margin-top:8px">
+      <textarea id="missOut" readonly aria-label="재킷 없는 곡 목록" style="width:100%;min-height:160px"></textarea>
+      <div class="act" style="margin:6px 0 0"><button class="pill" id="missCopy">복사</button><button class="pill" id="missSave">파일로 저장</button><button class="pill" id="missClose">닫기</button></div>
+      <p class="msg" id="missMsg">이 내용을 저장소의 artwork-overrides.json에 붙여넣고 u(재킷 주소)와 l(Apple Music 링크)를 채우면, 다음 "재킷 불러오기" 때 모두에게 적용돼요. 비워 둔 곡은 계속 자동으로 찾아요.</p>
+    </div>
     <p class="msg" id="artStat"></p>
     <div class="artFix">
       <select id="artSong" aria-label="재킷을 고칠 곡"></select>
@@ -864,7 +869,7 @@ let srvDone=false;
 async function artLoadSrv(){if(srvDone)return;srvDone=true;
   try{const r=await fetch("artwork.json",{cache:"no-cache"});if(!r.ok)return;const j=await r.json(),now=Date.now();
     for(const[n,v]of Object.entries(j.songs||{})){if(art[n]?.manual)continue;art[n]=v&&/^https:\/\//.test(v.u||"")?{u:v.u,l:v.l,t:now,srv:1}:{t:now,srv:1}}
-    artSave();artPaint()}catch(e){}}
+    artSave();artPaint();const cur=$("artSong").value;artFill2();$("artSong").value=cur}catch(e){}}
 async function artFill(search){if(!ART_OK||!artOn)return;await artLoadSrv();
   if(search)for(const s of all()){const a=art[s.n];if(a&&(a.u||a.manual))continue;if(!artQ.includes(s.n))artQ.push(s.n)}
   artStat();if(artQ.length)artRun()}
@@ -888,6 +893,13 @@ $("artFind").addEventListener("click",async()=>{const s=artCur();if(!s||!ART_OK)
   catch(e){$("artRes").textContent="iTunes에 연결하지 못했어요. 잠시 후 다시 해 보세요."}});
 $("artNone").addEventListener("click",()=>{const s=artCur();if(!s)return;art[s.n]={t:Date.now(),manual:true};artSave();artPaint();artFill2();$("artSong").value=s.n;toast(`${s.n}: 재킷 안 씀`)});
 $("artAuto").addEventListener("click",()=>{const s=artCur();if(!s)return;delete art[s.n];artSave();artFill2();$("artSong").value=s.n;if(!artQ.includes(s.n))artQ.unshift(s.n);artStat();artRun();toast(`${s.n}: 자동으로 다시 찾을게요`)});
+const missJson=()=>{const o={};for(const s of all())if(!art[s.n]?.u)o[s.n]={b:ARTIST[s.b]||"",u:"",l:""};return o};
+$("artMiss").addEventListener("click",()=>{const o=missJson(),n=Object.keys(o).length;
+  $("missOut").value=n?JSON.stringify(o,null,2):"{}";$("missBox").hidden=false;$("missMsg").textContent=n?`재킷 없는 곡 ${n}곡이에요. 이 내용을 저장소의 artwork-overrides.json에 붙여넣고 u(재킷 주소)와 l(Apple Music 링크)를 채우면, 다음 "재킷 불러오기" 때 모두에게 적용돼요. 비워 둔 곡은 계속 자동으로 찾아요.`:"재킷 없는 곡이 없어요."});
+$("missCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("missOut").value);toast("복사했어요")}catch(e){$("missOut").select();toast("길게 눌러 복사하세요")}});
+$("missSave").addEventListener("click",async()=>{if(!dl){toast("여기서는 파일 저장이 안 돼요. 복사를 이용하세요");return}
+  try{await dl.save({filename:"artwork-overrides.json",data:new Blob([$("missOut").value],{type:"application/json"})})}catch(e){if(e?.code!=="declined")toast("저장하지 못했어요. 복사를 이용하세요")}});
+$("missClose").addEventListener("click",()=>{$("missBox").hidden=true});
 artFill2();$("artSong").dispatchEvent(new Event("change"));if(!ART_OK){for(const id of["artFind","artNone","artAuto","artQ","artSong","artLoad"])$(id).disabled=true}
 artStat();artFill();
 
