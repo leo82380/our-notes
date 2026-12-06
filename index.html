@@ -125,7 +125,7 @@ body.viewing .tools{top:58px}
     </div></div>
     <div class="pr"><span>Player ID</span><input id="pId" inputmode="numeric" placeholder="ID 입력" aria-label="플레이어 ID" maxlength="24"></div>
     <div class="pr"><span>Last updated</span><output id="pUpd">-</output></div>
-    <div class="pr prR"><span>Player R<small>베스트 33채보 합계 · FC×7.5 · AP×8 · 비공식</small></span><output id="pR">0</output></div>
+    <div class="pr prR"><span>Player R<small>베스트 30채보 합계 · FC×7.5 · AP×8 · 비공식</small></span><output id="pR">0</output></div>
     <table class="sum" aria-label="난이도별 달성 수">
       <thead><tr><th></th><th><span class="dp" style="--c:#2f8fe0">easy</span></th><th><span class="dp" style="--c:#3aa84a">normal</span></th><th><span class="dp" style="--c:#f08a00">hard</span></th><th><span class="dp" style="--c:#e5364b">expert</span></th></tr></thead>
       <tbody id="sumB"></tbody>
@@ -883,8 +883,8 @@ function drawTier(){
   return cv;
 }
 
-/* 레이팅(비공식, 셐포스 방식): 채보 점수 = 레벨 × 배율 (FC 7.5, AP 8, 반올림), 베스트 33개 합계. 클리어는 제외 */
-const RMUL=[0,0,7.5,8],BEST_N=33;
+/* 레이팅(비공식, 셐포스 방식): 채보 점수 = 레벨 × 배율 (FC 7.5, AP 8, 반올림), 베스트 30개 합계. 클리어는 제외 */
+const RMUL=[0,0,7.5,8],BEST_N=30;
 function bestList(){const out=[];for(const s of all())for(let k=0;k<4;k++){const v=st.rec[s.n+"|"+k]||0;if(v>=2)out.push({s,k,v,lv:s.L[k],pt:Math.round(s.L[k]*RMUL[v])})}
   return out.sort((a,b)=>b.pt-a.pt||b.lv-a.lv||b.v-a.v||a.k-b.k)}
 const playerR=()=>bestList().slice(0,BEST_N).reduce((a,b)=>a+b.pt,0);
