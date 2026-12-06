@@ -537,8 +537,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="pick">
         <select id="cSong" aria-label="곡 선택 (선택 사항)"></select>
         <div class="cdiffs" id="cDiffs" role="group" aria-label="난이도"></div>
-        <input id="cTotal" type="number" min="0" inputmode="numeric" placeholder="총 노트 수 (선택 · 입력하면 개수 검산)" aria-label="총 노트 수">
+        <input id="cTotal" type="number" min="0" inputmode="numeric" placeholder="총 노트 수 (곡을 고르면 자동 입력)" aria-label="총 노트 수">
       </div>
+      <p class="sub" id="cSrc" style="font-size:12px;margin:4px 0 0" hidden>노트 수는 SPICA 공략 사이트 기준으로 자동 입력했어요. 다르면 직접 고쳐 주세요.</p>
       <div class="jd" id="jd"></div>
       <div class="act"><button class="pill" id="cClear">모두 0으로</button><button class="pill" id="cSave">서열표에 기록</button></div>
       <p class="msg" id="cMsg"></p>
@@ -613,6 +614,8 @@ const ijk=s=>{const a=artU(s);return a?`<a class="ijk" href="${esc(/^https:\/\//
 /* 게임 곡 선택 "곡 레벨순" 순서 (EXPERT 레벨 → 같은 레벨 안 게임 순서). 목록에 없는 곡은 같은 레벨 맨 뒤 */
 const GORD=new Map(["春日影(MyGO!!!!! ver.)", "シャルル", "Symbol III : ▽", "碧い瞳の中に", "青のすみか", "イケナイ太陽", "うちゅうのふしぎ", "Pretender", "春日影", "歩拾道", "ジャイアント・キラー・チューン", "Mela!", "サムライハート(Some Like It Hot!!)", "潜在表明", "無路矢", "チューニング", "唱", "オリオンをなぞる", "革命道中", "ハレ晴レユカイ", "残酷な天使のテーゼ", "世点彩", "ホワイトノイズ", "顔", "Symbol IV : 🜃", "KINGS", "愛は衝動", "ちゅ、多様性。", "微笑みの爆弾", "端程山", "砂寸奏", "ビッグマウス", "Face The Next", "UNDEAD", "unravel", "迷星叫", "音一会", "名無声", "青春コンプレックス", "KEEP ON", "Stellar Stellar", "アイライク・ユアライク", "聿日箋秋", "回層浮", "ないものねだり", "過去を喰らう", "Symbol II : 🜁", "Choir 'S' Choir", "ふたつの月 ~Deep Into The Forest~", "暗黒天国", "ファタール", "怪物", "コハク", "TearJerker", "in my words", "鳴らす", "影色舞", "Abracadabra", "Symbol I : △", "†animaるパーティ†開催中†", "エンプティパペット", "夢現妄想世界", "真夜中遊園地", "超惑星Xへの旅", "夢我夢中", "六兆年と一夜物語", "ドラマツルギー", "黒のバースデイ", "ロウワー", "証命讃歌", "空に歌えば", "ノンブレス・オブリージュ", "Ether", "神の名を", "堕天", "カーネーションの咲く日に", "ホーミー・タイッ！！", "ピースフル・ピーシーズ！", "The Whole Blue World", "限界現実サバイブ天使", "新人類は仮想世界の夢を見るか？", "Keep on Riddim", "壱雫空", "Ave Mujica", "これはぼくたちの生存のあらすじ", "往欄印", "KiLLKiSS", "起死開戦", "everscape", "Odd Dice", "Mas?uerade Rhapsody Re?uest", "焚音打", "Imprisoned XII", "Crucifix X", "天球(そら)のMúsica", "詩超絆", "八芒星ダンス", "碧天伴走", "迷路日々"].map((n,i)=>[n,i]));
 const gi=s=>GORD.has(s.n)?GORD.get(s.n):1e4;
+/* 곡별 노트 수 [EASY,NORMAL,HARD,EXPERT] — 출처: SPICA 아워노트 공략 (spica.wiki/ournotes) */
+const NOTES={"迷星叫":[342,408,682,768],"無路矢":[264,372,380,564],"詩超絆":[678,798,868,1027],"チューニング":[211,396,488,610],"唱":[207,380,569,655],"Ave Mujica":[257,575,766,1018],"壱雫空":[219,364,572,809],"碧天伴走":[342,413,631,1012],"影色舞":[255,362,670,720],"潜在表明":[203,546,617,728],"音一会":[422,569,831,1207],"春日影(MyGO!!!!! ver.)":[261,327,448,610],"迷路日々":[638,1019,1262,1322],"名無声":[379,569,747,911],"歩拾道":[264,530,628,638],"端程山":[408,527,608,768],"砂寸奏":[209,323,532,725],"聿日箋秋":[359,456,590,742],"証命讃歌":[301,720,752,1111],"ないものねだり":[323,518,600,879],"シャルル":[215,376,533,573],"青春コンプレックス":[515,538,857,1100],"KiLLKiSS":[339,497,647,749],"Imprisoned XII":[307,410,520,536],"Crucifix X":[188,289,422,626],"八芒星ダンス":[156,291,531,723],"顔":[265,382,538,767],"焚音打":[516,974,1175,1777],"天球(そら)のMúsica":[549,663,1022,1229],"Symbol I : △":[538,885,1023,1227],"Symbol II : 🜁":[304,548,818,1162],"Symbol III : ▽":[115,196,319,456],"Symbol IV : 🜃":[436,610,702,896],"Ether":[306,486,665,1020],"黒のバースデイ":[266,387,519,747],"Choir 'S' Choir":[241,492,624,802],"Mas?uerade Rhapsody Re?uest":[393,584,752,1054],"残酷な天使のテーゼ":[255,307,480,693],"堕天":[306,467,707,934],"暗黒天国":[374,484,782,920],"KINGS":[288,455,656,849],"†animaるパーティ†開催中†":[196,487,659,987],"エンプティパペット":[311,473,710,850],"限界現実サバイブ天使":[269,419,631,958],"ビッグマウス":[283,484,595,804],"コハク":[369,528,917,1086],"うちゅうのふしぎ":[162,206,370,481],"真夜中遊園地":[241,453,566,754],"超惑星Xへの旅":[261,360,594,763],"夢現妄想世界":[220,361,602,833],"これはぼくたちの生存のあらすじ":[364,488,651,843],"六兆年と一夜物語":[252,335,621,787],"オリオンをなぞる":[304,492,615,718],"UNDEAD":[270,360,572,802],"起死開戦":[261,420,675,874],"everscape":[412,680,955,1188],"鳴らす":[380,495,584,746],"青のすみか":[194,466,530,617],"Pretender":[174,354,482,608],"unravel":[142,255,336,441],"ロウワー":[163,377,597,772],"ホーミー・タイッ！！":[166,268,449,650],"ジャイアント・キラー・チューン":[143,470,549,657],"Mela!":[241,339,639,670],"サムライハート(Some Like It Hot!!)":[230,376,579,712],"イケナイ太陽":[236,573,662,709],"革命道中":[325,523,812,928],"ピースフル・ピーシーズ！":[269,543,624,848],"春日影":[181,365,497,628],"碧い瞳の中に":[185,342,416,497],"往欄印":[421,814,957,1269],"TearJerker":[295,430,626,813],"Face The Next":[386,510,785,874],"The Whole Blue World":[255,440,647,850],"in my words":[219,487,621,770],"愛は衝動":[243,310,583,767],"ホワイトノイズ":[304,450,621,769],"Keep on Riddim":[411,672,913,1061],"カーネーションの咲く日に":[300,633,719,878],"ちゅ、多様性。":[252,373,564,689],"空に歌えば":[262,334,597,670],"Stellar Stellar":[341,511,672,926],"ファタール":[217,336,536,613],"微笑みの爆弾":[242,322,520,701],"過去を喰らう":[323,664,917,1144],"夢我夢中":[272,350,600,759],"神の名を":[336,449,651,846],"Odd Dice":[225,571,731,965],"新人類は仮想世界の夢を見るか？":[407,580,730,1014],"アイライク・ユアライク":[189,285,464,589],"Abracadabra":[320,499,646,960],"ハレ晴レユカイ":[366,722,745,950],"怪物":[294,626,737,936],"ノンブレス・オブリージュ":[279,476,721,957],"世点彩":[344,492,617,675],"ふたつの月 ~Deep Into The Forest~":[243,473,677,893],"KEEP ON":[171,226,360,544],"ドラマツルギー":[280,475,768,864],"回層浮":[411,489,823,991]};
 const TAG=["","C","FC","AP"],$=id=>document.getElementById(id);
 
 function render(){
@@ -728,7 +731,7 @@ $("jd").innerHTML=`<div class="j just" style="--jc:#c99700"><b>JUST</b><input id
 $("wts").innerHTML=J.map(([n],i)=>`<label>${n}<input id="w${i}" type="number" min="0" step="0.1" inputmode="decimal"></label>`).join("");
 
 function calc(){
-  $("cSong").value=cs.song;$("cTotal").value=cs.total;
+  $("cSong").value=cs.song;$("cTotal").value=cs.total;$("cSrc").hidden=!(NOTES[cs.song]||[])[cs.d];
   $("cDiffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cs.d));
   cs.n.forEach((v,i)=>{if(document.activeElement!==$("j"+i))$("j"+i).value=v||""});
   if(document.activeElement!==$("jJ"))$("jJ").value=cs.just||"";
@@ -757,9 +760,10 @@ $("jd").addEventListener("input",e=>{const id=e.target.id;if(!id)return;setN(id=
 $("jd").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s,cur=k==="J"?cs.just:cs.n[+k];setN(k,cur+ +b.dataset.v);calc()});
 $("wts").addEventListener("input",e=>{const i=+e.target.id.slice(1);cs.w[i]=Math.max(0,+e.target.value||0);calc()});
 $("wReset").addEventListener("click",()=>{cs.w=WDEF.slice();calc()});
-$("cSong").addEventListener("change",e=>{cs.song=e.target.value;calc()});
+const autoTot=()=>{const t=(NOTES[cs.song]||[])[cs.d];if(t)cs.total=String(t)};
+$("cSong").addEventListener("change",e=>{cs.song=e.target.value;autoTot();calc()});
 $("cTotal").addEventListener("input",e=>{cs.total=e.target.value;calc()});
-$("cDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;cs.d=+b.dataset.d;calc()});
+$("cDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;cs.d=+b.dataset.d;autoTot();calc()});
 $("cClear").addEventListener("click",()=>{cs.n=[0,0,0,0,0];cs.just=0;calc();$("cMsg").textContent="판정 개수를 비웠어요"});
 $("cSave").addEventListener("click",()=>{const n=cs.n,tot=n.reduce((a,b)=>a+b,0);
   if(!cs.song){$("cMsg").textContent="먼저 곡을 선택해 주세요";return}
@@ -889,91 +893,104 @@ const loadImg=(src,cors)=>new Promise(r=>{if(!src)return r(null);const i=new Ima
 const clip=(c,t,w)=>{t=String(t);if(c.measureText(t).width<=w)return t;while(t.length&&c.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
 
 async function drawProfile(){
-  const songs=all(),p=P(),best=bestList().slice(0,BEST_N);
-  const CW=780,FW=CW*2,G={bg:"#141317",card:"#1f1e24",line:"#34323b",ink:"#f1eef5",mute:"#a8a3b1"};
-  const STC=["",X.cl,X.fc,X.ap],STL=["","C","F","P"];
-  // 오른쪽 베스트 격자: 3열 × 10행
-  const CELL_W=CW/3,CELL_H=184,ROWS=Math.ceil(BEST_N/3);
-  // 왼쪽 높이 계산
-  const HEAD=128,ROW=88,GAP=22,TABLE=4*ROW+76,PR=96,CHART=248;
-  const leftH=HEAD+ROW*2+GAP+TABLE+GAP+PR+GAP+60+4*CHART+20;
-  const H=Math.max(leftH,ROWS*CELL_H)+56;
-  const cv=document.createElement("canvas");cv.width=FW;cv.height=H;const c=cv.getContext("2d");
-  c.fillStyle=G.card;c.fillRect(0,0,FW,H);
-  const hline=(x,y,w)=>{c.fillStyle=G.line;c.fillRect(x,y,w,2)};
-  const band=(y,h)=>{c.fillStyle=G.bg;c.fillRect(0,y,CW,h);hline(0,y,CW);hline(0,y+h-2,CW)};
+  const songs=all(),p=P(),best=bestList().slice(0,BEST_N),R=playerR();
+  const W=1200,PD=40,IW=W-PD*2,G={bg:"#121018",card:"#1d1a25",card2:"#25212f",line:"#36313f",ink:"#f3f0f7",mute:"#a9a3b4",pink:"#ff5fa2",violet:"#8a6cff"};
+  const STC=["",X.cl,X.fc,X.ap],STL=["","C","FC","AP"];
+  const COLS=6,TG=16,TW=(IW-TG*(COLS-1))/COLS,TH=TW+74,BROWS=Math.max(1,Math.ceil(best.length/COLS));
+  const HEAD=250,CARDS=252,CH=268,CHG=16,GAP=26;
+  const H=PD+HEAD+GAP+CARDS+GAP+CH*2+CHG+GAP+70+BROWS*(TH+TG)+80;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const card=(x,y,w,h,col)=>{c.fillStyle=col||G.card;rrect(c,x,y,w,h,22);c.fill()};
+  // 배경
+  c.fillStyle=G.bg;c.fillRect(0,0,W,H);
+  const bgG=c.createRadialGradient(W*.85,0,40,W*.85,0,900);bgG.addColorStop(0,"rgba(255,95,162,.20)");bgG.addColorStop(1,"rgba(255,95,162,0)");c.fillStyle=bgG;c.fillRect(0,0,W,900);
+  const bgG2=c.createRadialGradient(0,H*.45,40,0,H*.45,800);bgG2.addColorStop(0,"rgba(138,108,255,.14)");bgG2.addColorStop(1,"rgba(138,108,255,0)");c.fillStyle=bgG2;c.fillRect(0,0,W,H);
   c.textBaseline="alphabetic";
-  // ---- 프로필 머리
-  const ava=p.ava?await loadImg(p.ava,false):null;
-  c.save();c.beginPath();c.arc(72,64,44,0,7);c.clip();c.fillStyle=G.line;c.fillRect(28,20,88,88);if(ava)c.drawImage(ava,28,20,88,88);c.restore();
-  c.fillStyle=G.ink;c.font=font(36,900);c.textAlign="left";c.fillText(clip(c,p.name||"닉네임",400),140,78);
-  c.textAlign="right";c.fillStyle=G.mute;c.font=font(22);c.fillText("Rank",CW-34,48);c.fillStyle=G.ink;c.font=font(34,500);c.fillText(p.rank||"0",CW-34,96);
-  let y=HEAD;hline(0,y,CW);
-  const row=(k,v)=>{c.textAlign="left";c.fillStyle=G.ink;c.font=font(30);c.fillText(k,34,y+56);c.textAlign="right";c.fillStyle=G.mute;c.fillText(v,CW-34,y+56);y+=ROW;hline(0,y,CW)};
-  row("Player ID",p.id||"-");
+  // ---- 머리 배너
+  let y=PD;card(PD,y,IW,HEAD);
+  const ava=p.ava?await loadImg(p.ava,false):null,ax=PD+40,ay=y+45,AS=160;
+  c.save();c.beginPath();c.arc(ax+AS/2,ay+AS/2,AS/2,0,7);c.clip();c.fillStyle=G.line;c.fillRect(ax,ay,AS,AS);if(ava)c.drawImage(ava,ax,ay,AS,AS);
+  else{c.fillStyle=G.mute;c.font=font(30,700);c.textAlign="center";c.fillText("♪",ax+AS/2,ay+AS/2+10)}c.restore();
+  c.strokeStyle=G.pink;c.lineWidth=5;c.beginPath();c.arc(ax+AS/2,ay+AS/2,AS/2+5,0,7);c.stroke();
+  const tx=ax+AS+36,RW=330,nameW=IW-(tx-PD)-RW-60;
+  c.textAlign="left";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("OUR NOTES · PLAYER CARD",tx,y+72);
+  c.fillStyle=G.ink;c.font=font(52,900);c.fillText(clip(c,p.name||"닉네임",nameW),tx,y+134);
   const t=st.updated?new Date(st.updated):null,z=n=>String(n).padStart(2,"0");
-  row("Last updated",t?`${t.getFullYear()}/${z(t.getMonth()+1)}/${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}:${z(t.getSeconds())}`:"-");
-  band(y,GAP);y+=GAP;
-  // ---- P / F / C / All 표
-  const tx=150,tw=(CW-tx-24)/4;
-  DIFFS.forEach(([n,col],i)=>{const x=tx+tw*i+tw/2;c.fillStyle=col;rrect(c,x-tw/2+8,y+22,tw-16,40,20);c.fill();c.fillStyle="#fff";c.textAlign="center";c.font=font(22,700);c.fillText(n.toLowerCase(),x,y+50)});
-  y+=76;hline(tx-40,y,CW-tx+40);
-  [["P",3],["F",2],["C",1]].forEach(([lab,min])=>{
-    const bx=34,by=y+22,bw=80,bh=44;
-    if(min===3){const g=c.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,"#ff6fb5");g.addColorStop(1,"#8fd3ff");c.fillStyle=g;rrect(c,bx,by,bw,bh,14);c.fill();c.strokeStyle="#fff";c.lineWidth=3;c.stroke();c.fillStyle="#fff"}
-    else if(min===2){c.fillStyle=X.fc;rrect(c,bx,by,bw,bh,14);c.fill();c.fillStyle="#fff"}
-    else{c.strokeStyle=X.cl;c.lineWidth=3;rrect(c,bx+1.5,by+1.5,bw-3,bh-3,14);c.stroke();c.fillStyle=X.cl}
-    c.textAlign="center";c.font=font(24,800);c.fillText(lab,bx+bw/2,by+31);
-    DIFFS.forEach((_,i)=>{c.fillStyle=G.ink;c.font=font(30);c.fillText(songs.filter(s=>(st.rec[s.n+"|"+i]||0)>=min).length,tx+tw*i+tw/2,y+56)});
-    y+=ROW;hline(tx-40,y,CW-tx+40)});
-  c.fillStyle=G.mute;c.font=font(28,700);c.textAlign="center";c.fillText("All",74,y+56);
-  DIFFS.forEach((_,i)=>{c.fillStyle=G.ink;c.font=font(30);c.fillText(songs.length,tx+tw*i+tw/2,y+56)});y+=ROW;
-  band(y,GAP);y+=GAP;
-  // ---- 레이팅
-  c.textAlign="left";c.fillStyle=G.ink;c.font=font(30);c.fillText("Player R",34,y+58);
-  c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}채보 합계 · 레벨 × (FC 7.5 · AP 8) · 비공식`,34,y+84);
-  c.textAlign="right";c.fillStyle=G.ink;c.font=font(40,800);c.fillText(playerR(),CW-34,y+62);
-  y+=PR;band(y,GAP);y+=GAP;
-  // ---- 레벨별 그래프 (정규화 누적 영역)
-  c.textAlign="left";let lx=34;[["미기록",G.line],["클리어",X.cl],["풀콤보",X.fc],["올퍼펙트",X.ap]].forEach(([lab,col])=>{c.fillStyle=col;rrect(c,lx,y+20,22,22,5);c.fill();c.fillStyle=G.ink;c.font=font(24);c.fillText(lab,lx+32,y+40);lx+=c.measureText(lab).width+70});
-  y+=60;
+  c.fillStyle=G.mute;c.font=font(24);
+  c.fillText(clip(c,`Rank ${p.rank||"-"}${p.id?"  ·  ID "+p.id:""}`,nameW),tx,y+178);
+  c.font=font(20);c.fillText(`업데이트 ${t?`${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}`:"-"}`,tx,y+212);
+  // Player R 배지
+  const rx=PD+IW-RW-34,ry=y+34,rh=HEAD-68;
+  const rg=c.createLinearGradient(rx,ry,rx+RW,ry+rh);rg.addColorStop(0,G.pink);rg.addColorStop(1,G.violet);
+  c.fillStyle=rg;rrect(c,rx,ry,RW,rh,20);c.fill();
+  c.fillStyle="rgba(18,16,24,.88)";rrect(c,rx+4,ry+4,RW-8,rh-8,17);c.fill();
+  c.textAlign="center";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("PLAYER R",rx+RW/2,ry+46);
+  c.fillStyle=G.ink;c.font=font(72,900);c.fillText(R.toLocaleString(),rx+RW/2,ry+122);
+  c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}채보 합 · 비공식`,rx+RW/2,ry+rh-22);
+  y+=HEAD+GAP;
+  // ---- 난이도 카드 4장
+  const CW4=(IW-TG*3)/4;
+  DIFFS.forEach(([dn,dc],i)=>{
+    const x=PD+i*(CW4+TG);card(x,y,CW4,CARDS);
+    c.save();rrect(c,x,y,CW4,CARDS,22);c.clip();c.fillStyle=dc;c.fillRect(x,y,CW4,10);c.restore();
+    const k=[0,0,0,0];songs.forEach(s=>k[st.rec[s.n+"|"+i]||0]++);const T=songs.length,done=k[1]+k[2]+k[3];
+    c.textAlign="left";c.fillStyle=dc;c.font=font(26,900);c.fillText(dn,x+24,y+54);
+    c.textAlign="right";c.fillStyle=G.mute;c.font=font(20,700);c.fillText(`${Math.round(done/T*100)}%`,x+CW4-24,y+54);
+    [["AP",3,X.ap],["FC",2,X.fc],["CLEAR",1,X.cl]].forEach(([lab,v,col],j)=>{
+      const ly=y+94+j*36;c.fillStyle=col;rrect(c,x+24,ly-18,12,20,4);c.fill();
+      c.textAlign="left";c.fillStyle=G.mute;c.font=font(20,700);c.fillText(lab,x+46,ly);
+      c.textAlign="right";c.fillStyle=G.ink;c.font=font(26,800);c.fillText(k[v],x+CW4-24,ly+2)});
+    const bx=x+24,bw=CW4-48,by=y+CARDS-38;c.fillStyle=G.line;rrect(c,bx,by,bw,14,7);c.fill();
+    c.save();rrect(c,bx,by,bw,14,7);c.clip();let ox=bx;[[3,X.ap],[2,X.fc],[1,X.cl]].forEach(([v,col])=>{const w=bw*k[v]/T;c.fillStyle=col;c.fillRect(ox,by,w,14);ox+=w});c.restore();
+    c.textAlign="left";c.fillStyle=G.mute;c.font=font(15);c.fillText(`${done} / ${T}곡`,bx,by-8)});
+  y+=CARDS+GAP;
+  // ---- 레벨별 막대그래프 (2×2)
+  const PW=(IW-CHG)/2;
   DIFFS.forEach(([dn,dc],di)=>{
-    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b),gx=74,gw=CW-gx-34,gy=y+34,gh=CHART-90;
-    c.fillStyle=dc;c.font=font(22,800);c.textAlign="left";c.fillText(dn,gx,y+24);
-    c.fillStyle="#46444d";c.fillRect(gx,gy,gw,gh);
-    const xs=lvs.map((_,i)=>gx+(lvs.length===1?gw/2:i*gw/(lvs.length-1)));
-    const frac=lvs.map(l=>{const g=songs.filter(s=>s.L[di]===l),k=[0,0,0,0];g.forEach(s=>k[st.rec[s.n+"|"+di]||0]++);return[k[3]/g.length,(k[3]+k[2])/g.length,(k[3]+k[2]+k[1])/g.length]});
-    [[2,X.cl],[1,X.fc],[0,X.ap]].forEach(([j,col])=>{c.fillStyle=col;c.beginPath();c.moveTo(xs[0],gy+gh);xs.forEach((x,i)=>c.lineTo(x,gy+gh-frac[i][j]*gh));c.lineTo(xs[xs.length-1],gy+gh);c.closePath();c.fill()});
-    c.fillStyle="#fff";c.fillRect(gx,gy+gh-1,gw,3);
-    c.fillStyle=G.mute;c.font=font(20);c.textAlign="center";lvs.forEach((l,i)=>{c.fillRect(xs[i]-1,gy+gh+2,2,8);c.fillText(l,xs[i],gy+gh+34)});
-    y+=CHART});
-  // ---- 오른쪽 베스트 격자
-  c.fillStyle=G.line;c.fillRect(CW-1,0,2,H);
+    const px=PD+(di%2)*(PW+CHG),py=y+Math.floor(di/2)*(CH+CHG);card(px,py,PW,CH);
+    c.textAlign="left";c.fillStyle=dc;c.font=font(20,900);c.fillText(dn,px+22,py+38);const dw=c.measureText(dn).width;
+    c.fillStyle=G.mute;c.font=font(15);c.fillText("레벨별 달성",px+22+dw+12,py+38);
+    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b),gx=px+22,gw=PW-44,gy=py+58,gh=CH-58-44;
+    const slot=gw/lvs.length,bw=Math.min(34,slot*.68);
+    lvs.forEach((l,i)=>{const g=songs.filter(s=>s.L[di]===l),k=[0,0,0,0];g.forEach(s=>k[st.rec[s.n+"|"+di]||0]++);
+      const cx=gx+slot*i+slot/2,x0=cx-bw/2;c.fillStyle=G.card2;rrect(c,x0,gy,bw,gh,6);c.fill();
+      c.save();rrect(c,x0,gy,bw,gh,6);c.clip();let yy=gy+gh;[[3,X.ap],[2,X.fc],[1,X.cl]].forEach(([v,col])=>{const h=gh*k[v]/g.length;c.fillStyle=col;c.fillRect(x0,yy-h,bw,h);yy-=h});c.restore();
+      c.textAlign="center";c.fillStyle=G.mute;c.font=font(slot<30?13:15,700);c.fillText(l,cx,gy+gh+24)})});
+  y+=CH*2+CHG+GAP;
+  // ---- 베스트 33
+  c.textAlign="left";c.fillStyle=G.ink;c.font=font(34,900);c.fillText(`BEST ${BEST_N}`,PD,y+40);const bw0=c.measureText(`BEST ${BEST_N}`).width;
+  c.fillStyle=G.mute;c.font=font(18);c.fillText(`FC · AP 채보 중 점수 높은 순  ·  점수 = 레벨 × (FC 7.5 · AP 8)`,PD+bw0+18,y+38);
+  y+=70;
   const jk=await Promise.all(best.map(b=>{const a=artU(b.s);return a?loadImg(a.u,true):null}));
-  for(let i=0;i<ROWS*3;i++){
-    const cx=CW+(i%3)*CELL_W,cy=Math.floor(i/3)*CELL_H;
-    c.fillStyle=G.line;c.fillRect(cx+CELL_W-1,cy,2,CELL_H);c.fillRect(cx,cy+CELL_H-1,CELL_W,2);
-    const b=best[i];if(!b)continue;
-    const jx=cx+22,jy=cy+18,js=80,bc=BANDS[b.s.b][1];
-    c.save();rrect(c,jx,jy,js,js,8);c.clip();
-    if(jk[i])c.drawImage(jk[i],jx,jy,js,js);
-    else{const g=c.createLinearGradient(jx,jy,jx+js,jy+js);g.addColorStop(0,bc);g.addColorStop(1,"#111");c.fillStyle=g;c.fillRect(jx,jy,js,js);c.fillStyle="#fff";c.font=font(17,800);c.textAlign="center";c.fillText(clip(c,b.s.n,js-10),jx+js/2,jy+js/2+6)}
+  if(!best.length){card(PD,y,IW,TH);c.fillStyle=G.mute;c.font=font(24);c.textAlign="center";c.fillText("아직 FC · AP 기록이 없어요",W/2,y+TH/2)}
+  best.forEach((b,i)=>{
+    const x=PD+(i%COLS)*(TW+TG),ty=y+Math.floor(i/COLS)*(TH+TG),bc=BANDS[b.s.b][1];
+    card(x,ty,TW,TH,G.card);
+    c.save();rrect(c,x,ty,TW,TW,22);c.clip();
+    if(jk[i])c.drawImage(jk[i],x,ty,TW,TW);
+    else{const g=c.createLinearGradient(x,ty,x+TW,ty+TW);g.addColorStop(0,bc);g.addColorStop(1,"#0d0b12");c.fillStyle=g;c.fillRect(x,ty,TW,TW);
+      c.fillStyle="rgba(255,255,255,.9)";c.font=font(18,800);c.textAlign="center";
+      const words=b.s.n;c.fillText(clip(c,words,TW-20),x+TW/2,ty+TW/2+6)}
+    const sh=c.createLinearGradient(0,ty+TW-70,0,ty+TW);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.75)");c.fillStyle=sh;c.fillRect(x,ty+TW-70,TW,70);
     c.restore();
-    c.textAlign="left";c.fillStyle=G.ink;c.font=font(24);c.fillText("# "+(i+1),jx+js+16,jy+26);
-    const bx=jx+js+16,by=jy+38,bw=112,bh=34;
-    c.save();rrect(c,bx,by,bw,bh,17);c.clip();
-    c.fillStyle=DIFFS[b.k][1];c.fillRect(bx,by,bw/2,bh);
-    if(b.v===3){const g=c.createLinearGradient(bx+bw/2,by,bx+bw,by);g.addColorStop(0,"#ff9ad1");g.addColorStop(1,"#8fd3ff");c.fillStyle=g}else c.fillStyle=STC[b.v];
-    c.fillRect(bx+bw/2,by,bw/2,bh);c.restore();
-    c.textAlign="center";c.font=font(22,800);c.fillStyle="#fff";c.fillText(b.lv,bx+bw/4,by+25);c.fillStyle=b.v===3?"#2a1a40":"#fff";c.fillText(STL[b.v],bx+bw*3/4,by+25);
-    c.textAlign="left";c.fillStyle=G.ink;c.font=font(25,700);c.fillText(clip(c,b.s.n,CELL_W-44),jx,jy+js+40);
-    c.fillStyle=G.mute;c.font=font(20);c.fillText(`${DIFFS[b.k][0]} · ${b.lv}.0? → ${b.pt}`,jx,jy+js+70);
-  }
-  if(!best.length){c.fillStyle=G.mute;c.font=font(24);c.textAlign="center";c.fillText("아직 FC · AP 기록이 없어요",CW+CW/2,120)}
+    // 순위
+    c.textAlign="left";c.fillStyle="#fff";c.font=font(22,900);c.fillText(`${i+1}`,x+12,ty+TW-14);
+    // 난이도·레벨 칩
+    const dc=DIFFS[b.k][1];c.fillStyle=dc;rrect(c,x+10,ty+10,56,30,10);c.fill();
+    c.fillStyle="#fff";c.textAlign="center";c.font=font(18,900);c.fillText(b.lv,x+38,ty+32);
+    // 상태 배지
+    const sw=48;if(b.v===3){const g=c.createLinearGradient(x+TW-sw-10,0,x+TW-10,0);g.addColorStop(0,X.ap);g.addColorStop(1,"#ff9ad1");c.fillStyle=g}else c.fillStyle=STC[b.v];
+    rrect(c,x+TW-sw-10,ty+10,sw,30,10);c.fill();c.fillStyle=b.v===3?"#2a1a00":"#fff";c.font=font(16,900);c.fillText(STL[b.v],x+TW-sw/2-10,ty+31);
+    // 점수
+    c.textAlign="right";c.fillStyle="#fff";c.font=font(22,900);c.fillText(b.pt,x+TW-12,ty+TW-14);
+    // 곡명
+    c.textAlign="left";c.fillStyle=G.ink;c.font=font(18,700);c.fillText(clip(c,b.s.n,TW-24),x+12,ty+TW+30);
+    c.fillStyle=G.mute;c.font=font(14);c.fillText(clip(c,`${DIFFS[b.k][0]} ${b.lv}`,TW-24),x+12,ty+TW+54);
+  });
   // ---- 꼬리말
-  c.fillStyle=G.bg;c.fillRect(0,H-56,FW,56);hline(0,H-56,FW);
-  c.fillStyle=G.mute;c.font=font(20);c.textAlign="left";c.fillText("아워노트 서열표 · 비공식 팬 도구",34,H-20);
-  c.textAlign="right";c.fillText(`${stamp()}${artOn&&ART_OK?" · 재킷: Apple Music":""}`,FW-34,H-20);
+  c.fillStyle=G.line;c.fillRect(PD,H-62,IW,2);
+  c.fillStyle=G.mute;c.font=font(17);c.textAlign="left";c.fillText("아워노트 서열표 · 비공식 팬 도구",PD,H-28);
+  c.textAlign="right";c.fillText(`${stamp()}${artOn&&ART_OK?" · 재킷: Apple Music":""}`,W-PD,H-28);
   c.textAlign="left";
   return cv;
 }
