@@ -626,6 +626,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .ofsF label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
 .ofsF input{width:100%;min-height:46px;font:800 20px/1 "M PLUS Rounded 1c",sans-serif;text-align:center;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
 .ofsF2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ofsI{display:grid;gap:4px;min-width:0}.ofsI>label{font-size:13px;color:var(--mute);font-weight:700}
+.ofsI input{width:100%;min-height:46px;font:800 20px/1 "M PLUS Rounded 1c",sans-serif;text-align:center;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.stp button{min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 18px/1 "M PLUS Rounded 1c",sans-serif;padding:0}
+.stp button:active{background:var(--line)}
 .ofsF .fast input{border-color:#3a8dde}.ofsF .slow input{border-color:#e5364b}
 .ofsDrop{display:grid;place-items:center;gap:6px;min-height:120px;border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--mute);font-size:14px;cursor:pointer;background:var(--bg)}
 .ofsDrop.on{border-color:var(--pink);color:var(--ink)}
@@ -656,9 +661,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <h2 id="ofsH1">① 지금 내 설정</h2>
       <p class="sub">게임 옵션 → 기본 → 노트 설정에 있는 값을 그대로 적어 두세요. 이 브라우저에 저장돼요.</p>
       <div class="ofsF">
-        <label>노트 타이밍<input id="oNT" type="number" step="0.01" inputmode="decimal" value="0"></label>
-        <label>채보 위치<input id="oCW" type="number" step="0.01" inputmode="decimal" value="0"></label>
-        <label>판정 위치<input id="oJP" type="number" step="1" inputmode="numeric" value="0"></label>
+        <div class="ofsI"><label for="oNT">노트 타이밍</label><input id="oNT" type="text" inputmode="decimal" value="0" autocomplete="off"><div class="stp" data-for="oNT" data-st="0.01"><button data-a="-" aria-label="노트 타이밍 0.01 내리기">−</button><button data-a="neg" aria-label="노트 타이밍 부호 바꾸기">±</button><button data-a="+" aria-label="노트 타이밍 0.01 올리기">+</button></div></div>
+        <div class="ofsI"><label for="oCW">채보 위치</label><input id="oCW" type="text" inputmode="decimal" value="0" autocomplete="off"><div class="stp" data-for="oCW" data-st="0.01"><button data-a="-" aria-label="채보 위치 0.01 내리기">−</button><button data-a="neg" aria-label="채보 위치 부호 바꾸기">±</button><button data-a="+" aria-label="채보 위치 0.01 올리기">+</button></div></div>
+        <div class="ofsI"><label for="oJP">판정 위치</label><input id="oJP" type="text" inputmode="decimal" value="0" autocomplete="off"><div class="stp" data-for="oJP" data-st="1"><button data-a="-" aria-label="판정 위치 1 내리기">−</button><button data-a="neg" aria-label="판정 위치 부호 바꾸기">±</button><button data-a="+" aria-label="판정 위치 1 올리기">+</button></div></div>
       </div>
     </section>
     <section class="ofsCard" aria-labelledby="ofsH2">
@@ -1558,7 +1563,7 @@ $("expFeel").addEventListener("click",()=>exportImg(drawFeel,`아워노트 체�
 const OFK=KEY+"-offset";let ofs={nt:0,cw:0,jp:0,snd:"off",log:[]};try{ofs={...ofs,...JSON.parse(localStorage.getItem(OFK)||"{}")}}catch(e){}
 const ofsSave=()=>{try{localStorage.setItem(OFK,JSON.stringify(ofs))}catch(e){}};
 const r2=v=>Math.round(v*100)/100,sg=v=>(v>0?"+":"")+v.toFixed(2);
-$("oNT").value=ofs.nt;$("oCW").value=ofs.cw;$("oJP").value=ofs.jp;
+$("oNT").value=(+ofs.nt).toFixed(2);$("oCW").value=(+ofs.cw).toFixed(2);$("oJP").value=String(ofs.jp);
 $("oSongs").innerHTML=all().map(s=>`<option value="${esc(s.n)}">`).join("");
 function ofsSnd(){$("oSnd").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ofs.snd))}ofsSnd();
 function ofsRec(){
@@ -1570,13 +1575,13 @@ function ofsRec(){
   const few=t<20?`<p class="sub">FAST · SLOW 합이 ${t}개라 표본이 적어요. 노트가 많은 곡이나 여러 판을 합쳐서 넣으면 더 정확해요.</p>`:"";
   if(ar<.15){box.innerHTML=`<div class="ofsRes ok"><b class="big">지금 설정 그대로 좋아요</b>${bar}<p>FAST ${f} · SLOW ${s} (${ratio}). 차이가 작아서 바꿀 필요가 없어요.</p>${few}</div>`;return null}
   const step=ar<.35?.01:ar<.6?.02:.03,dir=r>0?1:-1,key=ofs.snd==="on"?"cw":"nt",name=key==="cw"?"채보 위치":"노트 타이밍";
-  const cur=+$(key==="cw"?"oCW":"oNT").value||0,to=r2(cur+dir*step);
+  const cur=ofsNum($(key==="cw"?"oCW":"oNT").value),to=r2(cur+dir*step);
   const why=r>0?"늦게 치는 쪽(SLOW)이 많아요":"빨리 치는 쪽(FAST)이 많아요";
   const big=key==="nt"&&Math.abs(to)>=.1?`<p class="sub">노트 타이밍이 ±0.10을 넘어가요. 노트가 보이는 위치와 판정이 많이 어긋날 수 있으니, 이 값을 채보 위치로 옮기고 노트 타이밍은 0 근처로 돌리는 것도 생각해 보세요.</p>`:"";
   box.innerHTML=`<div class="ofsRes"><p>${why} · FAST ${f} · SLOW ${s} (${ratio})</p>${bar}
     <b class="big">${name} ${cur.toFixed(2)} → ${to.toFixed(2)}</b><p>${sg(dir*step)} 만큼 ${dir>0?"올려":"내려"} 보세요. ${ofs.snd==="on"?"소리를 켜고 쳤으니 채보 위치를 바꿔요.":"소리를 끄고 쳤으니 노트 타이밍을 바꿔요."}</p>${big}${few}
     <div class="act" style="margin:0"><button class="pill b-ap" aria-pressed="true" id="oApply">이 값으로 내 설정 바꾸기</button></div></div>`;
-  $("oApply").onclick=()=>{ofs[key]=to;$(key==="cw"?"oCW":"oNT").value=to;
+  $("oApply").onclick=()=>{ofs[key]=to;$(key==="cw"?"oCW":"oNT").value=to.toFixed(2);
     ofs.log.unshift({t:Date.now(),f,s,k:key,from:cur,to,song:$("oSong").value.trim()});ofs.log=ofs.log.slice(0,20);ofsSave();ofsLog();
     $("oF").value="";$("oS").value="";ofsRec();toast(`${name}을 ${to.toFixed(2)}로 기록했어요. 게임에서도 바꿔 주세요`,1)};
   return{key,to};
@@ -1584,7 +1589,12 @@ function ofsRec(){
 function ofsLog(){$("oLog").innerHTML=ofs.log.length?ofs.log.map(l=>{const d=new Date(l.t),z=n=>String(n).padStart(2,"0");
   return `<li><span>${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}${l.song?" · "+esc(l.song):""}<br>FAST ${l.f} · SLOW ${l.s}</span><b>${l.k==="cw"?"채보 위치":"노트 타이밍"} ${l.from.toFixed(2)} → ${l.to.toFixed(2)}</b></li>`}).join(""):`<li>아직 기록이 없어요.</li>`}
 ofsLog();ofsRec();
-for(const[id,k]of[["oNT","nt"],["oCW","cw"],["oJP","jp"]])$(id).addEventListener("input",e=>{ofs[k]=+e.target.value||0;ofsSave();ofsRec()});
+const OK3={oNT:"nt",oCW:"cw",oJP:"jp"};
+const ofsNum=v=>{const n=parseFloat(String(v).replace(/[−–—]/g,"-").replace(",","."));return isNaN(n)?0:n};
+for(const[id,k]of Object.entries(OK3)){$(id).addEventListener("input",e=>{ofs[k]=ofsNum(e.target.value);ofsSave();ofsRec()});
+  $(id).addEventListener("change",e=>{const v=ofsNum(e.target.value);e.target.value=k==="jp"?String(Math.round(v)):v.toFixed(2)})}
+document.querySelectorAll(".stp").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=g.dataset.for,k=OK3[id],st=+g.dataset.st,cur=ofsNum($(id).value);
+  const v=b.dataset.a==="neg"?-cur:b.dataset.a==="+"?cur+st:cur-st,r=st<1?r2(v):Math.round(v);ofs[k]=r;$(id).value=st<1?r.toFixed(2):String(r);ofsSave();ofsRec()}));
 $("oF").addEventListener("input",ofsRec);$("oS").addEventListener("input",ofsRec);
 $("oSnd").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;ofs.snd=b.dataset.v;ofsSave();ofsSnd();ofsRec()});
 /* 결과 화면 이미지 → 글자 인식(Tesseract.js, 처음 한 번만 받음) */
