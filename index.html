@@ -338,6 +338,8 @@ html{overflow-x:hidden}.box{overflow:hidden}
   </form>
   <div class="box">
     <h2>기록 백업</h2>
+    <p class="sub" style="font-size:13px;margin:0 0 8px">파일 백업이 가장 확실해요(프로필 원본 사진까지 전부). 다른 기기로 빨리 옮길 땐 아래 코드를 쓰세요.</p>
+    <div class="act" style="margin:0 0 10px"><button class="pill b-ap" aria-pressed="true" id="fileOut">파일로 내보내기</button><button class="pill" id="fileIn">파일 불러오기</button><input type="file" id="fileInp" accept=".json,application/json" hidden></div>
     <textarea id="code" aria-label="백업 코드" placeholder="여기에 백업 코드를 붙여넣고 불러오기"></textarea>
     <div class="act"><button class="pill" id="copy">코드 복사</button><button class="pill" id="load">불러오기</button><button class="pill" id="reset">전체 초기화</button></div>
     <p class="msg" id="bMsg"></p>
@@ -713,6 +715,20 @@ $("copy").addEventListener("click",async()=>{let code;try{code=Z_OK?await packBa
   if(!code)code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("code").value=code;
   try{await navigator.clipboard.writeText(code);$("bMsg").textContent="복사했어요. 다른 기기에서 붙여넣고 불러오기 하세요."}catch(e){$("bMsg").textContent="위 코드를 직접 복사해 주세요."}});
 $("load").addEventListener("click",async()=>{try{const raw=$("code").value.trim();const s=/^아워/.test(raw)?await unpackBackup(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s.rec)throw 0;hist.push(JSON.stringify(st));st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();render();$("bMsg").textContent="기록을 불러왔어요."}catch(e){$("bMsg").textContent="코드가 올바르지 않아요."}});
+/* ---- 파일 백업 (JSON) ---- */
+function applyBackup(s){if(!s||typeof s!=="object"||!s.rec)throw 0;hist.push(JSON.stringify(st));
+  st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();refreshAll()}
+$("fileOut").addEventListener("click",async()=>{
+  const t=new Date(),z=n=>String(n).padStart(2,"0"),name=`아워노트 기록 ${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}.json`;
+  const body=JSON.stringify({app:"ournotes-tier",format:1,exported:t.toISOString(),songs:BASE.length,data:st},null,1);
+  if(!dl){$("bMsg").textContent="이 화면에서는 파일 저장이 안 돼요. 아래 백업 코드를 써 주세요.";return}
+  try{const r=await dl.save({filename:name,data:new Blob([body],{type:"application/json"})});
+    $("bMsg").textContent=r&&r.status==="declined"?"저장을 취소했어요.":`"${name}" 파일로 저장했어요.`}
+  catch(e){$("bMsg").textContent="파일을 저장하지 못했어요. 아래 백업 코드를 써 주세요."}});
+$("fileIn").addEventListener("click",()=>$("fileInp").click());
+$("fileInp").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const j=JSON.parse(await f.text());applyBackup(j.app==="ournotes-tier"?j.data:j);$("bMsg").textContent=`"${f.name}"에서 기록을 불러왔어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`}
+  catch(err){$("bMsg").textContent="이 파일은 아워노트 서열표 백업이 아니에요."}});
 let armed=false;$("reset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;e.target.textContent="전체 초기화"},3000);return}
   hist.push(JSON.stringify(st));st={rec:{},extra:[],acc:{},feel:{},profile:st.profile};save();render();armed=false;e.target.textContent="전체 초기화";$("bMsg").textContent="초기화했어요. 되돌리기로 복구할 수 있어요."});
 render();
