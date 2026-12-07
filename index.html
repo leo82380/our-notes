@@ -163,7 +163,7 @@ h1{font:900 clamp(30px,5vw,46px)/1.05 "Noto Sans KR",sans-serif;margin:0;text-wr
 <header>
   <div>
     <h1>아워노트 서열표</h1>
-    <p class="sub hsub">전 100곡 · 4개 난이도를 레벨별로 보고, 곡을 눌러 클리어 · FC · AP를 기록하세요. 같은 레벨 안의 상 · 중 · 하는 "체감 서열" 탭에서 매겨요. 기록은 이 브라우저에 저장돼요.</p>
+    <p class="sub hsub">전 100곡 · 4개 난이도를 레벨별로 보고, 곡을 눌러 클리어 · FC · AP를 기록하세요. 곡을 꾹 누르거나(PC는 오른쪽 클릭) "자세히"를 고르면 노트 수 · 최고 정확도를 볼 수 있어요. 같은 레벨 안의 상 · 중 · 하는 "체감 서열" 탭에서 매겨요. 기록은 이 브라우저에 저장돼요.</p>
   </div>
   <div class="stats" aria-live="polite">
     <h2 id="sTitle">EXPERT 달성 현황</h2>
@@ -189,6 +189,7 @@ select.pill{padding-right:8px}
 .tools .band,.inTools{gap:8px}
 #brush,#iBrush{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}
 #iBrush{grid-template-columns:repeat(5,minmax(0,1fr))}
+#brush{grid-template-columns:repeat(6,minmax(0,1fr))}
 #brush>span,#iBrush>span{grid-column:1/-1;font-size:12px;margin:0 0 -2px 2px}
 #brush .pill,#iBrush .pill{min-height:42px;padding:0 2px;border-radius:10px;font-size:13px;white-space:nowrap}
 .fltIn>.grp{width:100%;flex-wrap:wrap}
@@ -229,6 +230,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
       <button class="pill b-fc" data-b="2" aria-pressed="false">FC</button>
       <button class="pill b-ap" data-b="3" aria-pressed="false">AP</button>
       <button class="pill" data-b="0" aria-pressed="false">지우기</button>
+      <button class="pill" data-b="info" aria-pressed="false">자세히</button>
     </div>
     <details class="flt" id="tFlt" open><summary><span>필터 · 정렬 · 저장</span><small id="fltSum"></small></summary><div class="fltIn">
     <div class="grp" id="bands"><span>밴드</span></div>
@@ -415,6 +417,41 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <div id="fBoard"></div>
 </div>
 <div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickA"></div></div>
+<style>
+.song{-webkit-touch-callout:none}
+.det{position:fixed;inset:0;z-index:45;background:rgba(10,8,14,.55);display:grid;place-items:center;padding:16px}
+.det[hidden]{display:none}
+.detIn{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#detX{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:26px;border-radius:12px}
+.detTop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin:0 36px 14px 0}
+#detJ img,#detJ>span{display:grid;place-items:center;width:120px;height:120px;border-radius:14px;object-fit:cover;color:#fff;font-weight:800;font-size:13px;text-align:center;padding:6px;box-sizing:border-box;overflow:hidden}
+#detNm{margin:0 0 6px;font:800 22px/1.25 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;word-break:break-word}
+#detMeta{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
+#detMeta .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.detRow{border:1px solid var(--line);border-left:5px solid var(--dc);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.detRow+.detRow{margin-top:8px}
+.detRow.cur{box-shadow:0 0 0 2px color-mix(in srgb,var(--dc) 45%,transparent)}
+.detH{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.detH b{color:var(--dc);font-size:15px;min-width:74px}.detH .detLv{color:var(--ink);font-weight:800}
+.detSeg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.detSeg button{min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13px}
+.detSeg .sv1[aria-pressed=true]{background:var(--cl);border-color:transparent;color:#fff}
+.detSeg .sv2[aria-pressed=true]{background:var(--fc);border-color:transparent;color:#fff}
+.detSeg .sv3[aria-pressed=true]{background:var(--ap);border-color:transparent;color:#221a00}
+.detSeg .sv0[aria-pressed=true]{background:var(--line);border-color:transparent}
+.detS{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}.detS b{color:var(--ink)}
+.detAct{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.detAct .pill{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);min-height:44px}
+@media(max-width:600px){.det{place-items:end center;padding:0}.detIn{border-radius:20px 20px 0 0;max-height:88dvh;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.detTop{grid-template-columns:92px minmax(0,1fr)}#detJ img,#detJ>span{width:92px;height:92px}#detNm{font-size:19px}}
+</style>
+<div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="detNm" hidden><div class="detIn">
+  <button id="detX" aria-label="닫기">×</button>
+  <div class="detTop"><div id="detJ"></div><div><h3 id="detNm"></h3><p id="detMeta"></p></div></div>
+  <div id="detRows"></div>
+  <div class="detAct"><button class="pill" id="detCalc">정확도 계산하기</button><a class="pill" id="detApple" target="_blank" rel="noopener" hidden>Apple Music에서 듣기</a></div>
+</div></div>
+
 
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:start}
@@ -675,7 +712,38 @@ $("toastU").addEventListener("click",()=>{undo();$("toast").hidden=true});
 $("board").addEventListener("click",e=>{
   const lb=e.target.closest(".lvbtn");if(lb){openSheet(+lb.dataset.lv);return}
   const b=e.target.closest(".song");if(!b)return;const id=b.dataset.id,cur=st.rec[id]||0,n=id.slice(0,id.lastIndexOf("|"));
+  if(brush==="info"){openDet(n);return}
   hist.push(JSON.stringify(st));const nv=brush==="cycle"?(cur+1)%4:+brush;setRec(n,d,nv);save();render();toast(`${n} ${DIFFS[d][0]} → ${LBL[nv]}`)});
+
+/* ---- 곡 자세히 보기 ---- */
+let detN="";
+function openDet(n){detN=n;detRender();$("det").hidden=false;$("toast").hidden=true;$("detX").focus()}
+function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=true;return}
+  const a=artU(s),bc=BANDS[s.b][1],nt=NOTES[s.n]||[];
+  $("detJ").innerHTML=a?`<img src="${esc(a.u.replace(/\/\d+x\d+bb\.jpg$/,"/400x400bb.jpg"))}" alt="" referrerpolicy="no-referrer">`:`<span style="background:linear-gradient(135deg,${bc},#14111b)">${esc(s.n)}</span>`;
+  $("detNm").textContent=s.n;
+  const added=s.t?(typeof s.t==="number"?new Date(s.t).toISOString().slice(0,10):s.t)+" 추가":"출시 때부터";
+  $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${esc(BANDS[s.b][0])} · ${s.c?"커버":"오리지널"} · ${added}${isNew(s)?' <span class="nw">NEW</span>':""}`;
+  $("detRows").innerHTML=DIFFS.map(([dn,dc],k)=>{const id=s.n+"|"+k,v=st.rec[id]||0,ac=(st.acc||{})[id],fl=FL(id),pt=v>=2?Math.round(s.L[k]*RMUL[v]):0;
+    return `<div class="detRow${k===d?" cur":""}" style="--dc:${dc}"><div class="detH"><b>${dn}</b><span class="detLv">Lv ${s.L[k]}</span><span>${nt[k]?nt[k].toLocaleString()+" 노트":"노트 수 모름"}</span></div>
+      <div class="detSeg" role="group" aria-label="${dn} 기록">${["미기록","C","FC","AP"].map((t,x)=>`<button data-k="${k}" data-v="${x}" class="sv${x}" aria-pressed="${x===v}">${t}</button>`).join("")}</div>
+      <div class="detS"><span>최고 정확도 <b>${ac!=null?ac.toFixed(2)+"%":"—"}</b></span><span>체감 <b>${fl?FEEL[fl]:"—"}</b></span><span>R 점수 <b>${pt||"—"}</b></span></div></div>`}).join("");
+  $("detApple").hidden=!(a&&a.l);if(a&&a.l)$("detApple").href=a.l}
+$("detRows").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}
+  const k=+b.dataset.k,v=+b.dataset.v,id=detN+"|"+k;if((st.rec[id]||0)===v)return;
+  hist.push(JSON.stringify(st));setRec(detN,k,v);save();render();detRender();toast(`${detN} ${DIFFS[k][0]} → ${LBL[v]}`)});
+$("detCalc").addEventListener("click",()=>{cs.song=detN;cs.d=d;autoTot();$("det").hidden=true;location.hash="#calc";calc()});
+$("detX").addEventListener("click",()=>{$("det").hidden=true});
+$("det").addEventListener("click",e=>{if(e.target===$("det"))$("det").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("det").hidden)$("det").hidden=true});
+/* 서열표: 오른쪽 클릭 · 꾹 누르기로도 열림 */
+let lpT=0,lpDone=false;
+$("board").addEventListener("contextmenu",e=>{const b=e.target.closest(".song");if(!b)return;e.preventDefault();const id=b.dataset.id;openDet(id.slice(0,id.lastIndexOf("|")))});
+$("board").addEventListener("touchstart",e=>{const b=e.target.closest(".song");if(!b)return;lpDone=false;const t=e.touches[0],x=t.clientX,y=t.clientY;clearTimeout(lpT);
+  lpT=setTimeout(()=>{lpDone=true;const id=b.dataset.id;openDet(id.slice(0,id.lastIndexOf("|")));try{navigator.vibrate?.(15)}catch(e){}},450);
+  b.addEventListener("touchmove",function mv(ev){const u=ev.touches[0];if(Math.hypot(u.clientX-x,u.clientY-y)>10){clearTimeout(lpT);b.removeEventListener("touchmove",mv)}},{passive:true})},{passive:true});
+$("board").addEventListener("touchend",e=>{clearTimeout(lpT);if(lpDone){e.preventDefault();lpDone=false}});
+$("board").addEventListener("touchcancel",()=>clearTimeout(lpT));
 
 /* ---- 레벨 일괄 입력 ---- */
 let shLv=0;
