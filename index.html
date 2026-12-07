@@ -714,7 +714,7 @@ details.ofsCard:not([open]){padding-block:4px}
       <li>칸 순서는 곡 앞부분부터 1·2·3구간이에요. <b>?</b> 칸은 종류는 알지만 순서를 모르는 곳이에요.</li>
       <li>게임에서 본 것과 다르면 칸을 눌러 고쳐 두세요. 이 브라우저에 저장돼요.</li>
     </ul>
-    <p style="margin:6px 0 0">자료: 나무위키 곡 문서, <a href="https://bdon-spica.com/" target="_blank" rel="noopener" style="color:var(--pink)">SPICA</a> 곡 정보</p>
+    <p style="margin:6px 0 0">자료: <a href="https://bdon-spica.com/" target="_blank" rel="noopener" style="color:var(--pink)">SPICA</a> 곡 정보</p>
   </details>
 </div>
 <div id="schedView" class="band" hidden>
@@ -1719,7 +1719,7 @@ $("oDrop").addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer
 addEventListener("paste",e=>{if($("ofsView").hidden)return;const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();ocrRun(it.getAsFile())}});
 
 /* ---- 격주 구간 ---- */
-const GEK={"焚音打":"JJJ","往欄印":"LLL","Mas?uerade Rhapsody Re?uest":"JJJ","Odd Dice":"CCC","KiLLKiSS":"JJJ","起死開戦":"3","everscape":"CCC","これはぼくたちの生存のあらすじ":"LJC","Keep on Riddim":"CCC","新人類は仮想世界の夢を見るか？":"JJJ","Ave Mujica":"CCC","壱雫空":"JJJ","The Whole Blue World":"3","碧天伴走":"LLL","限界現実サバイブ天使":"LLL","迷路日々":"LLL","ホーミー・タイッ！！":"CJL","証命讃歌":"3","空に歌えば":"3","六兆年と一夜物語":"LLL","真夜中遊園地":"CCC","カーネーションの咲く日に":"LJC","ピースフル・ピーシーズ！":"LLL","超惑星Xへの旅":"JJJ","黒のバースデイ":"3","ノンブレス・オブリージュ":"LLL","Symbol I : △":"JJJ","†animaるパーティ†開催中†":"LLL","ロウワー":"JLC","夢現妄想世界":"JJJ","詩超絆":"LLL","夢我夢中":"JJJ","Ether":"3","エンプティパペット":"JJJ","堕天":"LLL","神の名を":"CCC","ドラマツルギー":"LLL","八芒星ダンス":"JJJ","ないものねだり":"3","Symbol II : 🜁":"CCC","名無声":"LLL","暗黒天国":"JJJ","迷星叫":"CCC","青春コンプレックス":"JJJ","回層浮":"CCC","in my words":"3","コハク":"CCC","過去を喰らう":"CCC","Choir 'S' Choir":"LLL","TearJerker":"LLL","天球(そら)のMúsica":"CCC","影色舞":"JJJ","音一会":"JJJ","鳴らす":"LLL","Stellar Stellar":"CCC","Abracadabra":"LLL","ふたつの月 ~Deep Into The Forest~":"LLL","聿日箋秋":"CCC","ファタール":"CCC","アイライク・ユアライク":"LLL","怪物":"CCC","KEEP ON":"CCC","UNDEAD":"3","砂寸奏":"CCC","端程山":"CCC","ちゅ、多様性。":"3","Face The Next":"CCC","unravel":"CCC","ホワイトノイズ":"CLJ","愛は衝動":"CCC","KINGS":"JJJ","Symbol IV : 🜃":"LLL","ビッグマウス":"JJJ","顔":"JJJ","微笑みの爆弾":"JJJ","世点彩":"3","ジャイアント・キラー・チューン":"CCC","オリオンをなぞる":"JJJ","歩拾道":"JJJ","潜在表明":"JJJ","Mela!":"LLL","サムライハート(Some Like It Hot!!)":"CCC","チューニング":"LLL","唱":"JJJ","残酷な天使のテーゼ":"CCC","無路矢":"JJJ","革命道中":"JJJ","ハレ晴レユカイ":"JJJ","Crucifix X":"CCC","Imprisoned XII":"3","Pretender":"JJJ","うちゅうのふしぎ":"JJJ","春日影":"3","イケナイ太陽":"LLL","シャルル":"CCC","青のすみか":"JJJ","Symbol III : ▽":"JJJ","碧い瞳の中に":"LLL","春日影(MyGO!!!!! ver.)":"LLL"};
+const GEK={"焚音打":"JJJ","往欄印":"LLL","Mas?uerade Rhapsody Re?uest":"JJJ","Odd Dice":"CCC","KiLLKiSS":"JJJ","起死開戦":"3","everscape":"CCC","これはぼくたちの生存のあらすじ":"3","Keep on Riddim":"CCC","新人類は仮想世界の夢を見るか？":"JJJ","Ave Mujica":"CCC","壱雫空":"JJJ","The Whole Blue World":"3","碧天伴走":"LLL","限界現実サバイブ天使":"LLL","迷路日々":"LLL","ホーミー・タイッ！！":"3","証命讃歌":"3","空に歌えば":"3","六兆年と一夜物語":"LLL","真夜中遊園地":"CCC","カーネーションの咲く日に":"3","ピースフル・ピーシーズ！":"LLL","超惑星Xへの旅":"JJJ","黒のバースデイ":"3","ノンブレス・オブリージュ":"LLL","Symbol I : △":"JJJ","†animaるパーティ†開催中†":"LLL","ロウワー":"3","夢現妄想世界":"JJJ","詩超絆":"LLL","夢我夢中":"JJJ","Ether":"3","エンプティパペット":"JJJ","堕天":"LLL","神の名を":"CCC","ドラマツルギー":"LLL","八芒星ダンス":"JJJ","ないものねだり":"3","Symbol II : 🜁":"CCC","名無声":"LLL","暗黒天国":"JJJ","迷星叫":"CCC","青春コンプレックス":"JJJ","回層浮":"CCC","in my words":"3","コハク":"CCC","過去を喰らう":"CCC","Choir 'S' Choir":"LLL","TearJerker":"LLL","天球(そら)のMúsica":"CCC","影色舞":"JJJ","音一会":"JJJ","鳴らす":"LLL","Stellar Stellar":"CCC","Abracadabra":"LLL","ふたつの月 ~Deep Into The Forest~":"LLL","聿日箋秋":"CCC","ファタール":"CCC","アイライク・ユアライク":"LLL","怪物":"CCC","KEEP ON":"CCC","UNDEAD":"3","砂寸奏":"CCC","端程山":"CCC","ちゅ、多様性。":"3","Face The Next":"CCC","unravel":"CCC","ホワイトノイズ":"3","愛は衝動":"CCC","KINGS":"JJJ","Symbol IV : 🜃":"LLL","ビッグマウス":"JJJ","顔":"JJJ","微笑みの爆弾":"JJJ","世点彩":"3","ジャイアント・キラー・チューン":"CCC","オリオンをなぞる":"JJJ","歩拾道":"JJJ","潜在表明":"JJJ","Mela!":"LLL","サムライハート(Some Like It Hot!!)":"CCC","チューニング":"LLL","唱":"JJJ","残酷な天使のテーゼ":"CCC","無路矢":"JJJ","革命道中":"JJJ","ハレ晴レユカイ":"JJJ","Crucifix X":"CCC","Imprisoned XII":"3","Pretender":"JJJ","うちゅうのふしぎ":"JJJ","春日影":"3","イケナイ太陽":"LLL","シャルル":"CCC","青のすみか":"JJJ","Symbol III : ▽":"JJJ","碧い瞳の中に":"LLL","春日影(MyGO!!!!! ver.)":"LLL"};
 const GTN={J:"JUST",C:"COMBO",L:"LUCK"};
 let gkT="",myGek={};try{myGek=JSON.parse(localStorage.getItem(KEY+"-gek"))||{}}catch(e){}
 const gkSave=()=>{try{localStorage.setItem(KEY+"-gek",JSON.stringify(myGek))}catch(e){}};
@@ -1738,7 +1738,7 @@ function gkRender(){const q=$("gkQ").value.trim().toLowerCase(),bd=$("gkB").valu
   $("gkList").innerHTML=rows.length?rows.map(({s,i})=>{const nm=esc(s.n);
     const cells=[...i.s].map((c,k)=>`<button class="${c==="?"?"Q":c}" data-n="${nm}" data-k="${k}" aria-label="${nm} ${k+1}구간: ${GTN[c]||"모름"}. 눌러서 바꾸기">${c==="?"?"?":c}</button>`).join("");
     const notes=[];
-    if(i.mix)notes.push("JUST · COMBO · LUCK 한 개씩 (순서 확인 전)");
+    if(i.mix)notes.push("JUST · COMBO · LUCK 한 개씩 (순서는 자료에 없음)");
     if(i.none)notes.push("구간 자료 없음");
     if(i.mine)notes.push(`<span class="mine">내가 고침</span><button data-reset="${nm}">원래대로</button>`);
     return `<li class="gkRow"><span class="gkN"><span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${nm}</span></span><span class="gkS">${cells}</span>${notes.length?`<span class="gkNote">${notes.join("")}</span>`:""}</li>`}).join(""):'<li class="scEmpty">조건에 맞는 곡이 없어요.</li>'}
