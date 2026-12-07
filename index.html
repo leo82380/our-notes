@@ -1139,7 +1139,7 @@ function parseCore(b){let o=0;const r=()=>{if(o>=b.length)throw new Error("short
 }
 async function packShare3(){return "v3-"+b64u(await zpipe(new Uint8Array(coreBytes()),CompressionStream))}
 async function unpackShare3(code){return parseCore(await zpipe(ub64u(code),DecompressionStream))[0]}
-/* 백업 코드: 공유 링크 내용 + 직접 추가한 곡 + 프로필 사진·자르기 위치까지 전부. 압축 후 한글 음절 1자에 13비트씩 담음 */
+/* 백업 코드: 공유 링크 내용 + 직접 추가한 곡 + 프로필 사진(잘린 것)·자르기 위치. 압축 후 한글 음절 1자에 13비트씩 담음 */
 const HG=0xAC00,u32=n=>[n>>>24&255,n>>>16&255,n>>>8&255,n&255];
 const durl2b=d=>{const m=/^data:[^;]+;base64,(.*)$/.exec(d||"");return m?Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)):new Uint8Array(0)};
 const b2durl=u=>{if(!u.length)return"";let x="";for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode(...u.subarray(i,i+8192));return"data:image/jpeg;base64,"+btoa(x)};
@@ -1150,7 +1150,7 @@ function fromHangul(t){const out=[];let acc=0,bits=0;for(const ch of t.replace(/
   acc=(acc<<13)|v;bits+=13;while(bits>=8){bits-=8;out.push((acc>>>bits)&255)}acc&=(1<<bits)-1}
   const n=(out[0]<<16)|(out[1]<<8)|out[2];if(out.length-3<n)throw new Error("short");return new Uint8Array(out.slice(3,3+n))}
 async function packBackup(){
-  const p=st.profile||{},js=[...TE.encode(JSON.stringify({x:st.extra||[],c:p.crop||null}))],av=durl2b(p.ava),sr=durl2b(p.avaSrc);
+  const p=st.profile||{},js=[...TE.encode(JSON.stringify({x:st.extra||[],c:p.crop||null}))],av=durl2b(p.ava),sr=new Uint8Array(0);/* 원본(다시 자르기용)은 빼고 잘린 사진만 */
   const b=coreBytes();b.push(...u32(js.length),...js,...u32(av.length));
   const head=new Uint8Array(b),all=new Uint8Array(head.length+av.length+4+sr.length);
   all.set(head);all.set(av,head.length);all.set(u32(sr.length),head.length+av.length);all.set(sr,head.length+av.length+4);
