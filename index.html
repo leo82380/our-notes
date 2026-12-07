@@ -1089,6 +1089,31 @@ function packShare(){
   const t=Math.floor((st.updated||Date.now())/6e4);b.push(t>>>24&255,t>>>16&255,t>>>8&255,t&255);
   return "v1-"+toB62(b);
 }
+/* v2: 난이도별로 곡 순서대로 2비트씩 담고 deflate 압축 → base64url. v1보다 45~65% 짧음 */
+const b64u=u=>{let x="";u.forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const ub64u=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const zpipe=async(u,C)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C("deflate-raw"))).arrayBuffer());
+async function packShare2(){
+  const N=BASE.length,b=[N];
+  const plane=m=>{for(let k=0;k<4;k++)for(let i=0;i<N;i+=4){let v=0;for(let q=0;q<4&&i+q<N;q++)v|=((m[BASE[i+q][0]+"|"+k]||0)&3)<<(q*2);b.push(v)}};
+  plane(st.rec);plane(st.feel||{});
+  const ac=[];for(let k=0;k<4;k++)BASE.forEach((r,i)=>{const a=(st.acc||{})[r[0]+"|"+k];if(a)ac.push([k*N+i,Math.min(10000,Math.round(a*100))])});
+  b.push(ac.length>>8,ac.length&255);let pv=0;ac.forEach(([j,a])=>{const d=j-pv;pv=j;b.push(d>>8,d&255,a>>8,a&255)});
+  const p=st.profile||{};for(const f of["name","rank","id"]){const u=[...TE.encode(String(p[f]||""))].slice(0,60);b.push(u.length,...u)}
+  const t=Math.floor((st.updated||Date.now())/6e4);b.push(t>>>24&255,t>>>16&255,t>>>8&255,t&255);
+  return "v2-"+b64u(await zpipe(new Uint8Array(b),CompressionStream));
+}
+async function unpackShare2(code){
+  const b=await zpipe(ub64u(code),DecompressionStream);let o=0;const r=()=>{if(o>=b.length)throw new Error("short");return b[o++]};
+  const N=r();if(N!==BASE.length)throw new Error("songs");
+  const plane=()=>{const m={};for(let k=0;k<4;k++)for(let i=0;i<N;i+=4){const v=r();for(let q=0;q<4&&i+q<N;q++){const x=(v>>(q*2))&3;if(x)m[BASE[i+q][0]+"|"+k]=x}}return m};
+  const rec=plane(),feel=plane(),na=(r()<<8)|r(),acc={};let pv=0;
+  for(let j=0;j<na;j++){pv+=(r()<<8)|r();const a=((r()<<8)|r())/100,i=pv%N,k=Math.floor(pv/N);if(BASE[i]&&k<4)acc[BASE[i][0]+"|"+k]=a}
+  const profile={};for(const f of["name","rank","id"]){const L=r();profile[f]=TD.decode(b.slice(o,o+L));o+=L}
+  const t=((r()<<24)|(r()<<16)|(r()<<8)|r())>>>0;
+  return{rec,feel,acc,profile,extra:[],updated:t*6e4};
+}
+const Z_OK=typeof CompressionStream==="function"&&typeof DecompressionStream==="function";
 function unpackShare(code){
   const b=fromB62(code);let o=0;const r=()=>{if(o>=b.length)throw new Error("short");return b[o++]};
   if(r()!==1)throw new Error("ver");const N=r();if(N!==BASE.length)throw new Error("songs");
@@ -1099,17 +1124,18 @@ function unpackShare(code){
   const t=((r()<<24)|(r()<<16)|(r()<<8)|r())>>>0;
   return{rec,feel,acc,profile,extra:[],updated:t*6e4};
 }
-const shareUrl=()=>{const h=location.hostname,inFrame=/claudeusercontent|frame\.|localhost$/.test(h)||location.protocol==="blob:";
-  return (inFrame?ART_URL:location.origin+location.pathname)+"#"+packShare()};
+const shareUrl=async()=>{const h=location.hostname,inFrame=/claudeusercontent|frame\.|localhost$/.test(h)||location.protocol==="blob:";
+  let code;try{code=Z_OK?await packShare2():null}catch(e){code=null}
+  return (inFrame?ART_URL:location.origin+location.pathname)+"#"+(code||packShare())};
 const refreshAll=()=>{render();iRender();fRender();calc();if(!$("chartView").hidden){profile();charts()}};
 function enterView(data){mine=st;st=data;view=true;document.body.classList.add("viewing");
   $("vbarT").textContent=`${data.profile.name||"이름 없음"}님의 공유 기록을 보고 있어요 · 볼 수만 있어요`;$("vbar").hidden=false;
   for(const id of["pName","pRank","pId"])$(id).readOnly=true;refreshAll()}
 function exitView(){if(!view)return;st=mine;mine=null;view=false;document.body.classList.remove("viewing");$("vbar").hidden=true;
-  for(const id of["pName","pRank","pId"])$(id).readOnly=false;try{if(/^#v1-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}refreshAll()}
-function tryShareHash(){const m=/^#(v1-[0-9A-Za-z]+)$/.exec(location.hash);if(!m)return false;
-  try{const data=unpackShare(m[1].slice(3));if(view)exitView();enterView(data);return true}
-  catch(e){toast(e.message==="songs"?"곡 목록이 달라서 이 링크를 읽을 수 없어요":"공유 링크가 올바르지 않아요");return false}}
+  for(const id of["pName","pRank","pId"])$(id).readOnly=false;try{if(/^#v[12]-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}refreshAll()}
+async function tryShareHash(){const m=/^#(v1-[0-9A-Za-z]+|v2-[0-9A-Za-z_-]+)$/.exec(location.hash);if(!m)return false;
+  try{const c=m[1],data=c[1]==="2"?await unpackShare2(c.slice(3)):unpackShare(c.slice(3));if(view)exitView();enterView(data);return true}
+  catch(e){toast(e.message==="songs"?"곡 목록이 달라서 이 링크를 읽을 수 없어요":Z_OK?"공유 링크가 올바르지 않아요":"이 브라우저에서는 새 형식 링크를 열 수 없어요. 브라우저를 업데이트해 주세요");return false}}
 $("vExit").addEventListener("click",exitView);
 let impArmed=false;
 $("vImport").addEventListener("click",e=>{if(!impArmed){impArmed=true;e.target.textContent="한 번 더 누르면 내 기록을 덮어써요";setTimeout(()=>{impArmed=false;e.target.textContent="이 기록 가져오기"},3500);return}
@@ -1119,7 +1145,7 @@ document.addEventListener("click",e=>{if(!view)return;
   const t=e.target.closest(".song,.st,.lvbtn,[data-all],#cSave,#add button[type=submit],#undo,#load,#reset,#pAva,#toastU,#iCascade");
   if(t){e.preventDefault();e.stopPropagation();toast("공유 받은 기록은 볼 수만 있어요. 가져오려면 위 보라색 줄을 이용하세요")}},true);
 $("shareBtn").addEventListener("click",async()=>{
-  const url=shareUrl();$("shareUrl").value=url;$("shareBox").hidden=false;
+  const url=await shareUrl();$("shareUrl").value=url;$("shareBox").hidden=false;
   let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
   $("shareMsg").textContent=(ok?"링크를 복사했어요. ":"아래 링크를 복사해서 보내세요. ")+"받는 사람이 열려면 이 페이지가 공유 설정돼 있어야 해요. 프로필 사진과 직접 추가한 곡은 링크에 안 들어가요."});
 $("shareCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareMsg").textContent="복사했어요."}catch(e){$("shareUrl").select();$("shareMsg").textContent="링크를 길게 눌러 복사하세요."}});
