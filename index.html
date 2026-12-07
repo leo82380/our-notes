@@ -223,7 +223,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
 <div class="tools">
   <div class="band">
     <div class="diffs" id="diffs" role="group" aria-label="난이도"></div>
-    <div class="vseg" id="vseg" role="group" aria-label="보기 방식"><button data-v="tile" aria-pressed="false">재킷 보기</button><button data-v="list" aria-pressed="false">목록 보기</button></div>
+    <div class="vseg" id="vseg" role="group" aria-label="보기 방식"><button data-v="tile" aria-pressed="false" aria-label="재킷 보기"><svg class="smT" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="lgT">재킷 보기</span></button><button data-v="list" aria-pressed="false" aria-label="목록 보기"><svg class="smT" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lgT">목록 보기</span></button></div>
     <div class="grp" id="brush"><span>곡을 누르면</span>
       <button class="pill" data-b="cycle" aria-pressed="true">순환</button>
       <button class="pill b-cl" data-b="1" aria-pressed="false">클리어</button>
@@ -293,7 +293,21 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
 .song.tile.s2{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 18%,var(--bg))}
 .song.tile.s3{border-color:var(--ap)}
 .song.tile .cv{font-size:10px}
-@media(max-width:600px){.songs.tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:8px}.song.tile{font-size:12px}.vseg{width:100%}}
+@media(max-width:600px){.songs.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px}.song.tile{font-size:11px;padding:3px 3px 5px;gap:4px;border-radius:12px}
+.tj .ph{font-size:12px;padding:5px}.tj .tag{font-size:10px;padding:2px 5px;right:3px;bottom:3px}.tj .fl,.tj .nw{transform:scale(.85);transform-origin:top left}.tj .nw{transform-origin:top right}
+.tn{min-height:2.5em}
+.tools .band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.tools .diffs{grid-column:1}.tools #vseg{grid-column:2;width:auto}
+.vseg button{min-height:36px;padding:0 10px;display:grid;place-items:center}
+.vseg svg.smT{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vseg button[data-v=tile] svg path{fill:currentColor;stroke:none}
+.tools #brush{grid-column:1/-1}
+.tools .band>.flt{grid-column:1/-1}
+.tools .diff{font-size:12px;letter-spacing:-.2px;padding:0 2px}
+.flt>summary{min-height:38px}
+#brush>span,#iBrush>span{display:none!important}
+#brush .pill,#iBrush .pill{min-height:36px!important}
+}
 @media(min-width:900px){.songs.tiles{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
 @media(min-width:900px){.song{font-size:15px}}
 .empty{color:var(--mute);padding:30px;text-align:center}
@@ -380,7 +394,8 @@ html{overflow-x:hidden}.box{overflow:hidden}
 .fHead+.lane{border-top:0}
 .lane>span{display:grid;place-items:center;font:800 15px/1 "Noto Sans KR",sans-serif;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent)}
 .lane[data-f="0"]>span{font-size:12px}
-.lane>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:52px;align-items:center}
+.lane>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:48px;align-items:center}
+.lane:has(.none)>div{min-height:38px;padding-block:4px}
 .lane .none{font-size:12px;color:var(--mute);padding-left:4px}
 .fs{display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 10px 4px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font:500 13px/1.25 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;text-align:left;max-width:100%}
 .fs .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-left:4px}
@@ -445,6 +460,12 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 @media(max-width:600px){.det{place-items:end center;padding:0}.detIn{border-radius:20px 20px 0 0;max-height:88dvh;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
 .detTop{grid-template-columns:92px minmax(0,1fr)}#detJ img,#detJ>span{width:92px;height:92px}#detNm{font-size:19px}}
 </style>
+<style>
+#toTop{position:fixed;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.18);display:grid;place-items:center}
+#toTop[hidden]{display:none}#toTop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){#toTop{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px}}
+</style>
+<button id="toTop" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="detNm" hidden><div class="detIn">
   <button id="detX" aria-label="닫기">×</button>
   <div class="detTop"><div id="detJ"></div><div><h3 id="detNm"></h3><p id="detMeta"></p></div></div>
@@ -579,6 +600,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <h1>정확도 계산</h1>
       <p class="sub">판정 개수를 넣으면 정확도와 AP · FC 여부를 바로 보여줘요. 전부 PERFECT면 100%예요.</p>
       <div class="pick">
+        <input type="search" id="cQ" placeholder="곡 이름으로 찾기" aria-label="곡 찾기" style="width:100%;margin-bottom:6px">
         <select id="cSong" aria-label="곡 선택 (선택 사항)"></select>
         <div class="cdiffs" id="cDiffs" role="group" aria-label="난이도"></div>
         <input id="cTotal" type="number" min="0" inputmode="numeric" placeholder="총 노트 수 (곡을 고르면 자동 입력)" aria-label="총 노트 수">
@@ -745,6 +767,11 @@ $("board").addEventListener("touchstart",e=>{const b=e.target.closest(".song");i
 $("board").addEventListener("touchend",e=>{clearTimeout(lpT);if(lpDone){e.preventDefault();lpDone=false}});
 $("board").addEventListener("touchcancel",()=>clearTimeout(lpT));
 
+/* 재킷 이미지를 못 불러오면 깨진 그림 대신 밴드색 배경만 보이게 */
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.closest(".tj,.fs,#detJ,.ijk,.sj"))t.style.visibility="hidden"},true);
+/* ---- 맨 위로 버튼 ---- */
+{let tq=0;addEventListener("scroll",()=>{if(tq)return;tq=requestAnimationFrame(()=>{tq=0;$("toTop").hidden=scrollY<900})},{passive:true})}
+$("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 /* ---- 레벨 일괄 입력 ---- */
 let shLv=0;
 const lvSongs=l=>all().filter(s=>s.L[d]===l&&(band==="all"||s.b===band)&&(!q||s.n.toLowerCase().includes(q)));
@@ -814,7 +841,11 @@ try{const s=JSON.parse(localStorage.getItem(CK));if(s&&s.n)cs={...cs,...s}}catch
 const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(cs))}catch(e){}};
 const fmt=x=>(Math.floor(x*100)/100).toFixed(2);
 
-$("cSong").innerHTML=`<option value="">곡 선택 안 함</option>`+Object.entries(BANDS).map(([k,[bn]])=>`<optgroup label="${esc(bn)}">${all().filter(s=>s.b===k).map(s=>`<option value="${esc(s.n)}">${esc(s.n)}</option>`).join("")}</optgroup>`).join("");
+function cSongFill(q){const nq=(q||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"");const hit=s=>!nq||s.n.normalize("NFKC").toLowerCase().replace(/\s+/g,"").includes(nq);
+  const list=all().filter(hit);$("cSong").innerHTML=`<option value="">${nq?`찾은 곡 ${list.length}개`:"곡 선택 안 함"}</option>`+Object.entries(BANDS).map(([k,[bn]])=>{const g=list.filter(s=>s.b===k);return g.length?`<optgroup label="${esc(bn)}">${g.map(s=>`<option value="${esc(s.n)}">${esc(s.n)}</option>`).join("")}</optgroup>`:""}).join("");
+  if(nq&&list.length===1){cs.song=list[0].n;autoTot();calc()}else if(cs.song&&list.some(s=>s.n===cs.song))$("cSong").value=cs.song}
+cSongFill("");
+$("cQ").addEventListener("input",e=>cSongFill(e.target.value));
 $("cDiffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
 $("jd").innerHTML=`<div class="j just" style="--jc:#c99700"><b>JUST</b><input id="jJ" type="number" min="0" inputmode="numeric" aria-label="JUST 개수 (PERFECT에 포함)"><button data-s="J" data-v="-1" aria-label="JUST 1 감소">−</button><button data-s="J" data-v="1" aria-label="JUST 1 증가">+</button></div>`
  +J.map(([n,c],i)=>`<div class="j" style="--jc:${c}"><b>${n}</b><input id="j${i}" type="number" min="0" inputmode="numeric" aria-label="${n} 개수"><button data-s="${i}" data-v="-1" aria-label="${n} 1 감소">−</button><button data-s="${i}" data-v="1" aria-label="${n} 1 증가">+</button></div>`).join("");
