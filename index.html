@@ -32,14 +32,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tab{gap:6px}.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:600px){
 .brand{display:none}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.tab{flex-direction:column;gap:3px;min-height:54px;padding:0 1px;border:0;background:transparent;font-size:11px;letter-spacing:-.02em;color:var(--mute)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{flex-direction:column;gap:3px;min-height:56px;padding:0 2px;border:0;background:transparent;font-size:12px;color:var(--mute)}
+.nav .tab.tool{display:none}.nav .tab.more{display:inline-flex;gap:3px;font:700 12px/1.2 "Noto Sans KR",sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0}
+.nav .tab{line-height:1.2}
 .tab[aria-current=page]{background:transparent;color:var(--ink)}.tab[aria-current=page] svg{stroke:var(--pink)}
 body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .toast{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 .hsub{display:none}
 .band{padding-top:16px}
 }
+.tab.more{display:none}
+.moreSh{position:fixed;inset:0;z-index:14;background:rgba(10,8,14,.35)}
+.moreIn{position:absolute;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.moreIn a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:64px}
+.moreIn a[aria-current=page]{border-color:var(--pink);box-shadow:0 0 0 2px color-mix(in srgb,var(--pink) 30%,transparent)}
+.moreIn svg{grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.moreIn b{font-size:15px}.moreIn small{font-size:12px;color:var(--mute);line-height:1.3}
 [hidden]{display:none!important}
 .smT{display:none}@media(max-width:600px){.lgT{display:none}.smT{display:inline}}
 </style>
@@ -54,7 +63,13 @@ body.viewing .tools{top:58px}
 @media(max-width:600px){body.viewing .tools{top:96px}}
 </style>
 <div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
-<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a></nav>
+<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab tool" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab tool" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab tool" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab tool" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a><button class="tab more" id="tMore" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span id="tMoreT">도구</span></button></nav>
+<div class="moreSh" id="moreSh" role="dialog" aria-label="도구" hidden><div class="moreIn">
+<a href="#calc" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>정확도 계산</b><small>판정 개수로 정확도 · 결과</small></a>
+<a href="#ofs" data-v="ofs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><b>판정 보정</b><small>FAST · SLOW로 추천값</small></a>
+<a href="#gek" data-v="gek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><b>격주 구간</b><small>곡별 JUST · COMBO · LUCK</small></a>
+<a href="#sched" data-v="sched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>이벤트 일정</b><small>남은 시간 · 예정</small></a>
+</div></div>
 
 <style>
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:14px}
@@ -395,7 +410,7 @@ html{overflow-x:hidden}.box{overflow:hidden}
 <style>
 .fTools{display:grid;gap:8px;margin:14px 0 12px}
 .fTools .diffs{margin:0}
-.fOpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.fOpt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.fOpt select{grid-column:span 2}.fOpt button.pill{grid-column:span 3}
 .fOpt select,.fOpt .pill{width:100%;min-width:0}
 .fMg{margin:10px 0;display:grid;gap:8px}.fMg h2{margin:0;font-size:17px}.fMg .sub{margin:0}
 .fMg textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:14px/1.5 ui-monospace,monospace;resize:vertical}
@@ -556,7 +571,7 @@ summary{cursor:pointer;color:var(--mute);min-height:32px}
 .ilist{display:grid;gap:6px}
 .ihead,.irow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,clamp(48px,13vw,72px));gap:6px;align-items:center}
 .ihead{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;font:800 11px/1 "M PLUS Rounded 1c",sans-serif;text-align:center}
-.ihead span:first-child{text-align:left;color:var(--mute);font:600 13px/1 "Noto Sans KR"}
+.ihead span:first-child{text-align:left;color:var(--mute);font:600 13px/1 "Noto Sans KR",sans-serif}
 .irow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
 .irow .nm{font:500 14px/1.25 "M PLUS Rounded 1c","Noto Sans KR","Noto Sans Symbols",sans-serif;display:flex;gap:8px;align-items:center}
 .irow .nm .dot{flex:none;width:10px;height:10px;border-radius:50%}
@@ -1839,6 +1854,15 @@ function scRender(){const now=Date.now(),L=SCHED.slice().sort((a,b)=>scT(a.e)-sc
 let scTimer=0;
 $("schedView").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(b)openDet(b.dataset.det)});
 
+/* ---- 폰 아래 메뉴: 도구 모음 ---- */
+const TOOLV=["calc","ofs","gek","sched"];
+function moreClose(){$("moreSh").hidden=true;$("tMore").setAttribute("aria-expanded","false")}
+$("tMore").addEventListener("click",()=>{const o=$("moreSh").hidden;$("moreSh").hidden=!o;$("tMore").setAttribute("aria-expanded",o)});
+$("moreSh").addEventListener("click",e=>{if(e.target===$("moreSh")||e.target.closest("a"))moreClose()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("moreSh").hidden)moreClose()});
+function moreMark(v){const on=TOOLV.includes(v);if(on)$("tMore").setAttribute("aria-current","page");else $("tMore").removeAttribute("aria-current");
+  $("tMoreT").textContent=on?{calc:"정확도",ofs:"보정",gek:"격주",sched:"일정"}[v]:"도구";
+  $("moreSh").querySelectorAll("a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 /* ---- 화면 전환 ---- */
 function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched"].includes(h)?h:"tier";
   $("ofsView").hidden=v!=="ofs";
@@ -1847,6 +1871,7 @@ function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel"
   $("calcView").hidden=v!=="calc";$("chartView").hidden=v!=="chart";$("tierView").hidden=v!=="tier";$("inputView").hidden=v!=="input";$("sheet").hidden=true;
   if(v==="input")iRender();
   for(const[t,k]of[["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"],["tOfs","ofs"],["tGek","gek"],["tSched","sched"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
+  moreMark(v);moreClose();
   if(v==="chart"){profile();charts()}if(v==="tier")render();if(v==="feel")fRender();lvjShow()}
 window.addEventListener("hashchange",()=>{tryShareHash();route()});tryShareHash();route();
 }
