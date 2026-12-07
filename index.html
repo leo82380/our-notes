@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아워노트 서열표</title>
+<title>아워노트 도구</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
 <style>
@@ -28,9 +28,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px max(4vw,14px) 0;max-width:1240px;margin:0 auto}
 .tab{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .tab[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brand{display:inline-flex;align-items:center;font:900 18px/1 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;margin-right:10px;color:var(--ink)}
 .tab{gap:6px}.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:600px){
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.brand{display:none}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .tab{flex-direction:column;gap:3px;min-height:54px;padding:0 2px;border:0;background:transparent;font-size:11.5px;color:var(--mute)}
 .tab[aria-current=page]{background:transparent;color:var(--ink)}.tab[aria-current=page] svg{stroke:var(--pink)}
 body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
@@ -52,7 +54,7 @@ body.viewing .tools{top:58px}
 @media(max-width:600px){body.viewing .tools{top:96px}}
 </style>
 <div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
-<nav class="nav" aria-label="메뉴"><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span>체감 서열</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>성과 입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span>정확도 계산</span></a></nav>
+<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a></nav>
 
 <style>
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:14px}
@@ -169,7 +171,7 @@ h1{font:900 clamp(30px,5vw,46px)/1.05 "Noto Sans KR",sans-serif;margin:0;text-wr
 <div class="band">
 <header>
   <div>
-    <h1>아워노트 서열표</h1>
+    <h1>서열표</h1>
     <p class="sub hsub">전 100곡 · 4개 난이도를 레벨별로 보고, 곡을 눌러 클리어 · FC · AP를 기록하세요. 곡을 꾹 누르거나(PC는 오른쪽 클릭) "자세히"를 고르면 노트 수 · 최고 정확도를 볼 수 있어요. 같은 레벨 안의 상 · 중 · 하는 "체감 서열" 탭에서 매겨요. 기록은 이 브라우저에 저장돼요.</p>
   </div>
   <div class="stats" aria-live="polite">
@@ -615,6 +617,89 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </div>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastU">되돌리기</button></div>
 
+<style>
+.ofsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px;align-items:start}
+.ofsCard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.ofsCard h2{margin:0;font-size:17px}
+.ofsCard .sub{margin:0;font-size:13px}
+.ofsF{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ofsF label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
+.ofsF input{width:100%;min-height:46px;font:800 20px/1 "M PLUS Rounded 1c",sans-serif;text-align:center;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}
+.ofsF2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ofsF .fast input{border-color:#3a8dde}.ofsF .slow input{border-color:#e5364b}
+.ofsDrop{display:grid;place-items:center;gap:6px;min-height:120px;border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--mute);font-size:14px;cursor:pointer;background:var(--bg)}
+.ofsDrop.on{border-color:var(--pink);color:var(--ink)}
+.ofsDrop img{max-width:100%;max-height:220px;border-radius:10px}
+.ofsSeg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ofsSeg button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.ofsSeg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ofsRes{border-radius:14px;padding:14px;background:color-mix(in srgb,var(--pink) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--pink) 30%,var(--line));display:grid;gap:8px}
+.ofsRes.ok{background:color-mix(in srgb,#2f9a42 10%,var(--bg));border-color:color-mix(in srgb,#2f9a42 35%,var(--line))}
+.ofsRes b.big{font:900 26px/1.2 "M PLUS Rounded 1c",sans-serif}
+.ofsRes p{margin:0;font-size:14px;line-height:1.55}
+.ofsBar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line)}
+.ofsBar i{display:block;height:100%}
+.ofsLog{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
+.ofsLog li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px;color:var(--mute)}
+.ofsLog li b{color:var(--ink)}
+.ofsGuide{font-size:14px;line-height:1.65}
+.ofsGuide summary{cursor:pointer;font-weight:800;font-size:16px;min-height:44px;display:flex;align-items:center}
+.ofsGuide ol,.ofsGuide ul{padding-left:20px;margin:6px 0}
+.ofsGuide a{color:var(--pink)}
+.ocrSt{font-size:13px;color:var(--mute);min-height:1.2em;margin:0}
+</style>
+<div id="ofsView" class="band" hidden>
+  <h1>판정 보정</h1>
+  <p class="sub">결과 화면의 FAST · SLOW 개수로 노트 타이밍 · 채보 위치를 얼마나 바꾸면 좋을지 추천해 줘요. 게임 설정에서 FAST/SLOW 표시를 켜고 플레이한 결과를 쓰세요.</p>
+  <div class="ofsGrid">
+    <section class="ofsCard" aria-labelledby="ofsH1">
+      <h2 id="ofsH1">① 지금 내 설정</h2>
+      <p class="sub">게임 옵션 → 기본 → 노트 설정에 있는 값을 그대로 적어 두세요. 이 브라우저에 저장돼요.</p>
+      <div class="ofsF">
+        <label>노트 타이밍<input id="oNT" type="number" step="0.01" inputmode="decimal" value="0"></label>
+        <label>채보 위치<input id="oCW" type="number" step="0.01" inputmode="decimal" value="0"></label>
+        <label>판정 위치<input id="oJP" type="number" step="1" inputmode="numeric" value="0"></label>
+      </div>
+    </section>
+    <section class="ofsCard" aria-labelledby="ofsH2">
+      <h2 id="ofsH2">② 결과 화면</h2>
+      <label class="ofsDrop" id="oDrop" tabindex="0"><span id="oDropT">결과 화면 스크린샷을 올리면<br>FAST · SLOW 숫자를 읽어 와요</span><input type="file" id="oFile" accept="image/*" hidden></label>
+      <p class="ocrSt" id="oOcr" aria-live="polite"></p>
+      <div class="ofsF ofsF2">
+        <label class="fast">FAST (빨리 침)<input id="oF" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+        <label class="slow">SLOW (늦게 침)<input id="oS" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <div><p class="sub" style="margin:0 0 6px">플레이할 때 게임 소리는?</p>
+        <div class="ofsSeg" id="oSnd" role="group" aria-label="게임 소리"><button data-v="off" aria-pressed="true">껐음 (눈으로 침)</button><button data-v="on" aria-pressed="false">켰음 (소리 듣고 침)</button></div></div>
+      <input id="oSong" list="oSongs" style="width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;box-sizing:border-box;font-size:15px" placeholder="곡 이름 (선택 · 기록용)" aria-label="곡 이름"><datalist id="oSongs"></datalist>
+    </section>
+  </div>
+  <section class="ofsCard" style="margin-top:14px" aria-labelledby="ofsH3">
+    <h2 id="ofsH3">③ 추천 보정값</h2>
+    <div id="oRes"></div>
+  </section>
+  <section class="ofsCard" style="margin-top:14px" aria-labelledby="ofsH4">
+    <h2 id="ofsH4">보정 기록</h2>
+    <ul class="ofsLog" id="oLog"></ul>
+  </section>
+  <details class="ofsCard ofsGuide" style="margin-top:14px">
+    <summary>설정 항목 설명 · 맞추는 순서</summary>
+    <ul>
+      <li><b>노트 타이밍</b>: 눈으로 보고 치는 판정을 맞추는 값이에요(주로 터치 입력 지연 보정). 이름과 달리 음악과는 관계가 적어요.</li>
+      <li><b>채보 위치</b>: 소리 지연을 맞추는 값이에요. 소리를 듣고 칠 때의 타이밍이에요.</li>
+      <li><b>판정 위치</b>: 노트 타이밍으로 맞춰도 안 맞을 때 추가로 만지는 값이에요.</li>
+      <li>플러스가 지연을 메우는 방향이라 <b>SLOW가 많으면 올리고, FAST가 많으면 내려요</b>.</li>
+    </ul>
+    <ol>
+      <li>평소대로 치면서 노트 속도부터 정해요.</li>
+      <li>게임 소리를 끄고 쳐서, FAST · SLOW가 비슷해질 때까지 <b>노트 타이밍</b>을 맞춰요.</li>
+      <li>소리를 켜고 쳐서, 소리에 맞춰 칠 때가 어색하지 않게 <b>채보 위치</b>를 맞춰요.</li>
+      <li>노트 타이밍이 너무 커졌다면(±0.10 이상), 그 값을 채보 위치로 옮기고 노트 타이밍을 0 근처로 돌리는 것도 방법이에요.</li>
+    </ol>
+    <p class="sub">참고: <a href="https://spica.wiki/ournotes/settings" target="_blank" rel="noopener">SPICA 아워노트 공략 · 설정</a>, <a href="https://note.com/nanagi485/n/n66eb6a2c2c7a" target="_blank" rel="noopener">nanagi · 판정 조정 이야기</a>, <a href="https://note.com/gentle_deer373/n/n971013d136b9" target="_blank" rel="noopener">のちさ · 撃奏アリーナのすゝめ</a>. 추천값은 FAST · SLOW 비율로 계산한 대략적인 값이에요. 한 번에 크게 바꾸지 말고 몇 판씩 쳐 보며 조금씩 맞추세요.</p>
+  </details>
+</div>
+
 <div id="calcView" class="band" hidden>
   <div class="calc">
     <div>
@@ -877,7 +962,7 @@ $("fileOut").addEventListener("click",async()=>{
 $("fileIn").addEventListener("click",()=>$("fileInp").click());
 $("fileInp").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   try{const j=JSON.parse(await f.text());applyBackup(j.app==="ournotes-tier"?j.data:j);if(j.myArt&&typeof j.myArt==="object"){myArt={...myArt,...j.myArt};saveMyArt();refreshAll()}$("bMsg").textContent=`"${f.name}"에서 기록을 불러왔어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`}
-  catch(err){$("bMsg").textContent="이 파일은 아워노트 서열표 백업이 아니에요."}});
+  catch(err){$("bMsg").textContent="이 파일은 아워노트 도구 백업이 아니에요."}});
 let armed=false;$("reset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;e.target.textContent="전체 초기화"},3000);return}
   hist.push(JSON.stringify(st));st={rec:{},extra:[],acc:{},feel:{},profile:st.profile};save();render();armed=false;e.target.textContent="전체 초기화";$("bMsg").textContent="초기화했어요. 되돌리기로 복구할 수 있어요."});
 render();
@@ -1159,7 +1244,7 @@ async function drawProfile(){
   });
   // ---- 꼬리말
   c.fillStyle=G.line;c.fillRect(PD,H-62,IW,2);
-  c.fillStyle=G.mute;c.font=font(17);c.textAlign="left";c.fillText("아워노트 서열표 · 비공식 팬 도구",PD,H-28);
+  c.fillStyle=G.mute;c.font=font(17);c.textAlign="left";c.fillText("아워노트 도구 · 비공식 팬 사이트",PD,H-28);
   c.textAlign="right";c.fillText(`${stamp()}${artOn&&ART_OK?" · 재킷: Apple Music":""}`,W-PD,H-28);
   c.textAlign="left";
   return cv;
@@ -1469,12 +1554,74 @@ function drawFeel(){
 }
 $("expFeel").addEventListener("click",()=>exportImg(drawFeel,`아워노트 체감 서열표 ${DIFFS[d][0]} ${stamp()}.png`));
 
+/* ---- 판정 보정 ---- */
+const OFK=KEY+"-offset";let ofs={nt:0,cw:0,jp:0,snd:"off",log:[]};try{ofs={...ofs,...JSON.parse(localStorage.getItem(OFK)||"{}")}}catch(e){}
+const ofsSave=()=>{try{localStorage.setItem(OFK,JSON.stringify(ofs))}catch(e){}};
+const r2=v=>Math.round(v*100)/100,sg=v=>(v>0?"+":"")+v.toFixed(2);
+$("oNT").value=ofs.nt;$("oCW").value=ofs.cw;$("oJP").value=ofs.jp;
+$("oSongs").innerHTML=all().map(s=>`<option value="${esc(s.n)}">`).join("");
+function ofsSnd(){$("oSnd").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ofs.snd))}ofsSnd();
+function ofsRec(){
+  const f=+$("oF").value||0,s=+$("oS").value||0,t=f+s,box=$("oRes");
+  if(!t){box.innerHTML=`<p class="sub">FAST · SLOW 개수를 넣거나 결과 화면을 올리면 여기에 추천값이 나와요.</p>`;return null}
+  const r=(s-f)/t,ar=Math.abs(r),pf=Math.round(f/t*100);
+  const bar=`<div class="ofsBar" aria-hidden="true"><i style="width:${pf}%;background:#3a8dde"></i><i style="width:${100-pf}%;background:#e5364b"></i></div>`;
+  const ratio=f&&s?(s>f?`SLOW가 FAST의 ${(s/f).toFixed(1)}배`:`FAST가 SLOW의 ${(f/s).toFixed(1)}배`):(s?"전부 SLOW":"전부 FAST");
+  const few=t<20?`<p class="sub">FAST · SLOW 합이 ${t}개라 표본이 적어요. 노트가 많은 곡이나 여러 판을 합쳐서 넣으면 더 정확해요.</p>`:"";
+  if(ar<.15){box.innerHTML=`<div class="ofsRes ok"><b class="big">지금 설정 그대로 좋아요</b>${bar}<p>FAST ${f} · SLOW ${s} (${ratio}). 차이가 작아서 바꿀 필요가 없어요.</p>${few}</div>`;return null}
+  const step=ar<.35?.01:ar<.6?.02:.03,dir=r>0?1:-1,key=ofs.snd==="on"?"cw":"nt",name=key==="cw"?"채보 위치":"노트 타이밍";
+  const cur=+$(key==="cw"?"oCW":"oNT").value||0,to=r2(cur+dir*step);
+  const why=r>0?"늦게 치는 쪽(SLOW)이 많아요":"빨리 치는 쪽(FAST)이 많아요";
+  const big=key==="nt"&&Math.abs(to)>=.1?`<p class="sub">노트 타이밍이 ±0.10을 넘어가요. 노트가 보이는 위치와 판정이 많이 어긋날 수 있으니, 이 값을 채보 위치로 옮기고 노트 타이밍은 0 근처로 돌리는 것도 생각해 보세요.</p>`:"";
+  box.innerHTML=`<div class="ofsRes"><p>${why} · FAST ${f} · SLOW ${s} (${ratio})</p>${bar}
+    <b class="big">${name} ${cur.toFixed(2)} → ${to.toFixed(2)}</b><p>${sg(dir*step)} 만큼 ${dir>0?"올려":"내려"} 보세요. ${ofs.snd==="on"?"소리를 켜고 쳤으니 채보 위치를 바꿔요.":"소리를 끄고 쳤으니 노트 타이밍을 바꿔요."}</p>${big}${few}
+    <div class="act" style="margin:0"><button class="pill b-ap" aria-pressed="true" id="oApply">이 값으로 내 설정 바꾸기</button></div></div>`;
+  $("oApply").onclick=()=>{ofs[key]=to;$(key==="cw"?"oCW":"oNT").value=to;
+    ofs.log.unshift({t:Date.now(),f,s,k:key,from:cur,to,song:$("oSong").value.trim()});ofs.log=ofs.log.slice(0,20);ofsSave();ofsLog();
+    $("oF").value="";$("oS").value="";ofsRec();toast(`${name}을 ${to.toFixed(2)}로 기록했어요. 게임에서도 바꿔 주세요`,1)};
+  return{key,to};
+}
+function ofsLog(){$("oLog").innerHTML=ofs.log.length?ofs.log.map(l=>{const d=new Date(l.t),z=n=>String(n).padStart(2,"0");
+  return `<li><span>${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}${l.song?" · "+esc(l.song):""}<br>FAST ${l.f} · SLOW ${l.s}</span><b>${l.k==="cw"?"채보 위치":"노트 타이밍"} ${l.from.toFixed(2)} → ${l.to.toFixed(2)}</b></li>`}).join(""):`<li>아직 기록이 없어요.</li>`}
+ofsLog();ofsRec();
+for(const[id,k]of[["oNT","nt"],["oCW","cw"],["oJP","jp"]])$(id).addEventListener("input",e=>{ofs[k]=+e.target.value||0;ofsSave();ofsRec()});
+$("oF").addEventListener("input",ofsRec);$("oS").addEventListener("input",ofsRec);
+$("oSnd").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;ofs.snd=b.dataset.v;ofsSave();ofsSnd();ofsRec()});
+/* 결과 화면 이미지 → 글자 인식(Tesseract.js, 처음 한 번만 받음) */
+let tessP=null;
+const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{if(window.Tesseract)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>{tessP=null;no(new Error("load"))};document.head.appendChild(s)}));
+function ocrPrep(img){const W=Math.min(2000,Math.max(1200,img.width)),H=Math.round(img.height*W/img.width),c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data;
+  for(let i=0;i<p.length;i+=4){const l=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=l>150?0:255;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);return c}
+function ocrParse(text){const T=text.toUpperCase().replace(/[|]/g," ").replace(/O(?=\d)|(?<=\d)O/g,"0");
+  const grab=re=>{const m=T.match(re);return m?+m[1]:null};
+  let f=grab(/(?:FAST|EARLY)[^0-9\n]{0,12}(\d{1,4})/),s=grab(/(?:SLOW|LATE)[^0-9\n]{0,12}(\d{1,4})/);
+  if(f==null)f=grab(/(\d{1,4})[^0-9\n]{0,6}(?:FAST|EARLY)/);if(s==null)s=grab(/(\d{1,4})[^0-9\n]{0,6}(?:SLOW|LATE)/);return{f,s}}
+async function ocrRun(file){
+  const u=URL.createObjectURL(file),img=new Image();$("oDrop").classList.add("on");$("oDropT").innerHTML=`<img src="${u}" alt="올린 결과 화면">`;
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u}).catch(()=>{});
+  $("oOcr").textContent="글자 인식 준비 중… (처음 한 번은 몇 초 걸려요)";
+  try{await loadTess()}catch(e){$("oOcr").textContent="이 화면에서는 이미지 글자 인식을 쓸 수 없어요. FAST · SLOW 숫자를 직접 넣어 주세요.";return}
+  try{$("oOcr").textContent="숫자를 읽는 중…";
+    const{data}=await Tesseract.recognize(ocrPrep(img),"eng");let{f,s}=ocrParse(data.text||"");
+    if(f==null||s==null){const r2_=await Tesseract.recognize(img,"eng");const p2=ocrParse(r2_.data.text||"");f=f??p2.f;s=s??p2.s}
+    if(f!=null)$("oF").value=f;if(s!=null)$("oS").value=s;
+    $("oOcr").textContent=f!=null&&s!=null?`FAST ${f} · SLOW ${s}로 읽었어요. 화면과 다르면 고쳐 주세요.`:f!=null||s!=null?"일부만 읽었어요. 빈 칸은 직접 넣어 주세요.":"FAST · SLOW 글자를 찾지 못했어요. 숫자를 직접 넣어 주세요.";
+    ofsRec()}
+  catch(e){$("oOcr").textContent="이미지를 읽지 못했어요. 숫자를 직접 넣어 주세요."}}
+$("oFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)ocrRun(f)});
+$("oDrop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("oFile").click()}});
+$("oDrop").addEventListener("dragover",e=>{e.preventDefault();$("oDrop").classList.add("on")});
+$("oDrop").addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))ocrRun(f)});
+addEventListener("paste",e=>{if($("ofsView").hidden)return;const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();ocrRun(it.getAsFile())}});
+
 /* ---- 화면 전환 ---- */
-function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel"].includes(h)?h:"tier";
+function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs"].includes(h)?h:"tier";
+  $("ofsView").hidden=v!=="ofs";
   $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
   $("calcView").hidden=v!=="calc";$("chartView").hidden=v!=="chart";$("tierView").hidden=v!=="tier";$("inputView").hidden=v!=="input";$("sheet").hidden=true;
   if(v==="input")iRender();
-  for(const[t,k]of[["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
+  for(const[t,k]of[["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"],["tOfs","ofs"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
   if(v==="chart"){profile();charts()}if(v==="tier")render();if(v==="feel")fRender();lvjShow()}
 window.addEventListener("hashchange",()=>{tryShareHash();route()});tryShareHash();route();
 }
