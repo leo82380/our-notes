@@ -252,7 +252,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
       <select id="stf" class="pill" aria-label="달성 상태"><option value="all">모든 달성 상태</option><option value="none">미기록만</option><option value="nofc">FC 못 한 곡</option><option value="noap">AP 못 한 곡</option></select>
       <select id="lvOrder" class="pill" aria-label="레벨 순서"><option value="desc">높은 레벨부터</option><option value="asc">낮은 레벨부터</option></select>
     </div>
-    <input type="search" id="q" placeholder="곡 검색" aria-label="곡 검색">
+    <input type="search" id="q" placeholder="곡 검색 (한국어 · 초성 OK)" aria-label="곡 검색">
     <button class="pill" id="expTier">이미지로 저장</button>
     </div></details>
   </div>
@@ -583,7 +583,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <option value="lv3">EXPERT 레벨 높은순</option><option value="lv3a">EXPERT 레벨 낮은순</option><option value="lv2">HARD 레벨 높은순</option>
       <option value="todo">EXPERT 미기록 먼저</option><option value="best">EXPERT 높은 기록 먼저</option><option value="prog">전체 진행도 낮은순</option>
     </select>
-    <input type="search" id="iQ" placeholder="곡 검색" aria-label="곡 검색">
+    <input type="search" id="iQ" placeholder="곡 검색 (한국어 · 초성 OK)" aria-label="곡 검색">
   </div></details>
   <div class="ilist">
     <div class="ihead" aria-hidden="true"><span id="iCount">곡</span><span style="color:#2f8fe0">EASY</span><span style="color:#3aa84a">NORMAL</span><span style="color:#f08a00">HARD</span><span style="color:#e5364b">EXPERT</span></div>
@@ -676,6 +676,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .gkNote .warn{color:#c2410c;font-weight:700}.gkNote .mine{color:var(--pink);font-weight:700}
 .gkNote button{border:0;background:none;color:var(--pink);font-weight:700;font-size:12.5px;padding:4px 0;min-height:32px;cursor:pointer;text-decoration:underline}
 .gkHelp{font-size:14px;line-height:1.6}
+.detKo{display:block;font:600 14px/1.4 "Noto Sans KR",sans-serif;color:var(--mute);margin-top:4px}
 .gkHelp summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .gkHelp b.J{color:var(--gJ)}.gkHelp b.C{color:var(--gC)}.gkHelp b.L{color:#b38900}
 .scSec{margin-top:16px}.scSec h2{font-size:17px;margin:0 0 8px}
@@ -700,7 +701,7 @@ details.ofsCard:not([open]){padding-block:4px}
   <h1>격주 구간</h1>
   <p class="sub">격주(撃奏)에서 곡마다 어떤 구간이 나오는지 모아 봤어요. 칸을 누르면 내 게임에서 본 대로 고칠 수 있어요.</p>
   <div class="gkF">
-    <div class="row1"><input id="gkQ" type="search" placeholder="곡 이름 검색" aria-label="곡 이름 검색"><select id="gkB" aria-label="밴드"></select></div>
+    <div class="row1"><input id="gkQ" type="search" placeholder="곡 이름 검색 (한국어 · 초성 OK)" aria-label="곡 이름 검색"><select id="gkB" aria-label="밴드"></select></div>
     <div class="row1 gkT" id="gkT" role="group" aria-label="구간 종류"><button class="pill" data-t="" aria-pressed="true">전체</button><button class="pill" data-t="J" aria-pressed="false">JUST 포함</button><button class="pill" data-t="C" aria-pressed="false">COMBO 포함</button><button class="pill" data-t="L" aria-pressed="false">LUCK 포함</button><button class="pill" data-t="mix" aria-pressed="false">한 개씩</button><button class="pill" data-t="q" aria-pressed="false">순서 모름</button></div>
   </div>
   <p class="gkSum" id="gkSum"></p>
@@ -782,7 +783,7 @@ details.ofsCard:not([open]){padding-block:4px}
       <h1>정확도 계산</h1>
       <p class="sub">판정 개수를 넣으면 정확도와 AP · FC 여부를 바로 보여줘요. 전부 PERFECT면 100%예요.</p>
       <div class="pick">
-        <input type="search" id="cQ" placeholder="곡 이름으로 찾기" aria-label="곡 찾기" style="width:100%;margin-bottom:6px">
+        <input type="search" id="cQ" placeholder="곡 이름으로 찾기 (한국어 · 초성 OK)" aria-label="곡 찾기" style="width:100%;margin-bottom:6px">
         <select id="cSong" aria-label="곡 선택 (선택 사항)"></select>
         <div class="cdiffs" id="cDiffs" role="group" aria-label="난이도"></div>
         <input id="cTotal" type="number" min="0" inputmode="numeric" placeholder="총 노트 수 (곡을 고르면 자동 입력)" aria-label="총 노트 수">
@@ -848,6 +849,17 @@ let brush="cycle",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind=
 try{const v=localStorage.getItem(KEY+"-view");if(v==="tile"||v==="list")bview=v}catch(e){}
 try{const o=JSON.parse(localStorage.getItem(KEY+"-sort"));if(o){sortBy=o.s||sortBy;lvOrder=o.l||lvOrder;kind=o.k||kind}}catch(e){}
 try{const v=+localStorage.getItem(KEY+"-d");if(v>=0&&v<4&&localStorage.getItem(KEY+"-d")!==null)d=v}catch(e){}
+/* ---- 한국어 · 초성 검색 ---- */
+const KO={"迷星叫":"미성규,마요이우타,헤매는 별","壱雫空":"한 방울,히토시즈쿠,일하공","碧天伴走":"벽천반주,푸른 하늘,헤키텐반소","影色舞":"영색무,카게이로마이,그림자 춤","潜在表明":"잠재표명,센자이효메이","音一会":"음일회,오토이치에","春日影(MyGO!!!!! ver.)":"봄날의 그림자 마이고,봄볕 마이고,하루히카게 마이고","詩超絆":"시초반,우타코바나","迷路日々":"미로일일,미로,메이로히비","無路矢":"무로시,무로야","名無声":"명무성,이름 없는 목소리,나나시","歩拾道":"보습도","端程山":"단정산","砂寸奏":"사촌주,사스라이,방랑","焚音打":"분음타,타네비,불씨","聿日箋秋":"율일전추,일일천추,이치지츠센슈","往欄印":"왕래,오라이","証命讃歌":"증명찬가,쇼메이산카","世点彩":"세점채","回層浮":"회층부","春日影":"봄날의 그림자,봄볕,하루히카게,크라이식","ないものねだり":"없는 것 투정,나이모노네다리","青春コンプレックス":"청춘 콤플렉스,세이슌 콤플렉스","シャルル":"샤를","ホワイトノイズ":"화이트 노이즈","空に歌えば":"하늘에 노래하면,소라니 우타에바","過去を喰らう":"과거를 먹다,과거를 삼키다","ノンブレス・オブリージュ":"논브레스 오블리주","Ave Mujica":"아베 무지카,아베무지카","KiLLKiSS":"킬키스,킬 키스","Imprisoned XII":"임프리즌드","Crucifix X":"크루시픽스","八芒星ダンス":"팔망성 댄스,팔망성","顔":"얼굴,카오","天球(そら)のMúsica":"천구의 무지카,소라노 무지카","Symbol I : △":"심볼 1,심볼1","Symbol II : 🜁":"심볼 2,심볼2","Symbol III : ▽":"심볼 3,심볼3","Symbol IV : 🜃":"심볼 4,심볼4","Ether":"에테르,이더","黒のバースデイ":"검은 버스데이,쿠로노 바스데이","Choir 'S' Choir":"콰이어스 콰이어,콰이어","Mas?uerade Rhapsody Re?uest":"마스커레이드 랩소디 리퀘스트,마스커레이드","碧い瞳の中に":"푸른 눈동자 속에","The Whole Blue World":"더 홀 블루 월드","神の名を":"신의 이름을","ふたつの月 ~Deep Into The Forest~":"두 개의 달,후타츠노 츠키","堕天":"타천,다텐","残酷な天使のテーゼ":"잔혹한 천사의 테제","暗黒天国":"암흑천국","KINGS":"킹스","ファタール":"파탈","怪物":"괴물,카이부츠","Abracadabra":"아브라카다브라","†animaるパーティ†開催中†":"아니마루 파티 개최중,아니마루 파티","エンプティパペット":"엠프티 퍼펫","限界現実サバイブ天使":"한계현실 서바이브 천사","ビッグマウス":"빅 마우스,빅마우스","夢現妄想世界":"몽현망상세계","コハク":"호박,코하쿠","真夜中遊園地":"한밤중 유원지","チューニング":"튜닝","超惑星Xへの旅":"초행성 X로의 여행","TearJerker":"티어저커","Face The Next":"페이스 더 넥스트","in my words":"인 마이 워즈","愛は衝動":"사랑은 충동","これはぼくたちの生存のあらすじ":"이것은 우리들이 살아남는 줄거리","うちゅうのふしぎ":"우주의 신비","夢我夢中":"꿈에 푹 빠져,무가무추","新人類は仮想世界の夢を見るか？":"신인류는 가상세계의 꿈을 꾸는가,신인류","KEEP ON":"킵 온","オリオンをなぞる":"오리온을 덧그리다,오리온","唱":"쇼,창","UNDEAD":"언데드","六兆年と一夜物語":"육조 년과 하룻밤 이야기","ちゅ、多様性。":"츄 다양성","起死開戦":"기사개전","カーネーションの咲く日に":"카네이션이 피는 날에,카네이션","鳴らす":"울림,나라스","everscape":"에버스케이프","Odd Dice":"오드 다이스","反照は背理":"반조는 배리","ロウワー":"로워","Pretender":"프리텐더","青のすみか":"푸른 보금자리,아오노 스미카","unravel":"언래블","Stellar Stellar":"스텔라 스텔라","ドラマツルギー":"드라마투르기","ホーミー・タイッ！！":"호미 타이","ピースフル・ピーシーズ！":"피스풀 피시즈","Keep on Riddim":"킵 온 리딤","ジャイアント・キラー・チューン":"자이언트 킬러 튠","アイライク・ユアライク":"아이 라이크 유어 라이크","イケナイ太陽":"이케나이 타이요,안 되는 태양","革命道中":"혁명도중","Mela!":"멜라","サムライハート(Some Like It Hot!!)":"사무라이 하트","微笑みの爆弾":"미소의 폭탄","ハレ晴レユカイ":"하레하레 유카이,맑음맑음 유쾌"};
+const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const SN=s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu,"");
+const choOf=s=>[...s].map(c=>{const v=c.charCodeAt(0)-0xAC00;return v>=0&&v<11172?CHO[Math.floor(v/588)]:c}).join("");
+const SIDX=new Map();
+function sKeys(n){let k=SIDX.get(n);if(!k){const al=(KO[n]||"").split(",").filter(Boolean).map(SN);k={t:[SN(n),...al],c:al.map(choOf)};SIDX.set(n,k)}return k}
+function SM(n,q){const qn=SN(q||"");if(!qn)return true;const k=sKeys(n);if(k.t.some(t=>t.includes(qn)))return true;
+  const qr=String(q).replace(/[\s\p{P}\p{S}]/gu,"").toLowerCase();/* NFKC가 초성(ㄱ)을 다른 글자로 바꿔서 원문으로 검사 */
+  if(!/[ㄱ-ㅎ]/.test(qr))return false;const qc=choOf(qr);return k.c.some(c=>c.includes(qc))}
+const koName=n=>(KO[n]||"").split(",")[0]||"";
 const all=()=>BASE.map(([n,b,c,...L])=>({n,b,c,L,t:ADDED[n]})).concat(st.extra.map(x=>({n:x.n,b:x.b,c:0,L:x.L,t:x.t})));
 const isNew=s=>{if(!s.t)return false;const t=typeof s.t==="number"?new Date(s.t):new Date(+s.t.slice(0,4),+s.t.slice(5,7)-1,+s.t.slice(8,10));return (Date.now()-t)/864e5<NEW_DAYS};
 const kindOk=(s,k)=>k==="all"||(k==="orig"&&!s.c)||(k==="cover"&&s.c)||(k==="new"&&isNew(s));
@@ -872,7 +884,7 @@ function render(){
   document.documentElement.style.setProperty("--d",DIFFS[d][1]);
   $("diffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===d));
   $("sTitle").textContent=DIFFS[d][0]+" 달성 현황";
-  const f=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&(!q||s.n.toLowerCase().includes(q)));
+  const f=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
   const R=s=>st.rec[s.n+"|"+d]||0,SOK=s=>{const v=R(s);return stf==="none"?v===0:stf==="nofc"?v<2:stf==="noap"?v<3:true},fb=f.filter(SOK);
   const lvs=[...new Set(fb.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
   const A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS),F=s=>FL(s.n+"|"+d)||9;
@@ -930,7 +942,7 @@ function openDet(n){detList=$("tierView").hidden?[n]:[...new Set([...document.qu
 function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=true;return}
   const a=artU(s),bc=BANDS[s.b][1],nt=NOTES[s.n]||[];
   $("detJ").innerHTML=a?`<img src="${esc(a.mine?a.u:a.u.replace(/\/\d+x\d+bb\.jpg$/,"/400x400bb.jpg"))}" alt="" referrerpolicy="no-referrer">`:`<span style="background:linear-gradient(135deg,${bc},#14111b)">${esc(s.n)}</span>`;
-  $("detNm").textContent=s.n;
+  $("detNm").innerHTML=esc(s.n)+(koName(s.n)?`<small class="detKo">${esc(koName(s.n))}</small>`:"");
   const added=s.t?(typeof s.t==="number"?new Date(s.t).toISOString().slice(0,10):s.t)+" 추가":"출시 때부터";
   $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${esc(BANDS[s.b][0])} · ${s.c?"커버":"오리지널"} · ${added}${isNew(s)?' <span class="nw">NEW</span>':""}`;
   $("detRows").innerHTML=DIFFS.map(([dn,dc],k)=>{const id=s.n+"|"+k,v=st.rec[id]||0,ac=(st.acc||{})[id],fl=FL(id),pt=v>=2?Math.round(s.L[k]*RMUL[v]):0;
@@ -984,7 +996,7 @@ $("lvjP").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(
 document.addEventListener("click",e=>{if(!$("lvjP").hidden&&!e.target.closest("#lvjP,#lvj"))lvjClose()});
 /* ---- 레벨 일괄 입력 ---- */
 let shLv=0;
-const lvSongs=l=>all().filter(s=>s.L[d]===l&&(band==="all"||s.b===band)&&(!q||s.n.toLowerCase().includes(q)));
+const lvSongs=l=>all().filter(s=>s.L[d]===l&&(band==="all"||s.b===band)&&SM(s.n,q));
 function openSheet(l){shLv=l;$("shT").textContent=`${DIFFS[d][0]} 레벨 ${l} 일괄 입력`;
   $("shP").textContent=`지금 보이는 ${lvSongs(l).length}곡에 적용돼요. 이미 더 높은 기록은 그대로 둬요.`;$("sheet").hidden=false;$("sheet").querySelector("button").focus()}
 $("sheet").addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;const a=b.dataset.all;$("sheet").hidden=true;if(a==="x")return;
@@ -999,7 +1011,7 @@ $("iBand").innerHTML=`<option value="all">전체 밴드</option>`+Object.entries
 $("iCascade").checked=cascade;
 function iRender(){
   if($("inputView").hidden)return;
-  let f=all().filter(s=>(iBand==="all"||s.b===iBand)&&kindOk(s,iKind)&&(!iQ||s.n.toLowerCase().includes(iQ)));
+  let f=all().filter(s=>(iBand==="all"||s.b===iBand)&&kindOk(s,iKind)&&SM(s.n,iQ));
   const R=(s,k)=>st.rec[s.n+"|"+k]||0,P=s=>[0,1,2,3].reduce((a,k)=>a+R(s,k),0);
   const C={game:(a,b)=>a.L[3]-b.L[3]||gi(a)-gi(b),name:(a,b)=>a.n.localeCompare(b.n,"ja"),lv3:(a,b)=>b.L[3]-a.L[3],lv3a:(a,b)=>a.L[3]-b.L[3],lv2:(a,b)=>b.L[2]-a.L[2],
     todo:(a,b)=>(R(a,3)?1:0)-(R(b,3)?1:0)||b.L[3]-a.L[3],best:(a,b)=>R(b,3)-R(a,3)||b.L[3]-a.L[3],prog:(a,b)=>P(a)-P(b)||b.L[3]-a.L[3]}[iSort];
@@ -1051,7 +1063,7 @@ try{const s=JSON.parse(localStorage.getItem(CK));if(s&&s.n)cs={...cs,...s}}catch
 const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(cs))}catch(e){}};
 const fmt=x=>(Math.floor(x*100)/100).toFixed(2);
 
-function cSongFill(q){const nq=(q||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"");const hit=s=>!nq||s.n.normalize("NFKC").toLowerCase().replace(/\s+/g,"").includes(nq);
+function cSongFill(q){const nq=(q||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"");const hit=s=>SM(s.n,q);
   const list=all().filter(hit);$("cSong").innerHTML=`<option value="">${nq?`찾은 곡 ${list.length}개`:"곡 선택 안 함"}</option>`+Object.entries(BANDS).map(([k,[bn]])=>{const g=list.filter(s=>s.b===k);return g.length?`<optgroup label="${esc(bn)}">${g.map(s=>`<option value="${esc(s.n)}">${esc(s.n)}</option>`).join("")}</optgroup>`:""}).join("");
   if(nq&&list.length===1){cs.song=list[0].n;autoTot();calc()}else if(cs.song&&list.some(s=>s.n===cs.song))$("cSong").value=cs.song}
 cSongFill("");
@@ -1182,7 +1194,7 @@ const W=1080,PD=40;
 function legend(c,y){let x=PD;[["미기록",X.line],["클리어",X.cl],["FC",X.fc],["AP",X.ap]].forEach(([t,col])=>{c.fillStyle=col;rrect(c,x,y-16,20,20,5);c.fill();c.fillStyle=X.mute;c.font=font(20);c.fillText(t,x+28,y);x+=c.measureText(t).width+60})}
 
 function drawTier(){
-  const songs=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&(!q||s.n.toLowerCase().includes(q)));
+  const songs=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
   const lvs=[...new Set(songs.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
   const R=s=>st.rec[s.n+"|"+d]||0,A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS);
   const cmp={game:(a,b)=>gi(a)-gi(b),feel:(a,b)=>(FL(a.n+"|"+d)||9)-(FL(b.n+"|"+d)||9),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
@@ -1635,7 +1647,7 @@ const OFK=KEY+"-offset";let ofs={nt:0,cw:0,jp:0,snd:"off",log:[]};try{ofs={...of
 const ofsSave=()=>{try{localStorage.setItem(OFK,JSON.stringify(ofs))}catch(e){}};
 const r2=v=>Math.round(v*100)/100,sg=v=>(v>0?"+":"")+v.toFixed(2);
 $("oNT").value=(+ofs.nt).toFixed(2);$("oCW").value=(+ofs.cw).toFixed(2);$("oJP").value=String(ofs.jp);
-$("oSongs").innerHTML=all().map(s=>`<option value="${esc(s.n)}">`).join("");
+$("oSongs").innerHTML=all().map(s=>`<option value="${esc(s.n)}" label="${esc(koName(s.n))}">`).join("");
 function ofsSnd(){$("oSnd").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ofs.snd))}ofsSnd();
 function ofsRec(){
   const f=+$("oF").value||0,s=+$("oS").value||0,t=f+s,box=$("oRes");
@@ -1729,8 +1741,8 @@ function gkInfo(n){const m=myGek[n],g=GEK[n];
   if(g==="3")return{s:"???",mix:1};
   return{s:g}}
 {const b=$("gkB");b.innerHTML='<option value="all">모든 밴드</option>'+Object.entries(BANDS).map(([k,[nm]])=>`<option value="${k}">${esc(nm)}</option>`).join("")}
-function gkRender(){const q=$("gkQ").value.trim().toLowerCase(),bd=$("gkB").value;
-  const rows=all().filter(s=>(bd==="all"||s.b===bd)&&(!q||s.n.toLowerCase().includes(q))).map(s=>({s,i:gkInfo(s.n)})).filter(({i})=>{
+function gkRender(){const q=$("gkQ").value.trim(),bd=$("gkB").value;
+  const rows=all().filter(s=>(bd==="all"||s.b===bd)&&SM(s.n,q)).map(s=>({s,i:gkInfo(s.n)})).filter(({i})=>{
     if(!gkT)return true;if(gkT==="q")return !!i.mix;
     if(gkT==="mix")return i.mix||new Set(i.s).size===3;
     return i.s.includes(gkT)||(i.mix&&!i.mine)});
