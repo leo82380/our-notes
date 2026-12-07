@@ -397,6 +397,14 @@ html{overflow-x:hidden}.box{overflow:hidden}
 .fTools .diffs{margin:0}
 .fOpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
 .fOpt select,.fOpt .pill{width:100%;min-width:0}
+.fMg{margin:10px 0;display:grid;gap:8px}.fMg h2{margin:0;font-size:17px}.fMg .sub{margin:0}
+.fMg textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:14px/1.5 ui-monospace,monospace;resize:vertical}
+.fMgRow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.fMgRow label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px}
+.fMgRow input{width:20px;height:20px}
+.fav{cursor:default!important}.fav .vt{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.fav .me{font-size:11px;font-weight:800;padding:1px 5px;border-radius:6px;background:color-mix(in srgb,#8a5cf6 18%,transparent);color:#8a5cf6;white-space:nowrap}
+.fav .vb{display:inline-flex;width:34px;height:6px;border-radius:9px;overflow:hidden;background:var(--line);flex:none}.fav .vb i{display:block;height:100%}
+.fAvgNote{font-size:13px;color:var(--mute);margin:0 0 8px}
 .fRow{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .fRow+.fRow{margin-top:10px}
 .fHead{display:flex;align-items:baseline;gap:10px;padding:8px 14px;background:var(--d);color:#fff}
@@ -438,9 +446,18 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
       <select id="fLv" class="pill" aria-label="레벨"></select>
       <select id="fKind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option></select>
       <button class="pill" id="expFeel">이미지로 저장</button>
+      <button class="pill" id="fMgBtn" aria-expanded="false">여러 명 평균</button>
     </div>
   </div>
+  <section class="ofsCard fMg" id="fMg" hidden aria-labelledby="fMgH">
+    <h2 id="fMgH">여러 명 체감 평균</h2>
+    <p class="sub">각자 체감을 나눈 뒤 <b>내 기록 → 공유 링크 만들기</b>로 링크를 만들어 모아 주세요. 링크들을 아래에 붙여 넣으면 곡마다 상 · 중 · 하 투표를 모아 평균을 내요. 링크에 든 기록은 바뀌지 않아요.</p>
+    <textarea id="fMgIn" rows="4" placeholder="공유 링크를 붙여 넣으세요 (여러 개 OK, 줄바꿈이나 띄어쓰기로 구분)"></textarea>
+    <div class="fMgRow"><label><input type="checkbox" id="fMgMe" checked> 내 체감도 넣기</label><button class="pill b-ap" aria-pressed="true" id="fMgGo">평균 내기</button><button class="pill" id="fMgOff" hidden>내 체감으로 돌아가기</button></div>
+    <p class="ocrSt" id="fMgSt" aria-live="polite"></p>
+  </section>
   <div id="fBoard"></div>
+  <div id="fAvg" hidden></div>
 </div>
 <div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickA"></div></div>
 <style>
@@ -1554,6 +1571,32 @@ let fBand="all",fLv="all",fKind="all",fSel="";
 $("fDiffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
 $("fBand").innerHTML=`<option value="all">전체 밴드</option>`+Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
 const fSongs=()=>all().filter(s=>(fBand==="all"||s.b===fBand)&&kindOk(s,fKind));
+/* ---- 여러 명 체감 평균 (공유 링크 모아 합치기) ---- */
+let fAvg=null;
+try{$("fMgIn").value=localStorage.getItem(KEY+"-mg")||""}catch(e){}
+$("fMgBtn").addEventListener("click",()=>{const o=$("fMg").hidden;$("fMg").hidden=!o;$("fMgBtn").setAttribute("aria-expanded",o);if(o)$("fMgIn").focus()});
+async function fMgRun(){const txt=$("fMgIn").value;try{localStorage.setItem(KEY+"-mg",txt)}catch(e){}
+  const codes=[...new Set([...txt.matchAll(/#(v1-[0-9A-Za-z]+|v[23]-[0-9A-Za-z_-]+)/g)].map(m=>m[1]))];
+  const people=[],bad=[];
+  for(const c of codes){try{const dt=c[1]==="3"?await unpackShare3(c.slice(3)):c[1]==="2"?await unpackShare2(c.slice(3)):unpackShare(c.slice(3));people.push({n:dt.profile.name||"",f:dt.feel||{}})}catch(e){bad.push(c)}}
+  const me=view?mine:st;if($("fMgMe").checked)people.push({n:(me.profile||{}).name||"나",f:me.feel||{},me:1});
+  if(people.length<2){$("fMgSt").textContent=codes.length?`읽은 링크가 ${people.length-($("fMgMe").checked?1:0)}개예요. 두 명 이상 모아야 평균을 낼 수 있어요.`:"공유 링크를 찾지 못했어요. 주소 전체를 붙여 넣어 주세요.";return}
+  fAvg={people};$("fMgOff").hidden=false;
+  const nm=people.map(p=>p.n||"이름 없음");
+  $("fMgSt").textContent=`${people.length}명 합침: ${nm.join(", ")}${bad.length?` · 읽지 못한 링크 ${bad.length}개`:""}`;fRender()}
+$("fMgGo").addEventListener("click",fMgRun);
+$("fMgOff").addEventListener("click",()=>{fAvg=null;$("fMgOff").hidden=true;$("fMgSt").textContent="";fRender()});
+function fAvgRender(sg,lvs){const P=fAvg.people,me=view?mine:st,bi=Object.keys(BANDS);
+  const V=s=>{const id=s.n+"|"+d,v=P.map(p=>p.f[id]||0).filter(Boolean),c=[0,0,0,0];v.forEach(x=>c[x]++);
+    const a=v.length?v.reduce((x,y)=>x+y,0)/v.length:0;return{n:v.length,c,a,cat:!v.length?0:a<1.67?1:a>2.33?3:2,my:(me.feel||{})[id]||0}};
+  $("fAvg").innerHTML=`<p class="fAvgNote">${P.length}명의 체감 평균이에요 · 상3 = 상에 3명 투표 · <span class="me" style="font-weight:800;color:#8a5cf6">내 체감</span>은 평균과 다를 때만 보여요</p>`+lvs.map(l=>{
+    const g=sg.filter(s=>s.L[d]===l).map(s=>({s,v:V(s)}));const voted=g.filter(x=>x.v.n).length;
+    return `<section class="fRow"><div class="fHead"><b>${l}</b><small>${voted}/${g.length}곡에 투표 있음</small></div>${FORD.map(f=>{
+      const gs=g.filter(x=>x.v.cat===f).sort((a,b)=>a.v.a-b.v.a||bi.indexOf(a.s.b)-bi.indexOf(b.s.b));
+      return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"투표 없음"}</span><div>${gs.length?gs.map(({s,v})=>{const a=artU(s),tot=v.n||1;
+        const bar=v.n?`<span class="vb" aria-hidden="true">${[1,2,3].map(k=>`<i style="width:${v.c[k]/tot*100}%;background:${FCOL[k]}"></i>`).join("")}</span>`:"";
+        const lab=v.n?`상 ${v.c[1]} · 중 ${v.c[2]} · 하 ${v.c[3]}`:"";
+        return `<span class="fs fav" title="${esc(s.n)} ${lab}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(s.n)}${bar}${v.n?`<span class="vt">${[1,2,3].filter(k=>v.c[k]).map(k=>FEEL[k]+v.c[k]).join(" ")}</span>`:""}${v.my&&v.n&&v.my!==v.cat?`<span class="me">나: ${FEEL[v.my]}</span>`:""}</span>`}).join(""):`<span class="none">—</span>`}</div></div>`}).join("")}</section>`}).join("")}
 function fRender(){
   if($("feelView").hidden)return;
   document.documentElement.style.setProperty("--d",DIFFS[d][1]);
@@ -1562,6 +1605,7 @@ function fRender(){
   if(fLv!=="all"&&!lvAll.includes(+fLv))fLv="all";
   $("fLv").innerHTML=`<option value="all">모든 레벨</option>`+lvAll.map(l=>`<option value="${l}">레벨 ${l}</option>`).join("");$("fLv").value=fLv;
   const lvs=fLv==="all"?lvAll:[+fLv],bi=Object.keys(BANDS);
+  $("fAvg").hidden=!fAvg;$("fBoard").hidden=!!fAvg;if(fAvg){fAvgRender(sg,lvs);return}
   $("fBoard").innerHTML=lvs.length?lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
     const done=g.filter(s=>FL(s.n+"|"+d)).length;
     return `<section class="fRow"><div class="fHead"><b>${l}</b><small>${done}/${g.length}곡 분류</small></div>${FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);
