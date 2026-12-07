@@ -1113,6 +1113,30 @@ async function unpackShare2(code){
   const t=((r()<<24)|(r()<<16)|(r()<<8)|r())>>>0;
   return{rec,feel,acc,profile,extra:[],updated:t*6e4};
 }
+/* v3: v2와 같은 정보 전부 + 같은 레벨끼리 모이게 순서를 고정(레벨이 나중에 바뀌어도 링크는 그대로) + 정확도 짧게. 새 곡은 뒤에 붙음 */
+const SORD=[[20,37,43,61,68,84,86,92,96,97,3,4,6,10,11,13,23,24,40,41,45,46,48,49,53,58,62,72,83,85,95,1,2,8,18,21,25,26,27,30,32,33,34,50,51,52,54,57,65,66,69,71,75,78,80,81,87,90,93,98,99,5,9,15,16,17,19,22,28,29,31,35,36,38,39,56,59,63,64,70,73,76,77,79,88,94,0,47,55,60,67,74,82,91,12,14,42,44,89,7],[37,43,10,68,85,96,3,6,15,20,31,33,36,39,45,46,52,61,84,95,2,8,23,30,49,50,53,54,56,58,71,72,73,93,97,98,0,5,9,12,13,17,18,19,21,22,24,26,28,29,35,38,40,41,44,48,51,57,62,64,66,70,75,76,77,79,83,86,87,88,94,1,7,27,47,55,59,60,63,65,67,74,78,80,90,91,92,99,4,14,16,25,32,34,42,69,81,89,11,82],[6,37,43,20,23,31,68,71,85,8,9,15,18,30,32,33,38,48,50,51,52,57,61,73,84,93,94,95,96,97,98,99,3,4,5,24,34,39,41,45,46,47,53,55,63,64,66,79,86,87,88,2,7,11,12,26,35,44,54,56,58,59,65,69,72,76,83,0,10,13,19,22,27,36,40,49,62,74,78,80,90,92,1,21,28,29,60,75,77,17,25,42,70,81,89,91,14,16,67,82],[6,23,37,43,85,94,20,30,68,84,4,9,11,31,48,61,72,73,92,95,96,97,99,12,13,18,24,33,38,50,57,64,66,74,76,86,98,0,3,5,10,15,19,21,22,26,34,36,41,46,49,51,52,53,59,63,65,71,79,87,93,7,17,25,27,32,35,39,40,45,47,54,55,58,60,62,69,75,78,83,88,89,90,1,2,8,28,44,56,67,70,91,16,29,42,77,80,81,82,14]];
+const ordOf=(k,N)=>{const o=SORD[k].filter(i=>i<N);for(let i=SORD[k].length;i<N;i++)o.push(i);return o};
+async function packShare3(){
+  const N=BASE.length,b=[N];
+  const plane=m=>{for(let k=0;k<4;k++){const o=ordOf(k,N);for(let i=0;i<N;i+=4){let v=0;for(let q=0;q<4&&i+q<N;q++)v|=((m[BASE[o[i+q]][0]+"|"+k]||0)&3)<<(q*2);b.push(v)}}};
+  plane(st.rec);plane(st.feel||{});
+  const ac=[];for(let k=0;k<4;k++)BASE.forEach((r,i)=>{const a=(st.acc||{})[r[0]+"|"+k];if(a)ac.push([k*N+i,Math.max(0,Math.min(10000,Math.round(a*100)))])});
+  b.push(ac.length>>8,ac.length&255);let pv=0;
+  ac.forEach(([j,a])=>{const d=j-pv,m=10000-a;pv=j;if(d<255)b.push(d);else b.push(255,d>>8,d&255);if(m<128)b.push(m);else b.push(128|m>>8,m&255)});
+  const p=st.profile||{};for(const f of["name","rank","id"]){const u=[...TE.encode(String(p[f]||""))].slice(0,60);b.push(u.length,...u)}
+  const t=Math.floor((st.updated||Date.now())/6e4);b.push(t>>>24&255,t>>>16&255,t>>>8&255,t&255);
+  return "v3-"+b64u(await zpipe(new Uint8Array(b),CompressionStream));
+}
+async function unpackShare3(code){
+  const b=await zpipe(ub64u(code),DecompressionStream);let o=0;const r=()=>{if(o>=b.length)throw new Error("short");return b[o++]};
+  const N=r();if(N>BASE.length)throw new Error("songs");
+  const plane=()=>{const m={};for(let k=0;k<4;k++){const od=ordOf(k,N);for(let i=0;i<N;i+=4){const v=r();for(let q=0;q<4&&i+q<N;q++){const x=(v>>(q*2))&3;if(x)m[BASE[od[i+q]][0]+"|"+k]=x}}}return m};
+  const rec=plane(),feel=plane(),na=(r()<<8)|r(),acc={};let pv=0;
+  for(let j=0;j<na;j++){let d=r();if(d===255)d=(r()<<8)|r();pv+=d;let m=r();if(m&128)m=((m&127)<<8)|r();const i=pv%N,k=Math.floor(pv/N);if(BASE[i]&&k<4)acc[BASE[i][0]+"|"+k]=(10000-m)/100}
+  const profile={};for(const f of["name","rank","id"]){const L=r();profile[f]=TD.decode(b.slice(o,o+L));o+=L}
+  const t=((r()<<24)|(r()<<16)|(r()<<8)|r())>>>0;
+  return{rec,feel,acc,profile,extra:[],updated:t*6e4};
+}
 const Z_OK=typeof CompressionStream==="function"&&typeof DecompressionStream==="function";
 function unpackShare(code){
   const b=fromB62(code);let o=0;const r=()=>{if(o>=b.length)throw new Error("short");return b[o++]};
@@ -1125,16 +1149,16 @@ function unpackShare(code){
   return{rec,feel,acc,profile,extra:[],updated:t*6e4};
 }
 const shareUrl=async()=>{const h=location.hostname,inFrame=/claudeusercontent|frame\.|localhost$/.test(h)||location.protocol==="blob:";
-  let code;try{code=Z_OK?await packShare2():null}catch(e){code=null}
+  let code;try{code=Z_OK?await packShare3():null}catch(e){code=null}
   return (inFrame?ART_URL:location.origin+location.pathname)+"#"+(code||packShare())};
 const refreshAll=()=>{render();iRender();fRender();calc();if(!$("chartView").hidden){profile();charts()}};
 function enterView(data){mine=st;st=data;view=true;document.body.classList.add("viewing");
   $("vbarT").textContent=`${data.profile.name||"이름 없음"}님의 공유 기록을 보고 있어요 · 볼 수만 있어요`;$("vbar").hidden=false;
   for(const id of["pName","pRank","pId"])$(id).readOnly=true;refreshAll()}
 function exitView(){if(!view)return;st=mine;mine=null;view=false;document.body.classList.remove("viewing");$("vbar").hidden=true;
-  for(const id of["pName","pRank","pId"])$(id).readOnly=false;try{if(/^#v[12]-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}refreshAll()}
-async function tryShareHash(){const m=/^#(v1-[0-9A-Za-z]+|v2-[0-9A-Za-z_-]+)$/.exec(location.hash);if(!m)return false;
-  try{const c=m[1],data=c[1]==="2"?await unpackShare2(c.slice(3)):unpackShare(c.slice(3));if(view)exitView();enterView(data);return true}
+  for(const id of["pName","pRank","pId"])$(id).readOnly=false;try{if(/^#v[123]-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}refreshAll()}
+async function tryShareHash(){const m=/^#(v1-[0-9A-Za-z]+|v[23]-[0-9A-Za-z_-]+)$/.exec(location.hash);if(!m)return false;
+  try{const c=m[1],data=c[1]==="3"?await unpackShare3(c.slice(3)):c[1]==="2"?await unpackShare2(c.slice(3)):unpackShare(c.slice(3));if(view)exitView();enterView(data);return true}
   catch(e){toast(e.message==="songs"?"곡 목록이 달라서 이 링크를 읽을 수 없어요":Z_OK?"공유 링크가 올바르지 않아요":"이 브라우저에서는 새 형식 링크를 열 수 없어요. 브라우저를 업데이트해 주세요");return false}}
 $("vExit").addEventListener("click",exitView);
 let impArmed=false;
