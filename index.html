@@ -59,6 +59,9 @@ body.viewing .tools{top:58px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .charts{display:grid;gap:18px;margin-top:10px}
+@media(min-width:980px){#chartView:not([hidden]){display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:32px;align-items:start}
+.chL{position:sticky;top:16px}.chL .prof{margin-bottom:14px}.chL .act{margin:0 0 6px!important}
+.chR>h1{font-size:30px;margin-top:4px}}
 .ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
 .ch h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--c)}
 .ch h2 small{font:600 13px/1.2 "Noto Sans KR";color:var(--mute);white-space:nowrap}
@@ -98,6 +101,7 @@ body.viewing .tools{top:58px}
 .sum tfoot td,.sum tfoot th{color:var(--mute);border-bottom:0}
 </style>
 <div id="chartView" class="band" hidden>
+<div class="chL">
   <section class="prof" aria-label="내 프로필">
     <div class="ph">
       <button class="ava" id="pAva" aria-label="프로필 사진 바꾸기">사진</button>
@@ -135,10 +139,13 @@ body.viewing .tools{top:58px}
   <div class="act" style="margin:-8px 0 6px"><button class="pill" id="expProf">내 기록 이미지로 저장</button><button class="pill b-ap" aria-pressed="true" id="shareBtn">공유 링크 만들기</button></div>
   <div class="shareBox" id="shareBox" hidden><input id="shareUrl" readonly aria-label="공유 링크"><button class="pill" id="shareCopy">복사</button></div>
   <p class="msg" id="shareMsg" style="margin:0 0 18px"></p>
+</div>
+<div class="chR">
   <h1>레벨별 달성 그래프</h1>
   <p class="sub">난이도마다 각 레벨의 곡이 어디까지 달성됐는지 보여줘요. 막대 아래 %는 정확도 계산기로 기록한 곡의 레벨별 평균 정확도예요.</p>
   <div class="legend"><span><i style="background:var(--line)"></i>미기록</span><span><i style="background:var(--cl)"></i>클리어</span><span><i style="background:var(--fc)"></i>FC</span><span><i style="background:var(--ap)"></i>AP</span></div>
   <div class="charts" id="charts"></div>
+</div>
 </div>
 <div id="tierView">
 
@@ -283,7 +290,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
 .song.tile .dot{display:none}
 .tj{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,var(--bc),color-mix(in srgb,var(--bc) 45%,#000))}
 .tj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tj .ph{position:absolute;inset:0;display:grid;place-items:center;padding:8px;color:#fff;font:800 15px/1.15 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.35);overflow:hidden;word-break:break-all}
+.tj .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;color:#fff;font:800 15px/1.15 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.35);overflow:hidden;word-break:normal;overflow-wrap:anywhere}
 .tj .tag{position:absolute;right:5px;bottom:5px;margin:0;font-size:12px;padding:4px 7px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .tj .fl{position:absolute;left:5px;top:5px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .tj .nw{position:absolute;right:5px;top:5px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -292,7 +299,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
 .song.tile.s1{border-color:var(--cl);background:color-mix(in srgb,var(--cl) 18%,var(--bg))}
 .song.tile.s2{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 18%,var(--bg))}
 .song.tile.s3{border-color:var(--ap)}
-.song.tile .cv{font-size:10px}
+.song.tile .cv{display:block;font-size:10px;line-height:1.2;margin-top:-3px}
 @media(max-width:600px){.songs.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px}.song.tile{font-size:11px;padding:3px 3px 5px;gap:4px;border-radius:12px}
 .tj .ph{font-size:12px;padding:5px}.tj .tag{font-size:10px;padding:2px 5px;right:3px;bottom:3px}.tj .fl,.tj .nw{transform:scale(.85);transform-origin:top left}.tj .nw{transform-origin:top right}
 .tn{min-height:2.5em}
@@ -362,6 +369,7 @@ html{overflow-x:hidden}.box{overflow:hidden}
   </div>
   <div class="box" id="artBox">
     <h2>앨범 재킷</h2>
+    <p class="sub" style="font-size:13px;margin:0 0 6px">재킷이 없는 곡은 서열표에서 곡을 꾹 눌러(PC는 오른쪽 클릭) "내 이미지로 재킷 넣기"를 누르면 내 사진을 쓸 수 있어요. 이 브라우저에만 저장되고, 파일 백업에도 들어가요.</p>
     <label class="chk"><input type="checkbox" id="artOn">재킷 표시</label>
     <div class="act" style="margin:4px 0 0"><button class="pill b-ap" aria-pressed="true" id="artLoad">재킷 불러오기</button><button class="pill" id="artMiss">재킷 없는 곡 내보내기</button></div>
     <div id="missBox" hidden style="margin-top:8px">
@@ -470,7 +478,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <button id="detX" aria-label="닫기">×</button>
   <div class="detTop"><div id="detJ"></div><div><h3 id="detNm"></h3><p id="detMeta"></p></div></div>
   <div id="detRows"></div>
-  <div class="detAct"><button class="pill" id="detCalc">정확도 계산하기</button><a class="pill" id="detApple" target="_blank" rel="noopener" hidden>Apple Music에서 듣기</a></div>
+  <div class="detAct"><button class="pill" id="detCalc">정확도 계산하기</button><button class="pill" id="detMyArt">내 이미지로 재킷 넣기</button><button class="pill" id="detMyDel" hidden>내 재킷 이미지 지우기</button><input type="file" id="detMyF" accept="image/*" hidden><a class="pill" id="detApple" target="_blank" rel="noopener" hidden>Apple Music에서 듣기</a></div>
 </div></div>
 
 
@@ -674,7 +682,9 @@ const FL=id=>(st.feel||{})[id]||0;
 const ART_OK=!/claudeusercontent|frame\./.test(location.hostname)&&/^https?:$/.test(location.protocol);
 const AK=KEY+"-art";let art={};try{art=JSON.parse(localStorage.getItem(AK))||{}}catch(e){}
 let artOn=ART_OK;try{const v=localStorage.getItem(KEY+"-arton");if(v!==null)artOn=ART_OK&&v==="1"}catch(e){}
-const artU=s=>{const a=artOn&&art[s.n];return a&&/^https:\/\//.test(a.u||"")?a:null};
+const MYK=KEY+"-myart";let myArt={};try{myArt=JSON.parse(localStorage.getItem(MYK))||{}}catch(e){}
+const saveMyArt=()=>{try{localStorage.setItem(MYK,JSON.stringify(myArt));return true}catch(e){return false}};
+const artU=s=>{if(myArt[s.n])return{u:myArt[s.n],mine:1};const a=artOn&&art[s.n];return a&&/^https:\/\//.test(a.u||"")?a:null};
 const jk=s=>{const a=artU(s);return a?`<img class="jk" src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""};
 const ijk=s=>{const a=artU(s);return a?`<a class="ijk" href="${esc(/^https:\/\//.test(a.l||"")?a.l:"https://music.apple.com/")}" target="_blank" rel="noopener" title="Apple Music에서 보기"><img src="${esc(a.u)}" alt="${esc(s.n)} 재킷" loading="lazy" referrerpolicy="no-referrer"></a>`:""};
 /* 게임 곡 선택 "곡 레벨순" 순서 (EXPERT 레벨 → 같은 레벨 안 게임 순서). 목록에 없는 곡은 같은 레벨 맨 뒤 */
@@ -699,7 +709,7 @@ function render(){
     const head=sortBy==="feel"&&g.some(x=>FL(x.n+"|"+d))&&(i===0||F(g[i-1])!==F(s))?`<span class="fgl">${fl?"체감 "+FEEL[fl]:"미분류"}</span>`:"";
     const lab=`${esc(s.n)} ${["미기록","클리어","FC","AP"][v]}${fl?" 체감 "+FEEL[fl]:""}`;
     if(BV()==="tile"){const a=artU(s);
-      return head+`<button class="song tile s${v}" data-id="${esc(id)}" aria-label="${lab}" style="--bc:${BANDS[s.b][1]}"><span class="tj">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(s.n)}</span>`}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${isNew(s)?'<span class="nw">NEW</span>':""}${v?`<span class="tag">${TAG[v]}</span>`:""}</span><span class="tn">${esc(s.n)}${s.c?' <span class="cv">커버</span>':""}</span></button>`}
+      return head+`<button class="song tile s${v}" data-id="${esc(id)}" aria-label="${lab}" style="--bc:${BANDS[s.b][1]}"><span class="tj">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(s.n)}</span>`}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${isNew(s)?'<span class="nw">NEW</span>':""}${v?`<span class="tag">${TAG[v]}</span>`:""}</span><span class="tn">${esc(s.n)}</span>${s.c?'<span class="cv">커버</span>':""}</button>`}
     return head+`<button class="song s${v}" data-id="${esc(id)}" aria-label="${esc(s.n)} ${["미기록","클리어","FC","AP"][v]}${fl?" 체감 "+FEEL[fl]:""}"><span class="dot" style="background:${BANDS[s.b][1]}"></span>${jk(s)}${esc(s.n)}${isNew(s)?'<span class="nw">NEW</span>':""}${s.c?'<span class="cv">커버</span>':""}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${v?`<span class="tag">${TAG[v]}</span>`:""}</button>`}).join("")}</div></section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
   const opt=id=>{const e=$(id);return e.options[e.selectedIndex]?.text||""};
   $("fltSum").textContent=[band==="all"?"전체 밴드":BANDS[band][0],opt("kind"),opt("sort").replace(/ \(.*\)/,""),q?`"${q}"`:""].filter(Boolean).join(" · ");
@@ -728,7 +738,7 @@ let cascade=false;try{cascade=localStorage.getItem(KEY+"-cascade")==="1"}catch(e
 const LBL=["미기록","클리어","FC","AP"];
 function setRec(n,di,v){const id=n+"|"+di;if(v)st.rec[id]=v;else delete st.rec[id];
   if(cascade&&v>=2)for(let k=0;k<di;k++){const j=n+"|"+k;if((st.rec[j]||0)<v)st.rec[j]=v}}
-let tt;function toast(m){$("toastT").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4000)}
+let tt;function toast(m,noUndo){$("toastT").textContent=m;$("toastU").hidden=!!noUndo;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4000)}
 function undo(){if(!hist.length)return false;st=JSON.parse(hist.pop());save();render();iRender();fRender();if(!$("chartView").hidden){profile();charts()}return true}
 $("toastU").addEventListener("click",()=>{undo();$("toast").hidden=true});
 $("board").addEventListener("click",e=>{
@@ -742,7 +752,7 @@ let detN="";
 function openDet(n){detN=n;detRender();$("det").hidden=false;$("toast").hidden=true;$("detX").focus()}
 function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=true;return}
   const a=artU(s),bc=BANDS[s.b][1],nt=NOTES[s.n]||[];
-  $("detJ").innerHTML=a?`<img src="${esc(a.u.replace(/\/\d+x\d+bb\.jpg$/,"/400x400bb.jpg"))}" alt="" referrerpolicy="no-referrer">`:`<span style="background:linear-gradient(135deg,${bc},#14111b)">${esc(s.n)}</span>`;
+  $("detJ").innerHTML=a?`<img src="${esc(a.mine?a.u:a.u.replace(/\/\d+x\d+bb\.jpg$/,"/400x400bb.jpg"))}" alt="" referrerpolicy="no-referrer">`:`<span style="background:linear-gradient(135deg,${bc},#14111b)">${esc(s.n)}</span>`;
   $("detNm").textContent=s.n;
   const added=s.t?(typeof s.t==="number"?new Date(s.t).toISOString().slice(0,10):s.t)+" 추가":"출시 때부터";
   $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${esc(BANDS[s.b][0])} · ${s.c?"커버":"오리지널"} · ${added}${isNew(s)?' <span class="nw">NEW</span>':""}`;
@@ -750,12 +760,21 @@ function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=tr
     return `<div class="detRow${k===d?" cur":""}" style="--dc:${dc}"><div class="detH"><b>${dn}</b><span class="detLv">Lv ${s.L[k]}</span><span>${nt[k]?nt[k].toLocaleString()+" 노트":"노트 수 모름"}</span></div>
       <div class="detSeg" role="group" aria-label="${dn} 기록">${["미기록","C","FC","AP"].map((t,x)=>`<button data-k="${k}" data-v="${x}" class="sv${x}" aria-pressed="${x===v}">${t}</button>`).join("")}</div>
       <div class="detS"><span>최고 정확도 <b>${ac!=null?ac.toFixed(2)+"%":"—"}</b></span><span>체감 <b>${fl?FEEL[fl]:"—"}</b></span><span>R 점수 <b>${pt||"—"}</b></span></div></div>`}).join("");
-  $("detApple").hidden=!(a&&a.l);if(a&&a.l)$("detApple").href=a.l}
+  $("detApple").hidden=!(a&&a.l);if(a&&a.l)$("detApple").href=a.l;
+  $("detMyArt").textContent=myArt[s.n]?"내 재킷 이미지 바꾸기":"내 이미지로 재킷 넣기";$("detMyDel").hidden=!myArt[s.n]}
 $("detRows").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}
   const k=+b.dataset.k,v=+b.dataset.v,id=detN+"|"+k;if((st.rec[id]||0)===v)return;
   hist.push(JSON.stringify(st));setRec(detN,k,v);save();render();detRender();toast(`${detN} ${DIFFS[k][0]} → ${LBL[v]}`)});
 $("detCalc").addEventListener("click",()=>{cs.song=detN;cs.d=d;autoTot();$("det").hidden=true;location.hash="#calc";calc()});
 $("detX").addEventListener("click",()=>{$("det").hidden=true});
+$("detMyArt").addEventListener("click",()=>$("detMyF").click());
+$("detMyF").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f||!detN)return;const n=detN,img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const S=300,c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=S;
+    c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);
+    const prev=myArt[n];myArt[n]=c.toDataURL("image/jpeg",.85);if(!saveMyArt()){if(prev)myArt[n]=prev;else delete myArt[n];toast("저장 공간이 부족해서 넣지 못했어요");return}
+    render();iRender();fRender();detRender();toast(`${n} 재킷을 내 이미지로 바꿨어요 (이 브라우저에만 저장)`,1)};
+  img.onerror=()=>{URL.revokeObjectURL(u);toast("이 이미지는 열 수 없어요")};img.src=u});
+$("detMyDel").addEventListener("click",()=>{if(!detN||!myArt[detN])return;delete myArt[detN];saveMyArt();render();iRender();fRender();detRender();toast("내 재킷 이미지를 지웠어요",1)});
 $("det").addEventListener("click",e=>{if(e.target===$("det"))$("det").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("det").hidden)$("det").hidden=true});
 /* 서열표: 오른쪽 클릭 · 꾹 누르기로도 열림 */
@@ -820,14 +839,14 @@ function applyBackup(s){if(!s||typeof s!=="object"||!s.rec)throw 0;hist.push(JSO
   st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();refreshAll()}
 $("fileOut").addEventListener("click",async()=>{
   const t=new Date(),z=n=>String(n).padStart(2,"0"),name=`아워노트 기록 ${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}.json`;
-  const body=JSON.stringify({app:"ournotes-tier",format:1,exported:t.toISOString(),songs:BASE.length,data:st},null,1);
+  const body=JSON.stringify({app:"ournotes-tier",format:1,exported:t.toISOString(),songs:BASE.length,data:st,myArt},null,1);
   if(!dl){$("bMsg").textContent="이 화면에서는 파일 저장이 안 돼요. 아래 백업 코드를 써 주세요.";return}
   try{const r=await dl.save({filename:name,data:new Blob([body],{type:"application/json"})});
     $("bMsg").textContent=r&&r.status==="declined"?"저장을 취소했어요.":`"${name}" 파일로 저장했어요.`}
   catch(e){$("bMsg").textContent="파일을 저장하지 못했어요. 아래 백업 코드를 써 주세요."}});
 $("fileIn").addEventListener("click",()=>$("fileInp").click());
 $("fileInp").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{const j=JSON.parse(await f.text());applyBackup(j.app==="ournotes-tier"?j.data:j);$("bMsg").textContent=`"${f.name}"에서 기록을 불러왔어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`}
+  try{const j=JSON.parse(await f.text());applyBackup(j.app==="ournotes-tier"?j.data:j);if(j.myArt&&typeof j.myArt==="object"){myArt={...myArt,...j.myArt};saveMyArt();refreshAll()}$("bMsg").textContent=`"${f.name}"에서 기록을 불러왔어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`}
   catch(err){$("bMsg").textContent="이 파일은 아워노트 서열표 백업이 아니에요."}});
 let armed=false;$("reset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;e.target.textContent="전체 초기화"},3000);return}
   hist.push(JSON.stringify(st));st={rec:{},extra:[],acc:{},feel:{},profile:st.profile};save();render();armed=false;e.target.textContent="전체 초기화";$("bMsg").textContent="초기화했어요. 되돌리기로 복구할 수 있어요."});
