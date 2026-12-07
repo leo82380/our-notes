@@ -32,8 +32,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tab{gap:6px}.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:600px){
 .brand{display:none}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.tab{flex-direction:column;gap:3px;min-height:54px;padding:0 2px;border:0;background:transparent;font-size:11.5px;color:var(--mute)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;max-width:none;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{flex-direction:column;gap:3px;min-height:54px;padding:0 1px;border:0;background:transparent;font-size:11px;letter-spacing:-.02em;color:var(--mute)}
 .tab[aria-current=page]{background:transparent;color:var(--ink)}.tab[aria-current=page] svg{stroke:var(--pink)}
 body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .toast{bottom:calc(74px + env(safe-area-inset-bottom))!important}
@@ -54,7 +54,7 @@ body.viewing .tools{top:58px}
 @media(max-width:600px){body.viewing .tools{top:96px}}
 </style>
 <div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
-<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a></nav>
+<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a></nav>
 
 <style>
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:14px}
@@ -652,7 +652,78 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .ofsGuide ol,.ofsGuide ul{padding-left:20px;margin:6px 0}
 .ofsGuide a{color:var(--pink)}
 .ocrSt{font-size:13px;color:var(--mute);min-height:1.2em;margin:0}
+.gkF{display:grid;gap:8px;margin:12px 0}
+.gkF .row1{display:flex;flex-wrap:wrap;gap:6px}
+.gkF input,.gkF select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:15px;box-sizing:border-box}
+.gkF input{flex:1 1 180px;min-width:0}
+.gkT .pill{min-height:40px}
+.gkT .pill[data-t=J][aria-pressed=true]{background:var(--gJ);border-color:var(--gJ);color:#fff}
+.gkT .pill[data-t=C][aria-pressed=true]{background:var(--gC);border-color:var(--gC);color:#fff}
+.gkT .pill[data-t=L][aria-pressed=true]{background:var(--gL);border-color:var(--gL);color:#1d1600}
+:root{--gJ:#3a7bff;--gC:#e0367a;--gL:#e8b400}
+.gkSum{font-size:13px;color:var(--mute);margin:0 0 8px}
+.gkList{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+@media(min-width:760px){.gkList{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}.gkRow{align-content:start}}
+@media(min-width:601px){.nav .tab{padding:0 11px;font-size:14px}.nav{gap:5px}.brand{margin-right:6px}}
+.gkRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.gkN{display:flex;align-items:center;gap:7px;min-width:0;font-weight:700;font-size:15px}
+.gkN span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gkN .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.gkS{display:flex;gap:4px}
+.gkS button{width:40px;height:40px;border-radius:10px;border:0;font:900 15px/1 "M PLUS Rounded 1c",sans-serif;color:#fff;cursor:pointer;padding:0}
+.gkS button.J{background:var(--gJ)}.gkS button.C{background:var(--gC)}.gkS button.L{background:var(--gL);color:#1d1600}.gkS button.Q{background:var(--line);color:var(--mute)}
+.gkNote{grid-column:1/-1;font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.gkNote .warn{color:#c2410c;font-weight:700}.gkNote .mine{color:var(--pink);font-weight:700}
+.gkNote button{border:0;background:none;color:var(--pink);font-weight:700;font-size:12.5px;padding:4px 0;min-height:32px;cursor:pointer;text-decoration:underline}
+.gkHelp{font-size:14px;line-height:1.6}
+.gkHelp summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.gkHelp b.J{color:var(--gJ)}.gkHelp b.C{color:var(--gC)}.gkHelp b.L{color:#b38900}
+.scSec{margin-top:16px}.scSec h2{font-size:17px;margin:0 0 8px}
+.scList{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.scCard{border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line);display:grid;gap:6px;border-left:6px solid var(--bc,var(--line))}
+.scCard .tg{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800;color:var(--mute)}
+.scCard .tg i{font-style:normal;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--bc,var(--mute)) 16%,transparent);color:var(--ink)}
+.scCard b.t{font-size:16px;line-height:1.35}
+.scCard .tm{font-size:13px;color:var(--mute)}
+.scCard .cd{font:900 22px/1.2 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums}
+.scCard .cd small{font:700 13px/1 "Noto Sans KR",sans-serif;color:var(--mute);margin-left:4px}
+.scCard .cd.soon{color:#e5364b}
+.scBar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.scBar i{display:block;height:100%;background:var(--bc,var(--pink))}
+.scCard .nt{font-size:13px;line-height:1.5;margin:0}
+.scPast{font-size:14px}.scPast summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.scPast ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}.scPast li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.scPast li span{color:var(--mute);white-space:nowrap;font-size:13px}
+.scEmpty{color:var(--mute);font-size:14px;margin:0}
+details.ofsCard:not([open]){padding-block:4px}
+.scCard{align-content:start}
 </style>
+<div id="gekView" class="band" hidden>
+  <h1>격주 구간</h1>
+  <p class="sub">격주(撃奏)에서 곡마다 어떤 구간이 나오는지 모아 봤어요. 칸을 누르면 내 게임에서 본 대로 고칠 수 있어요.</p>
+  <div class="gkF">
+    <div class="row1"><input id="gkQ" type="search" placeholder="곡 이름 검색" aria-label="곡 이름 검색"><select id="gkB" aria-label="밴드"></select></div>
+    <div class="row1 gkT" id="gkT" role="group" aria-label="구간 종류"><button class="pill" data-t="" aria-pressed="true">전체</button><button class="pill" data-t="J" aria-pressed="false">JUST 포함</button><button class="pill" data-t="C" aria-pressed="false">COMBO 포함</button><button class="pill" data-t="L" aria-pressed="false">LUCK 포함</button><button class="pill" data-t="mix" aria-pressed="false">한 개씩</button><button class="pill" data-t="warn" aria-pressed="false">자료 엇갈림</button></div>
+  </div>
+  <p class="gkSum" id="gkSum"></p>
+  <ul class="gkList" id="gkList"></ul>
+  <details class="ofsCard gkHelp" style="margin-top:14px">
+    <summary>구간 종류 · 자료 출처</summary>
+    <ul>
+      <li><b class="J">J · JUST</b>: 구간 안에서 JUST(정확도)를 겨뤄요.</li>
+      <li><b class="C">C · COMBO</b>: 구간 안 최대 콤보를 겨뤄요.</li>
+      <li><b class="L">L · LUCK</b>: 노트를 칠수록 추첨 게이지가 차요.</li>
+      <li>칸 순서는 곡 앞부분부터 1·2·3구간이에요. <b>?</b> 칸은 종류는 알지만 순서를 모르는 곳이에요.</li>
+      <li>두 자료가 서로 다른 곡은 <b>자료 엇갈림</b>으로 표시했어요. 곡 선택 화면에서 확인하고 칸을 눌러 고쳐 두면 이 브라우저에 저장돼요.</li>
+    </ul>
+    <p style="margin:6px 0 0">자료: <a href="https://bdon-spica.com/" target="_blank" rel="noopener" style="color:var(--pink)">SPICA</a> 곡 정보, gamerch 위키의 곡별 구간 순서</p>
+  </details>
+</div>
+<div id="schedView" class="band" hidden>
+  <h1>이벤트 일정</h1>
+  <p class="sub" id="scSub"></p>
+  <section class="scSec"><h2>진행 중</h2><div class="scList" id="scNow"></div></section>
+  <section class="scSec"><h2>예정</h2><div class="scList" id="scNext"></div></section>
+  <details class="ofsCard scPast scSec"><summary>지난 일정</summary><ul id="scPast"></ul></details>
+</div>
 <div id="ofsView" class="band" hidden>
   <h1>판정 보정</h1>
   <p class="sub">결과 화면의 FAST · SLOW 개수로 노트 타이밍 · 채보 위치를 얼마나 바꾸면 좋을지 추천해 줘요. 게임 설정에서 FAST/SLOW 표시를 켜고 플레이한 결과를 쓰세요.</p>
@@ -1647,13 +1718,81 @@ $("oDrop").addEventListener("dragover",e=>{e.preventDefault();$("oDrop").classLi
 $("oDrop").addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))ocrRun(f)});
 addEventListener("paste",e=>{if($("ofsView").hidden)return;const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();ocrRun(it.getAsFile())}});
 
+/* ---- 격주 구간 ---- */
+const GEK={"焚音打":"JJJ","往欄印":"LLL","Mas?uerade Rhapsody Re?uest":"JJJ","Odd Dice":"CCC","KiLLKiSS":"JJJ","起死開戦":"LCJ","everscape":"CCC","これはぼくたちの生存のあらすじ":"3","Keep on Riddim":"CCC","新人類は仮想世界の夢を見るか？":"JJJ","Ave Mujica":"CCC","壱雫空":"JJJ","The Whole Blue World":"3","碧天伴走":"LLL","限界現実サバイブ天使":"LLL","迷路日々":{"s":"LLL","g":"LJC"},"ホーミー・タイッ！！":"CJL","証命讃歌":{"s":"3","g":"LCL"},"空に歌えば":"3","六兆年と一夜物語":"LLL","真夜中遊園地":"CCC","カーネーションの咲く日に":"3","ピースフル・ピーシーズ！":"LLL","超惑星Xへの旅":"JJJ","黒のバースデイ":"CLJ","ノンブレス・オブリージュ":"LLL","Symbol I : △":"JJJ","†animaるパーティ†開催中†":"LLL","ロウワー":"3","夢現妄想世界":"JJJ","詩超絆":{"s":"LLL","g":"CLJ"},"夢我夢中":"JJJ","Ether":"3","エンプティパペット":{"s":"JJJ","g":"CCC"},"堕天":"LLL","神の名を":"CCC","ドラマツルギー":"LLL","八芒星ダンス":{"s":"JJJ","g":"LLL"},"ないものねだり":"LCJ","Symbol II : 🜁":"CCC","名無声":"LLL","暗黒天国":"JJJ","迷星叫":"CCC","青春コンプレックス":"JJJ","回層浮":"CCC","in my words":"3","コハク":"CCC","過去を喰らう":"CCC","Choir 'S' Choir":"LLL","TearJerker":"LLL","天球(そら)のMúsica":"CCC","影色舞":"JJJ","音一会":"JJJ","鳴らす":"LLL","Stellar Stellar":"CCC","Abracadabra":"LLL","ふたつの月 ~Deep Into The Forest~":"LLL","聿日箋秋":"CCC","ファタール":"CCC","アイライク・ユアライク":"LLL","怪物":"CCC","KEEP ON":"CCC","UNDEAD":"3","砂寸奏":{"s":"CCC","g":"LLL"},"端程山":{"s":"CCC","g":"JCL"},"ちゅ、多様性。":"3","Face The Next":"CCC","unravel":"CCC","ホワイトノイズ":"3","愛は衝動":"CCC","KINGS":"JJJ","Symbol IV : 🜃":"LLL","ビッグマウス":{"s":"JJJ","g":"JLL"},"顔":"JJJ","微笑みの爆弾":"JJJ","世点彩":"3","ジャイアント・キラー・チューン":"CCC","オリオンをなぞる":"JJJ","歩拾道":"JJJ","潜在表明":"JJJ","Mela!":"LLL","サムライハート(Some Like It Hot!!)":"CCC","チューニング":"LLL","唱":"JJJ","残酷な天使のテーゼ":"CCC","無路矢":"JJJ","革命道中":"JJJ","ハレ晴レユカイ":"JJJ","Crucifix X":"CCC","Imprisoned XII":"LCJ","Pretender":"JJJ","うちゅうのふしぎ":"JJJ","春日影":"3","イケナイ太陽":"LLL","シャルル":"CCC","青のすみか":"JJJ","Symbol III : ▽":"JJJ","碧い瞳の中に":"LLL","春日影(MyGO!!!!! ver.)":"LLL"};
+const GTN={J:"JUST",C:"COMBO",L:"LUCK"};
+let gkT="",myGek={};try{myGek=JSON.parse(localStorage.getItem(KEY+"-gek"))||{}}catch(e){}
+const gkSave=()=>{try{localStorage.setItem(KEY+"-gek",JSON.stringify(myGek))}catch(e){}};
+function gkInfo(n){const m=myGek[n],g=GEK[n];
+  if(m)return{s:m,mine:1,g};
+  if(g==null)return{s:"???",none:1};
+  if(typeof g==="object")return{s:g.g,warn:g};
+  if(g==="3")return{s:"???",mix:1};
+  return{s:g}}
+{const b=$("gkB");b.innerHTML='<option value="all">모든 밴드</option>'+Object.entries(BANDS).map(([k,[nm]])=>`<option value="${k}">${esc(nm)}</option>`).join("")}
+function gkRender(){const q=$("gkQ").value.trim().toLowerCase(),bd=$("gkB").value;
+  const rows=all().filter(s=>(bd==="all"||s.b===bd)&&(!q||s.n.toLowerCase().includes(q))).map(s=>({s,i:gkInfo(s.n)})).filter(({i})=>{
+    if(!gkT)return true;if(gkT==="warn")return !!i.warn;
+    if(gkT==="mix")return i.mix||new Set(i.s).size===3;
+    return i.s.includes(gkT)||(i.mix&&!i.mine)});
+  $("gkSum").textContent=`${rows.length}곡`;
+  $("gkList").innerHTML=rows.length?rows.map(({s,i})=>{const nm=esc(s.n);
+    const cells=[...i.s].map((c,k)=>`<button class="${c==="?"?"Q":c}" data-n="${nm}" data-k="${k}" aria-label="${nm} ${k+1}구간: ${GTN[c]||"모름"}. 눌러서 바꾸기">${c==="?"?"?":c}</button>`).join("");
+    const notes=[];
+    if(i.mix)notes.push("JUST · COMBO · LUCK 한 개씩, 순서 모름");
+    if(i.none)notes.push("구간 자료 없음");
+    if(i.warn){const sp=i.warn.s==="3"?"한 개씩":GTN[i.warn.s[0]]+" 3개";notes.push(`<span class="warn">자료 엇갈림</span> 다른 자료: ${sp}`)}
+    if(i.mine)notes.push(`<span class="mine">내가 고침</span><button data-reset="${nm}">원래대로</button>`);
+    return `<li class="gkRow"><span class="gkN"><span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${nm}</span></span><span class="gkS">${cells}</span>${notes.length?`<span class="gkNote">${notes.join("")}</span>`:""}</li>`}).join(""):'<li class="scEmpty">조건에 맞는 곡이 없어요.</li>'}
+$("gkQ").addEventListener("input",gkRender);$("gkB").addEventListener("change",gkRender);
+$("gkT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gkT=b.dataset.t;for(const x of $("gkT").children)x.setAttribute("aria-pressed",x===b);gkRender()});
+$("gkList").addEventListener("click",e=>{const r=e.target.closest("[data-reset]");if(r){delete myGek[r.dataset.reset];gkSave();gkRender();toast("원래 자료로 돌렸어요",1);return}
+  const b=e.target.closest(".gkS button");if(!b)return;const n=b.dataset.n,k=+b.dataset.k,cur=[...gkInfo(n).s],nx={"?":"J",J:"C",C:"L",L:"J"};
+  cur[k]=nx[cur[k]];myGek[n]=cur.join("");gkSave();gkRender();
+  const nb=$("gkList").querySelector(`.gkS button[data-k="${k}"][data-n="${CSS.escape(n)}"]`);nb&&nb.focus()});
+
+/* ---- 이벤트 일정 (시각은 한국·일본 시간 +09:00) ---- */
+const SCHED_UPDATED="2026-12-07";
+const SCHED=[
+ {k:"event",b:"etc",n:"アイの奔流 AtoZ",s:"2026-09-30T18:00",e:"2026-10-08T20:59"},
+ {k:"event",b:"etc",n:"お願い、サイドスロー",s:"2026-10-09T15:00",e:"2026-10-17T14:59"},
+ {k:"event",b:"etc",n:"Shake Your 魂, Baby!!",s:"2026-10-18T15:00",e:"2026-10-26T14:59"},
+ {k:"event",b:"etc",n:"A day〜#HalloweenSnap〜",s:"2026-10-28T12:00",e:"2026-11-07T14:59"},
+ {k:"event",b:"etc",n:"移ろう月のサルタティオ",s:"2026-11-08T15:00",e:"2026-11-17T14:59"},
+ {k:"event",b:"etc",n:"きみはまるくん",s:"2026-11-18T15:00",e:"2026-11-27T14:59"},
+ {k:"gacha",b:"etc",n:"よい子のための新時代トレーニング",s:"2026-11-18T15:00",e:"2026-11-29T14:59"},
+ {k:"event",b:"mill",n:"光、ゆびのすきまから。",s:"2026-11-29T15:00",e:"2026-12-08T14:59",note:"챌린지 라이브 · 보상 SR 浜崎まほろ, SR 스냅 凪&まほろ · 反照は背理 플레이 가능",song:"反照は背理"},
+ {k:"gacha",b:"etc",n:"誰が為のサクリファイス",s:"2026-11-30T15:00",e:"2026-12-29T14:59",note:"SSR 和泉朋花 · 汐見蛍"},
+];
+const scT=x=>new Date(x+":00+09:00").getTime();
+const scFmt=t=>{const d=new Date(t+9*3600e3);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`};
+const scLeft=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;return d?`${d}일 ${hh}시간`:hh?`${hh}시간 ${mm}분`:`${mm}분`};
+const SCK={event:"이벤트",gacha:"가챠"};
+function scCard(x,now){const s=scT(x.s),e=scT(x.e),on=now>=s,bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad";
+  const left=on?e-now:s-now,pc=on?Math.min(100,(now-s)/(e-s)*100):0,soon=on&&left<864e5;
+  const song=x.song&&all().some(t=>t.n===x.song)?`<button class="pill" data-det="${esc(x.song)}" style="justify-self:start;min-height:40px">${esc(x.song)} 기록 보기</button>`:"";
+  return `<article class="scCard" style="--bc:${bc}"><span class="tg"><i>${SCK[x.k]||x.k}</i>${x.b!=="etc"?esc(BANDS[x.b][0]):""}</span><b class="t">${esc(x.n)}</b>
+  <span class="tm">${scFmt(s)} ~ ${scFmt(e)}</span>
+  <span class="cd${soon?" soon":""}">${scLeft(left)}<small>${on?"남음":"뒤 시작"}</small></span>
+  ${on?`<span class="scBar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span>`:""}
+  ${x.note?`<p class="nt">${esc(x.note)}</p>`:""}${song}</article>`}
+function scRender(){const now=Date.now(),L=SCHED.slice().sort((a,b)=>scT(a.e)-scT(b.e));
+  const cur=L.filter(x=>scT(x.s)<=now&&now<=scT(x.e)),nx=L.filter(x=>scT(x.s)>now).sort((a,b)=>scT(a.s)-scT(b.s)),past=L.filter(x=>scT(x.e)<now).reverse();
+  $("scSub").textContent=`시각은 한국 시간이에요(일본과 같아요). 일정 자료는 ${SCHED_UPDATED.slice(5).replace("-","/")} 기준이라, 새 공지는 바로 반영되지 않을 수 있어요.`;
+  $("scNow").innerHTML=cur.length?cur.map(x=>scCard(x,now)).join(""):'<p class="scEmpty">지금 진행 중인 일정이 없어요.</p>';
+  $("scNext").innerHTML=nx.length?nx.map(x=>scCard(x,now)).join(""):'<p class="scEmpty">아직 공지된 다음 일정이 없어요. 이벤트는 보통 끝난 다음 날 15:00 전후로 시작해요.</p>';
+  $("scPast").innerHTML=past.map(x=>`<li><b>${SCK[x.k]} · ${esc(x.n)}</b><span>${scFmt(scT(x.s))} ~ ${scFmt(scT(x.e))}</span></li>`).join("")}
+let scTimer=0;
+$("schedView").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(b)openDet(b.dataset.det)});
+
 /* ---- 화면 전환 ---- */
-function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs"].includes(h)?h:"tier";
+function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched"].includes(h)?h:"tier";
   $("ofsView").hidden=v!=="ofs";
+  $("gekView").hidden=v!=="gek";$("schedView").hidden=v!=="sched";clearInterval(scTimer);if(v==="gek")gkRender();if(v==="sched"){scRender();scTimer=setInterval(scRender,3e4)}
   $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
   $("calcView").hidden=v!=="calc";$("chartView").hidden=v!=="chart";$("tierView").hidden=v!=="tier";$("inputView").hidden=v!=="input";$("sheet").hidden=true;
   if(v==="input")iRender();
-  for(const[t,k]of[["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"],["tOfs","ofs"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
+  for(const[t,k]of[["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"],["tOfs","ofs"],["tGek","gek"],["tSched","sched"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
   if(v==="chart"){profile();charts()}if(v==="tier")render();if(v==="feel")fRender();lvjShow()}
 window.addEventListener("hashchange",()=>{tryShareHash();route()});tryShareHash();route();
 }
