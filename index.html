@@ -663,11 +663,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </section>
     <section class="ofsCard" aria-labelledby="ofsH2">
       <h2 id="ofsH2">② 결과 화면</h2>
-      <label class="ofsDrop" id="oDrop" tabindex="0"><span id="oDropT">결과 화면 스크린샷을 올리면<br>FAST · SLOW 숫자를 읽어 와요</span><input type="file" id="oFile" accept="image/*" hidden></label>
+      <label class="ofsDrop" id="oDrop" tabindex="0"><span id="oDropT">결과 화면 스크린샷을 올리면<br>PERFECT~BAD의 FAST · SLOW 숫자를 읽어서 합쳐요</span><input type="file" id="oFile" accept="image/*" hidden></label>
       <p class="ocrSt" id="oOcr" aria-live="polite"></p>
       <div class="ofsF ofsF2">
-        <label class="fast">FAST (빨리 침)<input id="oF" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-        <label class="slow">SLOW (늦게 침)<input id="oS" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+        <label class="fast">FAST 합계 (빨리 침)<input id="oF" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+        <label class="slow">SLOW 합계 (늦게 침)<input id="oS" type="number" min="0" inputmode="numeric" placeholder="0"></label>
       </div>
       <div><p class="sub" style="margin:0 0 6px">플레이할 때 게임 소리는?</p>
         <div class="ofsSeg" id="oSnd" role="group" aria-label="게임 소리"><button data-v="off" aria-pressed="true">껐음 (눈으로 침)</button><button data-v="on" aria-pressed="false">켰음 (소리 듣고 침)</button></div></div>
@@ -1593,22 +1593,44 @@ const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{if(window.Tesseract)retur
 function ocrPrep(img){const W=Math.min(2000,Math.max(1200,img.width)),H=Math.round(img.height*W/img.width),c=document.createElement("canvas");c.width=W;c.height=H;
   const x=c.getContext("2d");x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data;
   for(let i=0;i<p.length;i+=4){const l=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=l>150?0:255;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);return c}
-function ocrParse(text){const T=text.toUpperCase().replace(/[|]/g," ").replace(/O(?=\d)|(?<=\d)O/g,"0");
-  const grab=re=>{const m=T.match(re);return m?+m[1]:null};
-  let f=grab(/(?:FAST|EARLY)[^0-9\n]{0,12}(\d{1,4})/),s=grab(/(?:SLOW|LATE)[^0-9\n]{0,12}(\d{1,4})/);
-  if(f==null)f=grab(/(\d{1,4})[^0-9\n]{0,6}(?:FAST|EARLY)/);if(s==null)s=grab(/(\d{1,4})[^0-9\n]{0,6}(?:SLOW|LATE)/);return{f,s}}
+/* 아워노트 결과 화면: "FAST SLOW" 머리줄 아래 PERFECT·GREAT·GOOD·BAD·MISS 줄마다 [FAST 수, SLOW 수]. MISS 줄은 COMBO 숫자와 붙어 읽혀서 뺌 */
+const JN=["PERFECT","GREAT","GOOD","BAD"];
+function ocrParse(text){const L=text.split(/\n/).map(x=>x.trim()).filter(Boolean),U=L.map(x=>x.toUpperCase());
+  const nums=line=>(line.match(/(?<![A-Za-z])[\dOoD]{1,4}(?![A-Za-z])/g)||[]).map(t=>+t.replace(/[OoD]/g,"0")).filter(n=>!isNaN(n));
+  let h=U.findIndex(x=>/FAST/.test(x)&&/SLOW/.test(x));if(h<0)h=U.findIndex(x=>/PERFECT/.test(x))-1;
+  if(h<-1)return{f:null,s:null,rows:[]};
+  const rows=[];for(let i=h+1;i<L.length&&rows.length<4;i++){const n=nums(L[i]);if(n.length>=2)rows.push([n[0],n[1]]);else if(n.length===1&&rows.length)rows.push([n[0],0])}
+  if(!rows.length)return{f:null,s:null,rows:[]};
+  return{f:rows.reduce((a,r)=>a+r[0],0),s:rows.reduce((a,r)=>a+r[1],0),rows}}
+function ocrSong(text){const N=t=>t.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,"");const T=N(text);
+  return all().filter(x=>N(x.n).length>=4&&T.includes(N(x.n))).sort((a,b)=>N(b.n).length-N(a.n).length)[0]?.n||""}
 async function ocrRun(file){
   const u=URL.createObjectURL(file),img=new Image();$("oDrop").classList.add("on");$("oDropT").innerHTML=`<img src="${u}" alt="올린 결과 화면">`;
   await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u}).catch(()=>{});
   $("oOcr").textContent="글자 인식 준비 중… (처음 한 번은 몇 초 걸려요)";
   try{await loadTess()}catch(e){$("oOcr").textContent="이 화면에서는 이미지 글자 인식을 쓸 수 없어요. FAST · SLOW 숫자를 직접 넣어 주세요.";return}
-  try{$("oOcr").textContent="숫자를 읽는 중…";
-    const{data}=await Tesseract.recognize(ocrPrep(img),"eng");let{f,s}=ocrParse(data.text||"");
-    if(f==null||s==null){const r2_=await Tesseract.recognize(img,"eng");const p2=ocrParse(r2_.data.text||"");f=f??p2.f;s=s??p2.s}
+  let wk=null;
+  try{$("oOcr").textContent="숫자를 읽는 중…";wk=await Tesseract.createWorker("eng");
+    const cv=ocrPrep(img),{data}=await wk.recognize(cv);let txt=data.text||"";
+    const words=[];(data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>words.push({t:(w.text||"").toUpperCase(),x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:w.bbox.y1-w.bbox.y0})))));
+    const find=re=>words.find(w=>re.test(w.t));
+    const fw=find(/FAST/),sw=find(/SLOW/),lab=[find(/PERF|ERFEC/),find(/GREA|REAT/),find(/^G..D$|GOO|OOD/),find(/^BAD|BAD$/)];
+    let rows=null;
+    if(fw&&sw&&lab[0]&&sw.x>fw.x){
+      const cw=sw.x-fw.x,mid=(fw.x+sw.x)/2,rh=lab[1]?lab[1].y-lab[0].y:lab[0].h*1.6;
+      if(rh>0){await wk.setParameters({tessedit_char_whitelist:"0123456789",tessedit_pageseg_mode:"7"});rows=[];
+        const cell=async(x0,x1,cy)=>{const r=await wk.recognize(cv,{rectangle:{left:Math.max(0,Math.round(x0)),top:Math.max(0,Math.round(cy-rh*.45)),width:Math.round(x1-x0),height:Math.round(rh*.9)}});const n=parseInt((r.data.text||"").replace(/\D/g,""),10);return isNaN(n)?0:n};
+        for(let i=0;i<4;i++){const cy=lab[i]&&Math.abs(lab[i].y-(lab[0].y+i*rh))<rh*.5?lab[i].y:lab[0].y+i*rh;
+          rows.push([await cell(fw.x-cw*.62,mid,cy),await cell(mid,sw.x+cw*.55,cy)])}}}
+    if(!rows||!rows.length){let p=ocrParse(txt);if(p.f==null){const r2_=await wk.recognize(img);txt+="\n"+(r2_.data.text||"");p=ocrParse(r2_.data.text||"")}rows=p.rows}
+    const f=rows.length?rows.reduce((a,r)=>a+r[0],0):null,s=rows.length?rows.reduce((a,r)=>a+r[1],0):null;
     if(f!=null)$("oF").value=f;if(s!=null)$("oS").value=s;
-    $("oOcr").textContent=f!=null&&s!=null?`FAST ${f} · SLOW ${s}로 읽었어요. 화면과 다르면 고쳐 주세요.`:f!=null||s!=null?"일부만 읽었어요. 빈 칸은 직접 넣어 주세요.":"FAST · SLOW 글자를 찾지 못했어요. 숫자를 직접 넣어 주세요.";
+    const sn=ocrSong(txt);if(sn&&!$("oSong").value)$("oSong").value=sn;
+    const det=rows.length?" ("+rows.map((r,i)=>`${JN[i]} ${r[0]}/${r[1]}`).join(", ")+")":"";
+    $("oOcr").textContent=f!=null?`FAST ${f} · SLOW ${s}로 읽었어요${det}${sn?` · 곡: ${sn}`:""}. 화면과 다르면 고쳐 주세요.`:"FAST · SLOW 칸을 찾지 못했어요. 숫자를 직접 넣어 주세요.";
     ofsRec()}
-  catch(e){$("oOcr").textContent="이미지를 읽지 못했어요. 숫자를 직접 넣어 주세요."}}
+  catch(e){$("oOcr").textContent="이미지를 읽지 못했어요. 숫자를 직접 넣어 주세요."}
+  finally{try{await wk?.terminate()}catch(e){}}}
 $("oFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)ocrRun(f)});
 $("oDrop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("oFile").click()}});
 $("oDrop").addEventListener("dragover",e=>{e.preventDefault();$("oDrop").classList.add("on")});
