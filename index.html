@@ -383,6 +383,11 @@ html{overflow-x:hidden}.box{overflow:hidden}
 .fs{display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 10px 4px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font:500 13px/1.25 "M PLUS Rounded 1c","Noto Sans KR",sans-serif;text-align:left;max-width:100%}
 .fs .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-left:4px}
 .fs img{flex:none;width:28px;height:28px;border-radius:6px;object-fit:cover}
+.fs{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.fs.dragSrc{opacity:.35}
+.fGhost{position:fixed;left:0;top:0;z-index:40;pointer-events:none;margin:0;box-shadow:0 12px 30px rgba(0,0,0,.45);transform-origin:center;opacity:.95;cursor:grabbing}
+.lane.dropOn{outline:3px solid var(--lc);outline-offset:-3px;background:color-mix(in srgb,var(--lc) 10%,transparent)}
+body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .fs[aria-pressed=true]{border-color:#8a5cf6;box-shadow:0 0 0 3px color-mix(in srgb,#8a5cf6 35%,transparent)}
 .fPick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;width:min(560px,calc(100% - 16px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;gap:8px}
 .fPick[hidden]{display:none}
@@ -397,7 +402,7 @@ html{overflow-x:hidden}.box{overflow:hidden}
 </style>
 <div id="feelView" class="band" hidden>
   <h1>체감 서열</h1>
-  <p class="sub hsub">같은 레벨 안에서 어렵게 느낀 곡은 상, 쉬운 곡은 하로 나눠요. 곡을 누르고 아래에서 상 · 중 · 하를 고르면 그 칸으로 옮겨져요. 다 나누면 이미지로 저장해서 공유할 수 있어요.</p>
+  <p class="sub hsub">같은 레벨 안에서 어렵게 느낀 곡은 상, 쉬운 곡은 하로 나눠요. 곡을 끌어서 상 · 중 · 하 칸에 놓으세요(폰은 꾹 누른 뒤 끌기). 눌러서 아래에서 골라도 돼요. 다 나누면 이미지로 저장해서 공유할 수 있어요.</p>
   <div class="fTools">
     <div class="diffs" id="fDiffs" role="group" aria-label="난이도"></div>
     <div class="fOpt">
@@ -1239,9 +1244,8 @@ function fRender(){
   $("fBoard").innerHTML=lvs.length?lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
     const done=g.filter(s=>FL(s.n+"|"+d)).length;
     return `<section class="fRow"><div class="fHead"><b>${l}</b><small>${done}/${g.length}곡 분류</small></div>${FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);
-      if(!f&&!gs.length)return"";
       return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"미분류"}</span><div>${gs.length?gs.map(s=>{const id=s.n+"|"+d,a=artU(s);
-        return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(s.n)}</button>`}).join(""):`<span class="none">없음</span>`}</div></div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+        return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(s.n)}</button>`}).join(""):`<span class="none">없음</span>`}</div></div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
 }
 function fPickShow(){const id=fSel;if(!id){$("fPick").hidden=true;return}
   const n=id.slice(0,id.lastIndexOf("|")),cur=FL(id);
@@ -1250,8 +1254,31 @@ function fPickShow(){const id=fSel;if(!id){$("fPick").hidden=true;return}
   $("fPick").hidden=false;$("toast").hidden=true;
   const ch=$("fBoard").querySelector('.fs[aria-pressed="true"]'),pk=$("fPick").getBoundingClientRect();
   if(ch){const r=ch.getBoundingClientRect();if(r.bottom>pk.top-8)scrollBy({top:r.bottom-pk.top+16,behavior:"smooth"})}}
-$("fBoard").addEventListener("click",e=>{const b=e.target.closest(".fs");if(!b)return;fSel=fSel===b.dataset.id?"":b.dataset.id;fRender();fPickShow()});
-$("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!fSel)return;const f=+b.dataset.f,id=fSel;
+/* 드래그 앤 드롭: 마우스는 6px 움직이면 시작, 터치는 0.3초 꾹 누르면 시작(그냥 스와이프는 스크롤) */
+let fd=null,fdJust=false;
+function fdStart(chip,x,y){const r=chip.getBoundingClientRect(),g=chip.cloneNode(true);g.classList.add("fGhost");g.style.width=r.width+"px";
+  document.body.appendChild(g);chip.classList.add("dragSrc");document.body.classList.add("fDragging");$("fPick").hidden=true;fSel="";
+  Object.assign(fd,{on:true,g,dx:x-r.left,dy:y-r.top,row:chip.closest(".fRow"),lane:null});fdMove(x,y);try{navigator.vibrate?.(15)}catch(e){}fdScroll()}
+function fdMove(x,y){if(!fd?.on)return;fd.x=x;fd.y=y;fd.g.style.transform=`translate(${x-fd.dx}px,${y-fd.dy}px) scale(1.06)`;
+  const el=document.elementFromPoint(x,y),ln=el&&el.closest(".lane");const t=ln&&fd.row.contains(ln)?ln:null;
+  if(t!==fd.lane){fd.lane?.classList.remove("dropOn");t?.classList.add("dropOn");fd.lane=t}}
+function fdScroll(){if(!fd?.on)return;const y=fd.y,h=innerHeight,e=70;const v=y<e?-(e-y)/3:y>h-e-60?(y-(h-e-60))/3:0;if(v){scrollBy(0,v);fdMove(fd.x,fd.y)}requestAnimationFrame(fdScroll)}
+function fdEnd(drop){if(!fd)return;clearTimeout(fd.t);if(fd.on){const id=fd.id,ln=fd.lane;fd.g.remove();document.body.classList.remove("fDragging");
+    document.querySelector(".fs.dragSrc")?.classList.remove("dragSrc");fd.lane?.classList.remove("dropOn");fdJust=true;setTimeout(()=>fdJust=false,50);
+    if(drop&&ln&&view)toast("공유 받은 기록은 볼 수만 있어요");else if(drop&&ln){const f=+ln.dataset.f;if(FL(id)!==f){hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save();toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)}fRender()}}
+  fd=null}
+$("fBoard").addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;const c=e.target.closest(".fs");if(!c)return;fd={id:c.dataset.id,chip:c,sx:e.clientX,sy:e.clientY,on:false}});
+addEventListener("pointermove",e=>{if(!fd||e.pointerType!=="mouse")return;if(!fd.on&&Math.hypot(e.clientX-fd.sx,e.clientY-fd.sy)>6)fdStart(fd.chip,e.clientX,e.clientY);else fdMove(e.clientX,e.clientY)});
+addEventListener("pointerup",e=>{if(fd&&e.pointerType==="mouse")fdEnd(true)});
+$("fBoard").addEventListener("touchstart",e=>{const c=e.target.closest(".fs");if(!c||e.touches.length>1)return;const t=e.touches[0];
+  fd={id:c.dataset.id,chip:c,sx:t.clientX,sy:t.clientY,x:t.clientX,y:t.clientY,on:false};fd.t=setTimeout(()=>{if(fd&&!fd.on)fdStart(c,fd.x,fd.y)},300)},{passive:true});
+$("fBoard").addEventListener("touchmove",e=>{if(!fd)return;const t=e.touches[0];fd.x=t.clientX;fd.y=t.clientY;
+  if(fd.on){e.preventDefault();fdMove(t.clientX,t.clientY)}else if(Math.hypot(t.clientX-fd.sx,t.clientY-fd.sy)>10){clearTimeout(fd.t);fd=null}},{passive:false});
+$("fBoard").addEventListener("touchend",e=>{if(fd?.on){e.preventDefault();fdEnd(true)}else if(fd){clearTimeout(fd.t);fd=null}});
+$("fBoard").addEventListener("touchcancel",()=>fdEnd(false));
+$("fBoard").addEventListener("contextmenu",e=>{if(e.target.closest(".fs"))e.preventDefault()});
+$("fBoard").addEventListener("click",e=>{if(fdJust)return;const b=e.target.closest(".fs");if(!b)return;fSel=fSel===b.dataset.id?"":b.dataset.id;fRender();fPickShow()});
+$("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!fSel)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}const f=+b.dataset.f,id=fSel;
   if(FL(id)!==f){hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}
   fSel="";fRender();$("fPick").hidden=true;toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)});
 $("fPickX").addEventListener("click",()=>{fSel="";fRender();$("fPick").hidden=true});
