@@ -1982,7 +1982,7 @@ $("gkList").addEventListener("click",e=>{const r=e.target.closest("[data-reset]"
   const nb=$("gkList").querySelector(`.gkS button[data-k="${k}"][data-n="${CSS.escape(n)}"]`);nb&&nb.focus()});
 
 /* ---- 이벤트 일정 (시각은 한국·일본 시간 +09:00) ---- */
-const SCHED_UPDATED="2026-12-07";
+const SCHED_UPDATED="2026-12-08";
 const SCHED=[
  {k:"event",b:"etc",n:"アイの奔流 AtoZ",s:"2026-09-30T18:00",e:"2026-10-08T20:59"},
  {k:"event",b:"etc",n:"お願い、サイドスロー",s:"2026-10-09T15:00",e:"2026-10-17T14:59"},
@@ -1993,25 +1993,27 @@ const SCHED=[
  {k:"gacha",b:"etc",n:"よい子のための新時代トレーニング",s:"2026-11-18T15:00",e:"2026-11-29T14:59"},
  {k:"event",b:"mill",n:"光、ゆびのすきまから。",s:"2026-11-29T15:00",e:"2026-12-08T14:59",note:"챌린지 라이브 · 보상 SR 浜崎まほろ, SR 스냅 凪&まほろ · 反照は背理 플레이 가능",song:"反照は背理"},
  {k:"gacha",b:"etc",n:"誰が為のサクリファイス",s:"2026-11-30T15:00",e:"2026-12-29T14:59",note:"SSR 和泉朋花 · 汐見蛍"},
+ {k:"gacha",b:"mygo",n:"ルミエール・ド・ノエルガチャ",s:"2026-12-09T15:00",e:null,note:"기간 한정 SSR 千早愛音 · SSR 長崎そよ / 기간 한정 SSR 스냅 高松燈 · MyGO!!!!! · 종료 일시는 공지에서 확인 중이에요"},
 ];
 const scT=x=>new Date(x+":00+09:00").getTime();
+const scEnd=x=>x.e?scT(x.e):Infinity;
 const scFmt=t=>{const d=new Date(t+9*3600e3);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`};
 const scLeft=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;return d?`${d}일 ${hh}시간`:hh?`${hh}시간 ${mm}분`:`${mm}분`};
 const SCK={event:"이벤트",gacha:"가챠"};
-function scCard(x,now){const s=scT(x.s),e=scT(x.e),on=now>=s,bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad";
-  const left=on?e-now:s-now,pc=on?Math.min(100,(now-s)/(e-s)*100):0,soon=on&&left<864e5;
+function scCard(x,now){const s=scT(x.s),e=scEnd(x),open=!x.e,on=now>=s,bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad";
+  const left=on?e-now:s-now,pc=on&&!open?Math.min(100,(now-s)/(e-s)*100):0,soon=on&&!open&&left<864e5;
   const song=x.song&&all().some(t=>t.n===x.song)?`<button class="pill" data-det="${esc(x.song)}" style="justify-self:start;min-height:40px">${esc(DN(x.song))} 기록 보기</button>`:"";
   return `<article class="scCard" style="--bc:${bc}"><span class="tg"><i>${SCK[x.k]||x.k}</i>${x.b!=="etc"?esc(BANDS[x.b][0]):""}</span><b class="t">${esc(x.n)}</b>
-  <span class="tm">${scFmt(s)} ~ ${scFmt(e)}</span>
-  <span class="cd${soon?" soon":""}">${scLeft(left)}<small>${on?"남음":"뒤 시작"}</small></span>
-  ${on?`<span class="scBar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span>`:""}
+  <span class="tm">${scFmt(s)} ~ ${open?"종료 미정":scFmt(e)}</span>
+  <span class="cd${soon?" soon":""}">${on&&open?"진행 중":scLeft(left)}<small>${on?(open?"":"남음"):"뒤 시작"}</small></span>
+  ${on&&!open?`<span class="scBar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span>`:""}
   ${x.note?`<p class="nt">${esc(x.note)}</p>`:""}${song}</article>`}
-function scRender(){const now=Date.now(),L=SCHED.slice().sort((a,b)=>scT(a.e)-scT(b.e));
-  const cur=L.filter(x=>scT(x.s)<=now&&now<=scT(x.e)),nx=L.filter(x=>scT(x.s)>now).sort((a,b)=>scT(a.s)-scT(b.s)),past=L.filter(x=>scT(x.e)<now).reverse();
+function scRender(){const now=Date.now(),L=SCHED.slice().sort((a,b)=>(scEnd(a)===scEnd(b)?scT(a.s)-scT(b.s):scEnd(a)-scEnd(b)));
+  const cur=L.filter(x=>scT(x.s)<=now&&now<=scEnd(x)),nx=L.filter(x=>scT(x.s)>now).sort((a,b)=>scT(a.s)-scT(b.s)),past=L.filter(x=>scEnd(x)<now).reverse();
   $("scSub").textContent=`시각은 한국 시간이에요(일본과 같아요). 일정 자료는 ${SCHED_UPDATED.slice(5).replace("-","/")} 기준이라, 새 공지는 바로 반영되지 않을 수 있어요.`;
   $("scNow").innerHTML=cur.length?cur.map(x=>scCard(x,now)).join(""):'<p class="scEmpty">지금 진행 중인 일정이 없어요.</p>';
   $("scNext").innerHTML=nx.length?nx.map(x=>scCard(x,now)).join(""):'<p class="scEmpty">아직 공지된 다음 일정이 없어요. 이벤트는 보통 끝난 다음 날 15:00 전후로 시작해요.</p>';
-  $("scPast").innerHTML=past.map(x=>`<li><b>${SCK[x.k]} · ${esc(x.n)}</b><span>${scFmt(scT(x.s))} ~ ${scFmt(scT(x.e))}</span></li>`).join("")}
+  $("scPast").innerHTML=past.map(x=>`<li><b>${SCK[x.k]} · ${esc(x.n)}</b><span>${scFmt(scT(x.s))} ~ ${x.e?scFmt(scT(x.e)):"종료 미정"}</span></li>`).join("")}
 let scTimer=0;
 $("schedView").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(b)openDet(b.dataset.det)});
 
