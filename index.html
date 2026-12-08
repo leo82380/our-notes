@@ -1281,9 +1281,10 @@ $("pFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.valu
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("crop").hidden=true});
 
 /* ---- 이미지로 내보내기 ---- */
-const X={bg:"#15131a",card:"#201d27",line:"#332e3c",ink:"#f1eef5",mute:"#a29cad",cl:"#3aa7ff",fc:"#ff3d8b",ap:"#f2b705"};
+const X={bg:"#0d1230",card:"#1b2352",line:"#36427e",ink:"#eef2ff",mute:"#98a5d8",cl:"#3aa7ff",fc:"#ff3d8b",ap:"#f2b705"};
 const FF='"Noto Sans KR","M PLUS Rounded 1c","Noto Sans Symbols",sans-serif';
 const font=(s,w=500)=>`${w} ${s}px ${FF}`;
+const fontN=(s,w=700)=>`italic ${w} ${s}px "Barlow Condensed",${FF}`;
 const rrect=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const stFill=(c,v,x,y,w,h)=>{if(v===3){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,X.ap);g.addColorStop(.55,"#ff9ad1");g.addColorStop(1,"#8fd3ff");return g}return[X.card,X.cl,X.fc][v]};
 const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,"0");return `${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())}`};
@@ -1303,15 +1304,15 @@ function drawTier(){
   const top=210,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+70;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
   c.fillStyle=X.bg;c.fillRect(0,0,W,H);
-  c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 서열표",PD,84);
+  c.fillStyle="#b8cbff";c.font=font(40,900);c.fillText("✦",PD,82);c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 서열표",PD+58,84);
   c.fillStyle=DIFFS[d][1];rrect(c,PD,108,168,44,12);c.fill();c.fillStyle="#fff";c.font=font(22,800);c.fillText(DIFFS[d][0],PD+20,138);
   const cnt=[0,0,0,0];songs.forEach(s=>cnt[R(s)]++);
   c.fillStyle=X.mute;c.font=font(22);c.fillText(`AP ${cnt[3]} · FC ${cnt[2]} · 클리어 ${cnt[1]} / ${songs.length}곡${band!=="all"?" · "+BANDS[band][0]:""}`,PD+188,138);
   legend(c,186);
   let y=top;
-  blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();
+  blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();c.strokeStyle="rgba(190,205,255,.28)";c.lineWidth=1.5;c.stroke();
     c.fillStyle=DIFFS[d][1];rrect(c,PD,y,84,b.h,16);c.fill();c.fillRect(PD+60,y,24,b.h);
-    c.fillStyle="#fff";c.textAlign="center";c.font=font(36,800);c.fillText(b.l,PD+42,y+b.h/2+8);
+    c.fillStyle="#fff";c.textAlign="center";c.font=fontN(46,800);c.fillText(b.l,PD+42,y+b.h/2+10);
     c.font=font(17);c.fillText(`${b.g.filter(s=>R(s)).length}/${b.g.length}`,PD+42,y+b.h/2+34);c.textAlign="left";
     b.chips.forEach(p=>{const cx=LX+p.x,cy=y+14+p.y,v=R(p.s);c.fillStyle=stFill(c,v,cx,cy,p.w,CH);rrect(c,cx,cy,p.w,CH,12);c.fill();
       if(!v){c.strokeStyle=X.line;c.lineWidth=2;c.stroke()}
@@ -1334,17 +1335,15 @@ const clip=(c,t,w)=>{t=String(t);if(c.measureText(t).width<=w)return t;while(t.l
 
 async function drawProfile(){
   const songs=all(),p=P(),best=bestList().slice(0,BEST_N),R=playerR();
-  const W=1200,PD=40,IW=W-PD*2,G={bg:"#121018",card:"#1d1a25",card2:"#25212f",line:"#36313f",ink:"#f3f0f7",mute:"#a9a3b4",pink:"#ff5fa2",violet:"#8a6cff"};
+  const W=1200,PD=40,IW=W-PD*2,G={bg:"#0d1230",card:"#1b2352",card2:"#27326b",line:"#36427e",ink:"#eef2ff",mute:"#98a5d8",pink:"#b8cbff",violet:"#e3e9ff"};
   const STC=["",X.cl,X.fc,X.ap],STL=["","C","FC","AP"];
   const COLS=6,TG=16,TW=(IW-TG*(COLS-1))/COLS,TH=TW+74,BROWS=Math.max(1,Math.ceil(best.length/COLS));
   const HEAD=250,CARDS=252,CH=268,CHG=16,GAP=26;
   const H=PD+HEAD+GAP+CARDS+GAP+CH*2+CHG+GAP+70+BROWS*(TH+TG)+80;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
-  const card=(x,y,w,h,col)=>{c.fillStyle=col||G.card;rrect(c,x,y,w,h,22);c.fill()};
+  const card=(x,y,w,h,col)=>{c.fillStyle=col||G.card;rrect(c,x,y,w,h,22);c.fill();c.strokeStyle="rgba(190,205,255,.26)";c.lineWidth=1.5;c.stroke()};
   // 배경
   c.fillStyle=G.bg;c.fillRect(0,0,W,H);
-  const bgG=c.createRadialGradient(W*.85,0,40,W*.85,0,900);bgG.addColorStop(0,"rgba(255,95,162,.20)");bgG.addColorStop(1,"rgba(255,95,162,0)");c.fillStyle=bgG;c.fillRect(0,0,W,900);
-  const bgG2=c.createRadialGradient(0,H*.45,40,0,H*.45,800);bgG2.addColorStop(0,"rgba(138,108,255,.14)");bgG2.addColorStop(1,"rgba(138,108,255,0)");c.fillStyle=bgG2;c.fillRect(0,0,W,H);
   c.textBaseline="alphabetic";
   // ---- 머리 배너
   let y=PD;card(PD,y,IW,HEAD);
@@ -1353,7 +1352,7 @@ async function drawProfile(){
   else{c.fillStyle=G.mute;c.font=font(30,700);c.textAlign="center";c.fillText("♪",ax+AS/2,ay+AS/2+10)}c.restore();
   c.strokeStyle=G.pink;c.lineWidth=5;c.beginPath();c.arc(ax+AS/2,ay+AS/2,AS/2+5,0,7);c.stroke();
   const tx=ax+AS+36,RW=330,nameW=IW-(tx-PD)-RW-60;
-  c.textAlign="left";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("OUR NOTES · PLAYER CARD",tx,y+72);
+  c.textAlign="left";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("✦ OUR NOTES · PLAYER CARD",tx,y+72);
   c.fillStyle=G.ink;c.font=font(52,900);c.fillText(clip(c,p.name||"닉네임",nameW),tx,y+134);
   const t=st.updated?new Date(st.updated):null,z=n=>String(n).padStart(2,"0");
   c.fillStyle=G.mute;c.font=font(24);
@@ -1361,11 +1360,11 @@ async function drawProfile(){
   c.font=font(20);c.fillText(`업데이트 ${t?`${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())} ${z(t.getHours())}:${z(t.getMinutes())}`:"-"}`,tx,y+212);
   // Player R 배지
   const rx=PD+IW-RW-34,ry=y+34,rh=HEAD-68;
-  const rg=c.createLinearGradient(rx,ry,rx+RW,ry+rh);rg.addColorStop(0,G.pink);rg.addColorStop(1,G.violet);
+  const rg=c.createLinearGradient(rx,ry,rx+RW,ry+rh);rg.addColorStop(0,G.violet);rg.addColorStop(1,G.pink);
   c.fillStyle=rg;rrect(c,rx,ry,RW,rh,20);c.fill();
-  c.fillStyle="rgba(18,16,24,.88)";rrect(c,rx+4,ry+4,RW-8,rh-8,17);c.fill();
+  c.fillStyle="#141b42";rrect(c,rx+4,ry+4,RW-8,rh-8,17);c.fill();
   c.textAlign="center";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("PLAYER R",rx+RW/2,ry+46);
-  c.fillStyle=G.ink;c.font=font(72,900);c.fillText(R.toLocaleString(),rx+RW/2,ry+122);
+  c.fillStyle=G.ink;c.font=fontN(92,800);c.fillText(R.toLocaleString(),rx+RW/2,ry+122);
   c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}채보 합 · 비공식`,rx+RW/2,ry+rh-22);
   y+=HEAD+GAP;
   // ---- 난이도 카드 4장
@@ -1379,7 +1378,7 @@ async function drawProfile(){
     [["AP",3,X.ap],["FC",2,X.fc],["CLEAR",1,X.cl]].forEach(([lab,v,col],j)=>{
       const ly=y+94+j*36;c.fillStyle=col;rrect(c,x+24,ly-18,12,20,4);c.fill();
       c.textAlign="left";c.fillStyle=G.mute;c.font=font(20,700);c.fillText(lab,x+46,ly);
-      c.textAlign="right";c.fillStyle=G.ink;c.font=font(26,800);c.fillText(k[v],x+CW4-24,ly+2)});
+      c.textAlign="right";c.fillStyle=G.ink;c.font=fontN(34,800);c.fillText(k[v],x+CW4-24,ly+2)});
     const bx=x+24,bw=CW4-48,by=y+CARDS-38;c.fillStyle=G.line;rrect(c,bx,by,bw,14,7);c.fill();
     c.save();rrect(c,bx,by,bw,14,7);c.clip();let ox=bx;[[3,X.ap],[2,X.fc],[1,X.cl]].forEach(([v,col])=>{const w=bw*k[v]/T;c.fillStyle=col;c.fillRect(ox,by,w,14);ox+=w});c.restore();
     c.textAlign="left";c.fillStyle=G.mute;c.font=font(15);c.fillText(`${done} / ${T}곡`,bx,by-8)});
@@ -1398,7 +1397,7 @@ async function drawProfile(){
       c.textAlign="center";c.fillStyle=G.mute;c.font=font(slot<30?13:15,700);c.fillText(l,cx,gy+gh+24)})});
   y+=CH*2+CHG+GAP;
   // ---- 베스트 33
-  c.textAlign="left";c.fillStyle=G.ink;c.font=font(34,900);c.fillText(`BEST ${BEST_N}`,PD,y+40);const bw0=c.measureText(`BEST ${BEST_N}`).width;
+  c.textAlign="left";c.fillStyle=G.ink;c.font=fontN(44,800);c.fillText(`BEST ${BEST_N}`,PD,y+40);const bw0=c.measureText(`BEST ${BEST_N}`).width;
   c.fillStyle=G.mute;c.font=font(18);c.fillText(`FC · AP 채보 중 점수 높은 순  ·  점수 = 레벨 × (FC 7.5 · AP 8)`,PD+bw0+18,y+38);
   y+=70;
   const jk=await Promise.all(best.map(b=>{const a=artU(b.s);return a?loadImg(a.u,true):null}));
@@ -1416,13 +1415,13 @@ async function drawProfile(){
     // 순위
     c.textAlign="left";c.fillStyle="#fff";c.font=font(22,900);c.fillText(`${i+1}`,x+12,ty+TW-14);
     // 난이도·레벨 칩
-    const dc=DIFFS[b.k][1];c.fillStyle=dc;rrect(c,x+10,ty+10,56,30,10);c.fill();
-    c.fillStyle="#fff";c.textAlign="center";c.font=font(18,900);c.fillText(b.lv,x+38,ty+32);
+    const dc=DIFFS[b.k][1];c.fillStyle=dc;rrect(c,x+10,ty+10,74,30,10);c.fill();
+    c.fillStyle="#fff";c.textAlign="center";c.font=fontN(24,800);c.fillText("Lv."+b.lv,x+47,ty+33);
     // 상태 배지
     const sw=48;if(b.v===3){const g=c.createLinearGradient(x+TW-sw-10,0,x+TW-10,0);g.addColorStop(0,X.ap);g.addColorStop(1,"#ff9ad1");c.fillStyle=g}else c.fillStyle=STC[b.v];
     rrect(c,x+TW-sw-10,ty+10,sw,30,10);c.fill();c.fillStyle=b.v===3?"#2a1a00":"#fff";c.font=font(16,900);c.fillText(STL[b.v],x+TW-sw/2-10,ty+31);
     // 점수
-    c.textAlign="right";c.fillStyle="#fff";c.font=font(22,900);c.fillText(b.pt,x+TW-12,ty+TW-14);
+    c.textAlign="right";c.fillStyle="#fff";c.font=fontN(28,800);c.fillText(b.pt,x+TW-12,ty+TW-14);
     // 곡명
     c.textAlign="left";c.fillStyle=G.ink;c.font=font(18,700);c.fillText(clip(c,DN(b.s.n),TW-24),x+12,ty+TW+30);
     c.fillStyle=G.mute;c.font=font(14);c.fillText(clip(c,`${DIFFS[b.k][0]} ${b.lv}`,TW-24),x+12,ty+TW+54);
@@ -1439,6 +1438,7 @@ let ovBlob=null,ovName="",dl=null;
 (async()=>{try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){dl=null}
   if(!dl&&!window.claude&&"download" in document.createElement("a"))dl={save:({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:"saved"})}}})();
 async function exportImg(make,name){
+  try{await document.fonts?.load('italic 800 20px "Barlow Condensed"').catch(()=>0)}catch(e){}
   try{await Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}
   let cv;try{cv=await make()}catch(e){console.error(e);toast("이미지를 만들지 못했어요: "+(e&&e.message||e));return}
   cv.toBlob(b=>{if(!b){toast("이미지를 만들지 못했어요");return}ovBlob=b;ovName=name;
@@ -1743,14 +1743,14 @@ function drawFeel(){
   const top=180,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
   c.fillStyle=X.bg;c.fillRect(0,0,W,H);
-  c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 체감 서열표",PD,84);
+  c.fillStyle="#b8cbff";c.font=font(40,900);c.fillText("✦",PD,82);c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 체감 서열표",PD+58,84);
   c.fillStyle=DIFFS[d][1];rrect(c,PD,108,168,44,12);c.fill();c.fillStyle="#fff";c.font=font(22,800);c.fillText(DIFFS[d][0],PD+20,138);
   const cnt=sg.filter(s=>lvs.includes(s.L[d])),done=cnt.filter(s=>FL(s.n+"|"+d)).length;
   c.fillStyle=X.mute;c.font=font(22);c.fillText(`${done}/${cnt.length}곡 분류${fBand!=="all"?" · "+BANDS[fBand][0]:""} · 같은 레벨 안 상대 난이도`,PD+188,138);
   let y=top;
-  blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();
+  blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();c.strokeStyle="rgba(190,205,255,.28)";c.lineWidth=1.5;c.stroke();
     c.fillStyle=DIFFS[d][1];rrect(c,PD,y,84,b.h,16);c.fill();c.fillRect(PD+60,y,24,b.h);
-    c.fillStyle="#fff";c.textAlign="center";c.font=font(36,800);c.fillText(b.l,PD+42,y+b.h/2+12);c.textAlign="left";
+    c.fillStyle="#fff";c.textAlign="center";c.font=fontN(46,800);c.fillText(b.l,PD+42,y+b.h/2+14);c.textAlign="left";
     let ly=y;b.lanes.forEach((ln,i)=>{
       if(i){c.fillStyle=X.line;c.fillRect(PD+84,ly-1,W-PD*2-84,2)}
       const col=FCOL[ln.f];c.fillStyle=col;c.globalAlpha=.16;c.fillRect(PD+84,ly,LBW,ln.h);c.globalAlpha=1;
