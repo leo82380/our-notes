@@ -1147,7 +1147,7 @@ $("undo").addEventListener("click",()=>{if(!hist.length){$("addMsg").textContent
 $("copy").addEventListener("click",async()=>{let code;try{code=Z_OK?await packBackup():null}catch(e){code=null}
   if(!code)code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("code").value=code;
   try{await navigator.clipboard.writeText(code);$("bMsg").textContent="복사했어요. 다른 기기에서 붙여넣고 불러오기 하세요."}catch(e){$("bMsg").textContent="위 코드를 직접 복사해 주세요."}});
-$("load").addEventListener("click",async()=>{try{const raw=$("code").value.trim();const s=/^아워/.test(raw)?await unpackBackup(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s.rec)throw 0;hist.push(JSON.stringify(st));st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();render();$("bMsg").textContent="기록을 불러왔어요."}catch(e){$("bMsg").textContent="코드가 올바르지 않아요."}});
+$("load").addEventListener("click",async()=>{try{const raw=$("code").value.trim();if(/^체감:/.test(raw)){const n=feelImport(raw);$("bMsg").textContent=`체감 ${n}개를 내 체감에 합쳤어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`;return}const s=/^아워/.test(raw)?await unpackBackup(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s.rec)throw 0;hist.push(JSON.stringify(st));st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();render();$("bMsg").textContent="기록을 불러왔어요."}catch(e){$("bMsg").textContent="코드가 올바르지 않아요."}});
 /* ---- 파일 백업 (JSON) ---- */
 function applyBackup(s){if(!s||typeof s!=="object"||!s.rec)throw 0;hist.push(JSON.stringify(st));
   st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();refreshAll()}
@@ -1745,8 +1745,8 @@ const SHK=KEY+"-sh";let shDb=null,shUn=null,shCanW=true,shQ=Promise.resolve(),sh
 const shHid=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h<<5)+h+id.charCodeAt(i))|0;return "c"+(h>>>0).toString(36)+"_"+id.length};
 function shNote(){const n=$("fShNote");if(!fSh){n.hidden=true;return}
   const cnt=Object.keys(fSh.map).length;n.hidden=false;
-  if(fSh.room){n.innerHTML=`<b>방 ${esc(fSh.room)}</b> · 같은 코드로 들어온 사람과 한 판을 같이 써요. ${fSh.on?"연결됨":"연결 중…"} · ${cnt}개 채보가 분류돼 있어요. <button class="pill" id="fRoomCopy" style="min-height:30px;padding:0 10px;font-size:12.5px">초대 링크 복사</button> <button class="pill" id="fRoomLeave" style="min-height:30px;padding:0 10px;font-size:12.5px">나가기</button><br><small>코드를 아는 사람은 누구나 고칠 수 있어요. 내 체감은 그대로 따로 있어요.</small>`;return}
-  n.innerHTML=`<b>같이 편집 중</b> · 이 화면은 초대받은 사람 모두가 같이 쓰는 공용 판이에요. 누가 곡을 옮기면 바로 보여요. 지금 ${cnt}개 채보가 분류돼 있어요.${shCanW?"":" <b>보기 전용</b>이라 옮길 수는 없어요."} 내 체감은 그대로 따로 있어요.`}
+  if(fSh.room){n.innerHTML=`<b>방 ${esc(fSh.room)}</b> · 같은 코드로 들어온 사람과 한 판을 같이 써요. ${fSh.on?"연결됨":"연결 중…"} · ${cnt}개 채보가 분류돼 있어요. <button class="pill" id="fShOut" style="min-height:30px;padding:0 10px;font-size:12.5px">내보내기</button> <button class="pill" id="fRoomCopy" style="min-height:30px;padding:0 10px;font-size:12.5px">초대 링크 복사</button> <button class="pill" id="fRoomLeave" style="min-height:30px;padding:0 10px;font-size:12.5px">나가기</button><br><small>코드를 아는 사람은 누구나 고칠 수 있어요. 내 체감은 그대로 따로 있어요.</small>`;return}
+  n.innerHTML=`<b>같이 편집 중</b> · <button class="pill" id="fShOut" style="min-height:30px;padding:0 10px;font-size:12.5px">내보내기</button> 이 화면은 초대받은 사람 모두가 같이 쓰는 공용 판이에요. 누가 곡을 옮기면 바로 보여요. 지금 ${cnt}개 채보가 분류돼 있어요.${shCanW?"":" <b>보기 전용</b>이라 옮길 수는 없어요."} 내 체감은 그대로 따로 있어요.`}
 function shSet(id,f){if(fSh.room){rmSet(id,f);return}const m=fSh.map,prev=m[id]||0;if(f)m[id]=f;else delete m[id];
   const ref=shDb.doc("feel/"+shHid(id));
   shQ=shQ.then(()=>ref.set({k:id,f,t:Date.now()})).catch(e=>{if(f&&prev)m[id]=prev;else if(prev)m[id]=prev;else delete m[id];
@@ -1797,7 +1797,13 @@ function rmInit(){$("fShBtn").hidden=false;
 $("fRoomNew").addEventListener("click",()=>rmJoin(rmNew()));
 $("fRoomGo").addEventListener("click",()=>rmJoin($("fRoomIn").value));
 $("fRoomIn").addEventListener("keydown",e=>{if(e.key==="Enter")rmJoin($("fRoomIn").value)});
-$("fShNote").addEventListener("click",async e=>{if(e.target.closest("#fRoomLeave")){shOff();return}
+function feelCode(map){return "체감:"+btoa(unescape(encodeURIComponent(JSON.stringify(map)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function feelImport(raw){let o;try{o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(3).replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){throw 0}
+  if(!o||typeof o!=="object")throw 0;const ok=new Set(all().map(x=>x.n)),add={};let n=0;
+  for(const [k,v] of Object.entries(o)){const i=k.lastIndexOf("|"),nm=k.slice(0,i),di=+k.slice(i+1);if(i>0&&ok.has(nm)&&di>=0&&di<=3&&(v===1||v===2||v===3)){add[k]=v;n++}}
+  if(!n)throw 0;hist.push(JSON.stringify(st));st.feel={...(st.feel||{}),...add};save();refreshAll();return n}
+$("fShNote").addEventListener("click",async e=>{if(e.target.closest("#fShOut")&&fSh){const c=feelCode(fSh.map);try{await navigator.clipboard.writeText(c);toast("체감 코드를 복사했어요. 내 기록 → 백업의 불러오기에 붙여넣으세요")}catch(x){prompt("이 코드를 복사해 두세요",c)}return}
+  if(e.target.closest("#fRoomLeave")){shOff();return}
   if(e.target.closest("#fRoomCopy")&&fSh?.room){const u=location.origin+location.pathname+"?room="+fSh.room+"#feel";try{await navigator.clipboard.writeText(u);toast("초대 링크를 복사했어요")}catch(x){prompt("이 링크를 복사해서 보내세요",u)}}});
 $("fPickX").addEventListener("click",()=>{fSel="";fRender();$("fPick").hidden=true});
 $("fDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;d=+b.dataset.d;try{localStorage.setItem(KEY+"-d",d)}catch(x){}fSel="";$("fPick").hidden=true;fRender()});
