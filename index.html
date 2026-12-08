@@ -50,6 +50,12 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .moreIn a[aria-current=page]{border-color:var(--pink);box-shadow:0 0 0 2px color-mix(in srgb,var(--pink) 30%,transparent)}
 .moreIn svg{grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .moreIn b{font-size:15px}.moreIn small{font-size:12px;color:var(--mute);line-height:1.3}
+.koT{margin-left:auto;gap:6px}.koT .koL{font-weight:600;color:var(--mute);font-size:13px}.koT b{font-size:14px}
+.koRow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 6px;font-weight:800;font-size:15px}
+.seg2{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge,var(--line));border-radius:99px;overflow:hidden}
+.seg2 button{min-height:40px;min-width:70px;border:0;background:transparent;color:var(--mute);font-weight:800;font-size:14px}
+.seg2 button[aria-pressed=true]{background:var(--grad,var(--ink));color:var(--gradT,var(--bg))}
+@media(max-width:600px){.nav .tab.koT{display:none}}
 [hidden]{display:none!important}
 .smT{display:none}@media(max-width:600px){.lgT{display:none}.smT{display:inline}}
 </style>
@@ -64,8 +70,8 @@ body.viewing .tools{top:58px}
 @media(max-width:600px){body.viewing .tools{top:96px}}
 </style>
 <div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
-<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab tool" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab tool" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab tool" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab tool" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a><button class="tab more" id="tMore" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span id="tMoreT">도구</span></button></nav>
-<div class="moreSh" id="moreSh" role="dialog" aria-label="도구" hidden><div class="moreIn">
+<nav class="nav" aria-label="메뉴"><span class="brand">아워노트 도구</span><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab tool" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab tool" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab tool" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab tool" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a><button class="tab koT" id="koT" type="button" aria-pressed="false" title="곡 제목 표시 바꾸기"><span class="koL">제목</span><b id="koV">원문</b></button><button class="tab more" id="tMore" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span id="tMoreT">도구</span></button></nav>
+<div class="moreSh" id="moreSh" role="dialog" aria-label="도구" hidden><div class="moreIn"><div class="koRow"><span>곡 제목</span><div class="seg2" role="group" aria-label="곡 제목 표시"><button type="button" data-ko="0">원문</button><button type="button" data-ko="1">한글</button></div></div>
 <a href="#calc" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>정확도 계산</b><small>판정 개수로 정확도 · 결과</small></a>
 <a href="#ofs" data-v="ofs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><b>판정 보정</b><small>FAST · SLOW로 추천값</small></a>
 <a href="#gek" data-v="gek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><b>격주 구간</b><small>곡별 JUST · COMBO · LUCK</small></a>
@@ -938,7 +944,7 @@ try{const v=localStorage.getItem(KEY+"-view");if(v==="tile"||v==="list")bview=v}
 try{const o=JSON.parse(localStorage.getItem(KEY+"-sort"));if(o){sortBy=o.s||sortBy;lvOrder=o.l||lvOrder;kind=o.k||kind}}catch(e){}
 try{const v=+localStorage.getItem(KEY+"-d");if(v>=0&&v<4&&localStorage.getItem(KEY+"-d")!==null)d=v}catch(e){}
 /* ---- 한국어 · 초성 검색 ---- */
-const KO={"迷星叫":"미성규,마요이우타,헤매는 별","壱雫空":"한 방울,히토시즈쿠,일하공","碧天伴走":"벽천반주,푸른 하늘,헤키텐반소","影色舞":"영색무,카게이로마이,그림자 춤","潜在表明":"잠재표명,센자이효메이","音一会":"음일회,오토이치에","春日影(MyGO!!!!! ver.)":"봄날의 그림자 마이고,봄볕 마이고,하루히카게 마이고","詩超絆":"시초반,우타코바나","迷路日々":"미로일일,미로,메이로히비","無路矢":"무로시,무로야","名無声":"명무성,이름 없는 목소리,나나시","歩拾道":"보습도","端程山":"단정산","砂寸奏":"사촌주,사스라이,방랑","焚音打":"분음타,타네비,불씨","聿日箋秋":"율일전추,일일천추,이치지츠센슈","往欄印":"왕래,오라이","証命讃歌":"증명찬가,쇼메이산카","世点彩":"세점채","回層浮":"회층부","春日影":"봄날의 그림자,봄볕,하루히카게,크라이식","ないものねだり":"없는 것 투정,나이모노네다리","青春コンプレックス":"청춘 콤플렉스,세이슌 콤플렉스","シャルル":"샤를","ホワイトノイズ":"화이트 노이즈","空に歌えば":"하늘에 노래하면,소라니 우타에바","過去を喰らう":"과거를 먹다,과거를 삼키다","ノンブレス・オブリージュ":"논브레스 오블리주","Ave Mujica":"아베 무지카,아베무지카","KiLLKiSS":"킬키스,킬 키스","Imprisoned XII":"임프리즌드","Crucifix X":"크루시픽스","八芒星ダンス":"팔망성 댄스,팔망성","顔":"얼굴,카오","天球(そら)のMúsica":"천구의 무지카,소라노 무지카","Symbol I : △":"심볼 1,심볼1","Symbol II : 🜁":"심볼 2,심볼2","Symbol III : ▽":"심볼 3,심볼3","Symbol IV : 🜃":"심볼 4,심볼4","Ether":"에테르,이더","黒のバースデイ":"검은 버스데이,쿠로노 바스데이","Choir 'S' Choir":"콰이어스 콰이어,콰이어","Mas?uerade Rhapsody Re?uest":"마스커레이드 랩소디 리퀘스트,마스커레이드","碧い瞳の中に":"푸른 눈동자 속에","The Whole Blue World":"더 홀 블루 월드","神の名を":"신의 이름을","ふたつの月 ~Deep Into The Forest~":"두 개의 달,후타츠노 츠키","堕天":"타천,다텐","残酷な天使のテーゼ":"잔혹한 천사의 테제","暗黒天国":"암흑천국","KINGS":"킹스","ファタール":"파탈","怪物":"괴물,카이부츠","Abracadabra":"아브라카다브라","†animaるパーティ†開催中†":"아니마루 파티 개최중,아니마루 파티","エンプティパペット":"엠프티 퍼펫","限界現実サバイブ天使":"한계현실 서바이브 천사","ビッグマウス":"빅 마우스,빅마우스","夢現妄想世界":"몽현망상세계","コハク":"호박,코하쿠","真夜中遊園地":"한밤중 유원지","チューニング":"튜닝","超惑星Xへの旅":"초행성 X로의 여행","TearJerker":"티어저커","Face The Next":"페이스 더 넥스트","in my words":"인 마이 워즈","愛は衝動":"사랑은 충동","これはぼくたちの生存のあらすじ":"이것은 우리들이 살아남는 줄거리","うちゅうのふしぎ":"우주의 신비","夢我夢中":"꿈에 푹 빠져,무가무추","新人類は仮想世界の夢を見るか？":"신인류는 가상세계의 꿈을 꾸는가,신인류","KEEP ON":"킵 온","オリオンをなぞる":"오리온을 덧그리다,오리온","唱":"쇼,창","UNDEAD":"언데드","六兆年と一夜物語":"육조 년과 하룻밤 이야기","ちゅ、多様性。":"츄 다양성","起死開戦":"기사개전","カーネーションの咲く日に":"카네이션이 피는 날에,카네이션","鳴らす":"울림,나라스","everscape":"에버스케이프","Odd Dice":"오드 다이스","反照は背理":"반조는 배리","ロウワー":"로워","Pretender":"프리텐더","青のすみか":"푸른 보금자리,아오노 스미카","unravel":"언래블","Stellar Stellar":"스텔라 스텔라","ドラマツルギー":"드라마투르기","ホーミー・タイッ！！":"호미 타이","ピースフル・ピーシーズ！":"피스풀 피시즈","Keep on Riddim":"킵 온 리딤","ジャイアント・キラー・チューン":"자이언트 킬러 튠","アイライク・ユアライク":"아이 라이크 유어 라이크","イケナイ太陽":"이케나이 타이요,안 되는 태양","革命道中":"혁명도중","Mela!":"멜라","サムライハート(Some Like It Hot!!)":"사무라이 하트","微笑みの爆弾":"미소의 폭탄","ハレ晴レユカイ":"하레하레 유카이,맑음맑음 유쾌"};
+const KO={"迷星叫":"미성규,마요이우타,헤매는 별","壱雫空":"한 방울,히토시즈쿠,일하공","碧天伴走":"벽천반주,푸른 하늘,헤키텐반소","影色舞":"영색무,카게이로마이,그림자 춤","潜在表明":"잠재표명,센자이효메이","音一会":"음일회,오토이치에","春日影(MyGO!!!!! ver.)":"봄날의 그림자 (MyGO!!!!! ver.),봄날의 그림자 마이고,봄볕 마이고,하루히카게 마이고","詩超絆":"시초반,우타코바나","迷路日々":"미로일일,미로,메이로히비","無路矢":"무로시,무로야","名無声":"명무성,이름 없는 목소리,나나시","歩拾道":"보습도","端程山":"단정산","砂寸奏":"사촌주,사스라이,방랑","焚音打":"분음타,타네비,불씨","聿日箋秋":"율일전추,일일천추,이치지츠센슈","往欄印":"왕래,오라이","証命讃歌":"증명찬가,쇼메이산카","世点彩":"세점채","回層浮":"회층부","春日影":"봄날의 그림자,봄볕,하루히카게,크라이식","ないものねだり":"없는 것 투정,나이모노네다리","青春コンプレックス":"청춘 콤플렉스,세이슌 콤플렉스","シャルル":"샤를","ホワイトノイズ":"화이트 노이즈","空に歌えば":"하늘에 노래하면,소라니 우타에바","過去を喰らう":"과거를 먹다,과거를 삼키다","ノンブレス・オブリージュ":"논브레스 오블리주","Ave Mujica":"아베 무지카,아베무지카","KiLLKiSS":"킬키스,킬 키스","Imprisoned XII":"임프리즌드","Crucifix X":"크루시픽스","八芒星ダンス":"팔망성 댄스,팔망성","顔":"얼굴,카오","天球(そら)のMúsica":"천구의 무지카,소라노 무지카","Symbol I : △":"심볼 1,심볼1","Symbol II : 🜁":"심볼 2,심볼2","Symbol III : ▽":"심볼 3,심볼3","Symbol IV : 🜃":"심볼 4,심볼4","Ether":"에테르,이더","黒のバースデイ":"검은 버스데이,쿠로노 바스데이","Choir 'S' Choir":"콰이어스 콰이어,콰이어","Mas?uerade Rhapsody Re?uest":"마스커레이드 랩소디 리퀘스트,마스커레이드","碧い瞳の中に":"푸른 눈동자 속에","The Whole Blue World":"더 홀 블루 월드","神の名を":"신의 이름을","ふたつの月 ~Deep Into The Forest~":"두 개의 달,후타츠노 츠키","堕天":"타천,다텐","残酷な天使のテーゼ":"잔혹한 천사의 테제","暗黒天国":"암흑천국","KINGS":"킹스","ファタール":"파탈","怪物":"괴물,카이부츠","Abracadabra":"아브라카다브라","†animaるパーティ†開催中†":"아니마루 파티 개최중,아니마루 파티","エンプティパペット":"엠프티 퍼펫","限界現実サバイブ天使":"한계현실 서바이브 천사","ビッグマウス":"빅 마우스,빅마우스","夢現妄想世界":"몽현망상세계","コハク":"호박,코하쿠","真夜中遊園地":"한밤중 유원지","チューニング":"튜닝","超惑星Xへの旅":"초행성 X로의 여행","TearJerker":"티어저커","Face The Next":"페이스 더 넥스트","in my words":"인 마이 워즈","愛は衝動":"사랑은 충동","これはぼくたちの生存のあらすじ":"이것은 우리들이 살아남는 줄거리","うちゅうのふしぎ":"우주의 신비","夢我夢中":"꿈에 푹 빠져,무가무추","新人類は仮想世界の夢を見るか？":"신인류는 가상세계의 꿈을 꾸는가,신인류","KEEP ON":"킵 온","オリオンをなぞる":"오리온을 덧그리다,오리온","唱":"쇼,창","UNDEAD":"언데드","六兆年と一夜物語":"육조 년과 하룻밤 이야기","ちゅ、多様性。":"츄 다양성","起死開戦":"기사개전","カーネーションの咲く日に":"카네이션이 피는 날에,카네이션","鳴らす":"울림,나라스","everscape":"에버스케이프","Odd Dice":"오드 다이스","反照は背理":"반조는 배리","ロウワー":"로워","Pretender":"프리텐더","青のすみか":"푸른 보금자리,아오노 스미카","unravel":"언래블","Stellar Stellar":"스텔라 스텔라","ドラマツルギー":"드라마투르기","ホーミー・タイッ！！":"호미 타이","ピースフル・ピーシーズ！":"피스풀 피시즈","Keep on Riddim":"킵 온 리딤","ジャイアント・キラー・チューン":"자이언트 킬러 튠","アイライク・ユアライク":"아이 라이크 유어 라이크","イケナイ太陽":"이케나이 타이요,안 되는 태양","革命道中":"혁명도중","Mela!":"멜라","サムライハート(Some Like It Hot!!)":"사무라이 하트","微笑みの爆弾":"미소의 폭탄","ハレ晴レユカイ":"하레하레 유카이,맑음맑음 유쾌"};
 const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const SN=s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu,"");
 const choOf=s=>[...s].map(c=>{const v=c.charCodeAt(0)-0xAC00;return v>=0&&v<11172?CHO[Math.floor(v/588)]:c}).join("");
@@ -948,6 +954,9 @@ function SM(n,q){const qn=SN(q||"");if(!qn)return true;const k=sKeys(n);if(k.t.s
   const qr=String(q).replace(/[\s\p{P}\p{S}]/gu,"").toLowerCase();/* NFKC가 초성(ㄱ)을 다른 글자로 바꿔서 원문으로 검사 */
   if(!/[ㄱ-ㅎ]/.test(qr))return false;const qc=choOf(qr);return k.c.some(c=>c.includes(qc))}
 const koName=n=>(KO[n]||"").split(",")[0]||"";
+let nameKo=false;try{nameKo=localStorage.getItem(KEY+"-ko")==="1"}catch(e){}
+const JP=/[\u3040-\u30ff\u3400-\u9fff]/;
+const DN=n=>(nameKo&&JP.test(n)&&koName(n))||n;/* 영어 제목은 그대로 */
 const all=()=>BASE.map(([n,b,c,...L])=>({n,b,c,L,t:ADDED[n]})).concat(st.extra.map(x=>({n:x.n,b:x.b,c:0,L:x.L,t:x.t})));
 const isNew=s=>{if(!s.t)return false;const t=typeof s.t==="number"?new Date(s.t):new Date(+s.t.slice(0,4),+s.t.slice(5,7)-1,+s.t.slice(8,10));return (Date.now()-t)/864e5<NEW_DAYS};
 const kindOk=(s,k)=>k==="all"||(k==="orig"&&!s.c)||(k==="cover"&&s.c)||(k==="new"&&isNew(s));
@@ -984,8 +993,8 @@ function render(){
     const head=sortBy==="feel"&&g.some(x=>FL(x.n+"|"+d))&&(i===0||F(g[i-1])!==F(s))?`<span class="fgl">${fl?"체감 "+FEEL[fl]:"미분류"}</span>`:"";
     const lab=`${esc(s.n)} ${["미기록","클리어","FC","AP"][v]}${fl?" 체감 "+FEEL[fl]:""}`;
     if(BV()==="tile"){const a=artU(s);
-      return head+`<button class="song tile s${v}" data-id="${esc(id)}" aria-label="${lab}" style="--bc:${BANDS[s.b][1]}"><span class="tj">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(s.n)}</span>`}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${isNew(s)?'<span class="nw">NEW</span>':""}${v?`<span class="tag">${TAG[v]}</span>`:""}</span><span class="tn">${esc(s.n)}</span>${s.c?'<span class="cv">커버</span>':""}</button>`}
-    return head+`<button class="song s${v}" data-id="${esc(id)}" aria-label="${esc(s.n)} ${["미기록","클리어","FC","AP"][v]}${fl?" 체감 "+FEEL[fl]:""}"><span class="dot" style="background:${BANDS[s.b][1]}"></span>${jk(s)}${esc(s.n)}${isNew(s)?'<span class="nw">NEW</span>':""}${s.c?'<span class="cv">커버</span>':""}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${v?`<span class="tag">${TAG[v]}</span>`:""}</button>`}).join("")}</div></section>`}).join(""):`<p class="empty">${stf!=="all"&&f.length?"이 조건의 곡을 전부 달성했어요 🎉":"조건에 맞는 곡이 없어요."}</p>`;
+      return head+`<button class="song tile s${v}" data-id="${esc(id)}" aria-label="${lab}" style="--bc:${BANDS[s.b][1]}"><span class="tj">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(DN(s.n))}</span>`}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${isNew(s)?'<span class="nw">NEW</span>':""}${v?`<span class="tag">${TAG[v]}</span>`:""}</span><span class="tn">${esc(DN(s.n))}</span>${s.c?'<span class="cv">커버</span>':""}</button>`}
+    return head+`<button class="song s${v}" data-id="${esc(id)}" aria-label="${esc(DN(s.n))} ${["미기록","클리어","FC","AP"][v]}${fl?" 체감 "+FEEL[fl]:""}"><span class="dot" style="background:${BANDS[s.b][1]}"></span>${jk(s)}${esc(DN(s.n))}${isNew(s)?'<span class="nw">NEW</span>':""}${s.c?'<span class="cv">커버</span>':""}${fl?`<span class="fl f${fl}">${FEEL[fl]}</span>`:""}${v?`<span class="tag">${TAG[v]}</span>`:""}</button>`}).join("")}</div></section>`}).join(""):`<p class="empty">${stf!=="all"&&f.length?"이 조건의 곡을 전부 달성했어요 🎉":"조건에 맞는 곡이 없어요."}</p>`;
   const opt=id=>{const e=$(id);return e.options[e.selectedIndex]?.text||""};
   $("fltSum").textContent=[band==="all"?"전체 밴드":BANDS[band][0],opt("kind"),stf!=="all"?opt("stf"):"",opt("sort").replace(/ \(.*\)/,""),q?`"${q}"`:""].filter(Boolean).join(" · ");
   const tot=f.length,c=[0,0,0,0];f.forEach(s=>c[st.rec[s.n+"|"+d]||0]++);
@@ -1030,7 +1039,7 @@ function openDet(n){detList=$("tierView").hidden?[n]:[...new Set([...document.qu
 function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=true;return}
   const a=artU(s),bc=BANDS[s.b][1],nt=NOTES[s.n]||[];
   $("detJ").innerHTML=a?`<img src="${esc(a.mine?a.u:a.u.replace(/\/\d+x\d+bb\.jpg$/,"/400x400bb.jpg"))}" alt="" referrerpolicy="no-referrer">`:`<span style="background:linear-gradient(135deg,${bc},#14111b)">${esc(s.n)}</span>`;
-  $("detNm").innerHTML=esc(s.n)+(koName(s.n)?`<small class="detKo">${esc(koName(s.n))}</small>`:"");
+  {const k=JP.test(s.n)?koName(s.n):"",a=nameKo&&k?k:s.n,b=nameKo&&k?s.n:k;$("detNm").innerHTML=esc(a)+(b?`<small class="detKo">${esc(b)}</small>`:"")}
   const added=s.t?(typeof s.t==="number"?new Date(s.t).toISOString().slice(0,10):s.t)+" 추가":"출시 때부터";
   $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${esc(BANDS[s.b][0])} · ${s.c?"커버":"오리지널"} · ${added}${isNew(s)?' <span class="nw">NEW</span>':""}`;
   $("detRows").innerHTML=DIFFS.map(([dn,dc],k)=>{const id=s.n+"|"+k,v=st.rec[id]||0,ac=(st.acc||{})[id],fl=FL(id),pt=v>=2?Math.round(s.L[k]*RMUL[v]):0;
@@ -1106,8 +1115,8 @@ function iRender(){
   if(C)f=f.slice().sort(C);
   $("iCount").textContent=`${f.length}곡`;
   $("iFltSum").textContent=[$("iBand").options[$("iBand").selectedIndex].text,$("iKind").options[$("iKind").selectedIndex].text,$("iSort").options[$("iSort").selectedIndex].text,iQ?`"${iQ}"`:""].filter(Boolean).join(" · ");
-  $("iList").innerHTML=f.length?f.map(s=>`<div class="irow"><span class="nm">${ijk(s)}<span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(s.n)}</span>${isNew(s)?'<span class="nw">NEW</span>':""}</span>${s.L.map((l,di)=>{const v=st.rec[s.n+"|"+di]||0;
-    return `<button class="st s${v}" data-n="${esc(s.n)}" data-d="${di}" aria-label="${esc(s.n)} ${DIFFS[di][0]} 레벨 ${l} ${LBL[v]}"><b>${v?TAG[v]:l}</b><small>${v?"Lv."+l:"–"}</small></button>`}).join("")}</div>`).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+  $("iList").innerHTML=f.length?f.map(s=>`<div class="irow"><span class="nm">${ijk(s)}<span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(DN(s.n))}</span>${isNew(s)?'<span class="nw">NEW</span>':""}</span>${s.L.map((l,di)=>{const v=st.rec[s.n+"|"+di]||0;
+    return `<button class="st s${v}" data-n="${esc(s.n)}" data-d="${di}" aria-label="${esc(DN(s.n))} ${DIFFS[di][0]} 레벨 ${l} ${LBL[v]}"><b>${v?TAG[v]:l}</b><small>${v?"Lv."+l:"–"}</small></button>`}).join("")}</div>`).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
 }
 $("iList").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const n=b.dataset.n,di=+b.dataset.d,cur=st.rec[n+"|"+di]||0;
   hist.push(JSON.stringify(st));const nv=iBrush==="cycle"?(cur+1)%4:+iBrush;setRec(n,di,nv);save();iRender();toast(`${n} ${DIFFS[di][0]} → ${LBL[nv]}`)});
@@ -1152,7 +1161,7 @@ const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(cs))}catch(e){}};
 const fmt=x=>(Math.floor(x*100)/100).toFixed(2);
 
 function cSongFill(q){const nq=(q||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"");const hit=s=>SM(s.n,q);
-  const list=all().filter(hit);$("cSong").innerHTML=`<option value="">${nq?`찾은 곡 ${list.length}개`:"곡 선택 안 함"}</option>`+Object.entries(BANDS).map(([k,[bn]])=>{const g=list.filter(s=>s.b===k);return g.length?`<optgroup label="${esc(bn)}">${g.map(s=>`<option value="${esc(s.n)}">${esc(s.n)}</option>`).join("")}</optgroup>`:""}).join("");
+  const list=all().filter(hit);$("cSong").innerHTML=`<option value="">${nq?`찾은 곡 ${list.length}개`:"곡 선택 안 함"}</option>`+Object.entries(BANDS).map(([k,[bn]])=>{const g=list.filter(s=>s.b===k);return g.length?`<optgroup label="${esc(bn)}">${g.map(s=>`<option value="${esc(s.n)}">${esc(DN(s.n))}</option>`).join("")}</optgroup>`:""}).join("");
   if(nq&&list.length===1){cs.song=list[0].n;autoTot();calc()}else if(cs.song&&list.some(s=>s.n===cs.song))$("cSong").value=cs.song}
 cSongFill("");
 $("cQ").addEventListener("input",e=>cSongFill(e.target.value));
@@ -1307,7 +1316,7 @@ function drawTier(){
     b.chips.forEach(p=>{const cx=LX+p.x,cy=y+14+p.y,v=R(p.s);c.fillStyle=stFill(c,v,cx,cy,p.w,CH);rrect(c,cx,cy,p.w,CH,12);c.fill();
       if(!v){c.strokeStyle=X.line;c.lineWidth=2;c.stroke()}
       c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill();
-      const fl=FL(p.s.n+"|"+d),tw=fl?36:0;c.save();c.beginPath();c.rect(cx,cy,p.w-12-tw,CH);c.clip();c.fillStyle=v===3?"#221a00":v?"#fff":X.ink;c.font=font(22);c.fillText(p.s.n,cx+32,cy+CH/2+8);c.restore();
+      const fl=FL(p.s.n+"|"+d),tw=fl?36:0;c.save();c.beginPath();c.rect(cx,cy,p.w-12-tw,CH);c.clip();c.fillStyle=v===3?"#221a00":v?"#fff":X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+32,cy+CH/2+8);c.restore();
       if(fl){const fx=cx+p.w-38,fy=cy+12;c.fillStyle=X.card;rrect(c,fx,fy,28,26,6);c.fill();c.strokeStyle=["","#e5364b","#d97a00","#2f9a42"][fl];c.lineWidth=2;c.stroke();c.fillStyle=c.strokeStyle;c.font=font(15,800);c.textAlign="center";c.fillText(FEEL[fl],fx+14,fy+19);c.textAlign="left"}});
     y+=b.h+14});
   c.fillStyle=X.mute;c.font=font(18);c.fillText(`${P().name||""}${P().name?" · ":""}${stamp()}`,PD,H-28);
@@ -1401,7 +1410,7 @@ async function drawProfile(){
     if(jk[i])c.drawImage(jk[i],x,ty,TW,TW);
     else{const g=c.createLinearGradient(x,ty,x+TW,ty+TW);g.addColorStop(0,bc);g.addColorStop(1,"#0d0b12");c.fillStyle=g;c.fillRect(x,ty,TW,TW);
       c.fillStyle="rgba(255,255,255,.9)";c.font=font(18,800);c.textAlign="center";
-      const words=b.s.n;c.fillText(clip(c,words,TW-20),x+TW/2,ty+TW/2+6)}
+      const words=DN(b.s.n);c.fillText(clip(c,words,TW-20),x+TW/2,ty+TW/2+6)}
     const sh=c.createLinearGradient(0,ty+TW-70,0,ty+TW);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.75)");c.fillStyle=sh;c.fillRect(x,ty+TW-70,TW,70);
     c.restore();
     // 순위
@@ -1415,7 +1424,7 @@ async function drawProfile(){
     // 점수
     c.textAlign="right";c.fillStyle="#fff";c.font=font(22,900);c.fillText(b.pt,x+TW-12,ty+TW-14);
     // 곡명
-    c.textAlign="left";c.fillStyle=G.ink;c.font=font(18,700);c.fillText(clip(c,b.s.n,TW-24),x+12,ty+TW+30);
+    c.textAlign="left";c.fillStyle=G.ink;c.font=font(18,700);c.fillText(clip(c,DN(b.s.n),TW-24),x+12,ty+TW+30);
     c.fillStyle=G.mute;c.font=font(14);c.fillText(clip(c,`${DIFFS[b.k][0]} ${b.lv}`,TW-24),x+12,ty+TW+54);
   });
   // ---- 꼬리말
@@ -1485,7 +1494,7 @@ async function artRun(){if(artBusy)return;artBusy=true;artStat();let fails=0;
   artBusy=false;artStat();artFill2()}
 $("artOn").checked=artOn;$("artOn").disabled=!ART_OK;
 $("artOn").addEventListener("change",e=>{artOn=e.target.checked;try{localStorage.setItem(KEY+"-arton",artOn?"1":"0")}catch(x){}render();iRender();artStat();if(artOn)artFill()});
-const artFill2=()=>{$("artSong").innerHTML=Object.entries(BANDS).map(([k,[bn]])=>`<optgroup label="${esc(bn)}">${all().filter(s=>s.b===k).map(s=>`<option value="${esc(s.n)}">${art[s.n]?.u?"":"(재킷 없음) "}${esc(s.n)}</option>`).join("")}</optgroup>`).join("")};
+const artFill2=()=>{$("artSong").innerHTML=Object.entries(BANDS).map(([k,[bn]])=>`<optgroup label="${esc(bn)}">${all().filter(s=>s.b===k).map(s=>`<option value="${esc(s.n)}">${art[s.n]?.u?"":"(재킷 없음) "}${esc(DN(s.n))}</option>`).join("")}</optgroup>`).join("")};
 const artCur=()=>all().find(s=>s.n===$("artSong").value);
 $("artSong").addEventListener("change",()=>{const s=artCur();$("artQ").value=s?`${s.n} ${ARTIST[s.b]||""}`:"";$("artRes").innerHTML=""});
 $("artFind").addEventListener("click",async()=>{const s=artCur();if(!s||!ART_OK)return;$("artRes").textContent="검색 중…";
@@ -1667,7 +1676,7 @@ function fAvgRender(sg,lvs){const P=fAvg.people,me=view?mine:st,bi=Object.keys(B
       return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"투표 없음"}</span><div>${gs.length?gs.map(({s,v})=>{const a=artU(s),tot=v.n||1;
         const bar=v.n?`<span class="vb" aria-hidden="true">${[1,2,3].map(k=>`<i style="width:${v.c[k]/tot*100}%;background:${FCOL[k]}"></i>`).join("")}</span>`:"";
         const lab=v.n?`상 ${v.c[1]} · 중 ${v.c[2]} · 하 ${v.c[3]}`:"";
-        return `<span class="fs fav" title="${esc(s.n)} ${lab}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(s.n)}${bar}${v.n?`<span class="vt">${[1,2,3].filter(k=>v.c[k]).map(k=>FEEL[k]+v.c[k]).join(" ")}</span>`:""}${v.my&&v.n&&v.my!==v.cat?`<span class="me">나: ${FEEL[v.my]}</span>`:""}</span>`}).join(""):`<span class="none">—</span>`}</div></div>`}).join("")}</section>`}).join("")}
+        return `<span class="fs fav" title="${esc(s.n)} ${lab}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(DN(s.n))}${bar}${v.n?`<span class="vt">${[1,2,3].filter(k=>v.c[k]).map(k=>FEEL[k]+v.c[k]).join(" ")}</span>`:""}${v.my&&v.n&&v.my!==v.cat?`<span class="me">나: ${FEEL[v.my]}</span>`:""}</span>`}).join(""):`<span class="none">—</span>`}</div></div>`}).join("")}</section>`}).join("")}
 function fRender(){
   if($("feelView").hidden)return;
   document.documentElement.style.setProperty("--d",DIFFS[d][1]);
@@ -1681,7 +1690,7 @@ function fRender(){
     const done=g.filter(s=>FL(s.n+"|"+d)).length;
     return `<section class="fRow"><div class="fHead"><b>${l}</b><small>${done}/${g.length}곡 분류</small></div>${FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);
       return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"미분류"}</span><div>${gs.length?gs.map(s=>{const id=s.n+"|"+d,a=artU(s);
-        return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(s.n)}</button>`}).join(""):`<span class="none">없음</span>`}</div></div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+        return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(DN(s.n))}</button>`}).join(""):`<span class="none">없음</span>`}</div></div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
 }
 function fPickShow(){const id=fSel;if(!id){$("fPick").hidden=true;return}
   const n=id.slice(0,id.lastIndexOf("|")),cur=FL(id);
@@ -1749,7 +1758,7 @@ function drawFeel(){
       if(!ln.chips.length){c.fillStyle=X.mute;c.font=font(18);c.fillText("없음",LX,ly+ln.h/2+6)}
       ln.chips.forEach(p=>{const cx=LX+p.x,cy=ly+10+p.y;c.fillStyle=X.bg;rrect(c,cx,cy,p.w,CH,12);c.fill();c.strokeStyle=ln.f?col:X.line;c.lineWidth=2;c.stroke();
         c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill();
-        c.save();c.beginPath();c.rect(cx,cy,p.w-10,CH);c.clip();c.fillStyle=X.ink;c.font=font(22);c.fillText(p.s.n,cx+32,cy+CH/2+8);c.restore()});
+        c.save();c.beginPath();c.rect(cx,cy,p.w-10,CH);c.clip();c.fillStyle=X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+32,cy+CH/2+8);c.restore()});
       ly+=ln.h});
     y+=b.h+14});
   c.fillStyle=X.mute;c.font=font(18);c.fillText(`${P().name||""}${P().name?" · ":""}${stamp()} · 비공식 팬 도구`,PD,H-24);
@@ -1868,7 +1877,7 @@ function gkRender(){const q=$("gkQ").value.trim(),bd=$("gkB").value;
     if(i.mix)notes.push("JUST · COMBO · LUCK 한 개씩 (순서는 자료에 없음)");
     if(i.none)notes.push("구간 자료 없음");
     if(i.mine)notes.push(`<span class="mine">내가 고침</span><button data-reset="${nm}">원래대로</button>`);
-    return `<li class="gkRow"><span class="gkN"><span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${nm}</span></span><span class="gkS">${cells}</span>${notes.length?`<span class="gkNote">${notes.join("")}</span>`:""}</li>`}).join(""):'<li class="scEmpty">조건에 맞는 곡이 없어요.</li>'}
+    return `<li class="gkRow"><span class="gkN"><span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(DN(s.n))}</span></span><span class="gkS">${cells}</span>${notes.length?`<span class="gkNote">${notes.join("")}</span>`:""}</li>`}).join(""):'<li class="scEmpty">조건에 맞는 곡이 없어요.</li>'}
 $("gkQ").addEventListener("input",gkRender);$("gkB").addEventListener("change",gkRender);
 $("gkT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gkT=b.dataset.t;for(const x of $("gkT").children)x.setAttribute("aria-pressed",x===b);gkRender()});
 $("gkList").addEventListener("click",e=>{const r=e.target.closest("[data-reset]");if(r){delete myGek[r.dataset.reset];gkSave();gkRender();toast("원래 자료로 돌렸어요",1);return}
@@ -1895,7 +1904,7 @@ const scLeft=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),hh
 const SCK={event:"이벤트",gacha:"가챠"};
 function scCard(x,now){const s=scT(x.s),e=scT(x.e),on=now>=s,bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad";
   const left=on?e-now:s-now,pc=on?Math.min(100,(now-s)/(e-s)*100):0,soon=on&&left<864e5;
-  const song=x.song&&all().some(t=>t.n===x.song)?`<button class="pill" data-det="${esc(x.song)}" style="justify-self:start;min-height:40px">${esc(x.song)} 기록 보기</button>`:"";
+  const song=x.song&&all().some(t=>t.n===x.song)?`<button class="pill" data-det="${esc(x.song)}" style="justify-self:start;min-height:40px">${esc(DN(x.song))} 기록 보기</button>`:"";
   return `<article class="scCard" style="--bc:${bc}"><span class="tg"><i>${SCK[x.k]||x.k}</i>${x.b!=="etc"?esc(BANDS[x.b][0]):""}</span><b class="t">${esc(x.n)}</b>
   <span class="tm">${scFmt(s)} ~ ${scFmt(e)}</span>
   <span class="cd${soon?" soon":""}">${scLeft(left)}<small>${on?"남음":"뒤 시작"}</small></span>
@@ -1919,6 +1928,14 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("moreSh").hidden)moreClos
 function moreMark(v){const on=TOOLV.includes(v);if(on)$("tMore").setAttribute("aria-current","page");else $("tMore").removeAttribute("aria-current");
   $("tMoreT").textContent=on?{calc:"정확도",ofs:"보정",gek:"격주",sched:"일정"}[v]:"도구";
   $("moreSh").querySelectorAll("a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+/* ---- 곡 제목: 원문 / 한글 ---- */
+function koSync(){$("koV").textContent=nameKo?"한글":"원문";$("koT").setAttribute("aria-pressed",nameKo);
+  document.querySelectorAll("[data-ko]").forEach(b=>b.setAttribute("aria-pressed",String(nameKo===(b.dataset.ko==="1"))))}
+function koSet(v){if(nameKo===v)return;nameKo=v;try{localStorage.setItem(KEY+"-ko",v?"1":"0")}catch(e){}koSync();
+  if(typeof cSongFill==="function")cSongFill($("cQ").value);route();toast(v?"곡 제목을 한글로 보여 줘요":"곡 제목을 원문으로 보여 줘요",1)}
+$("koT").addEventListener("click",()=>koSet(!nameKo));
+$("moreSh").querySelector(".koRow").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-ko]");if(b)koSet(b.dataset.ko==="1")});
+koSync();
 /* ---- 화면 전환 ---- */
 function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched"].includes(h)?h:"tier";
   $("ofsView").hidden=v!=="ofs";
