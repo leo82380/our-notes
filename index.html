@@ -452,6 +452,11 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 #feelView{padding-bottom:150px}
 .fPick p{margin:0;display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
 .fPick p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;padding-left:4px}
+.shNote{margin:6px 0 10px;padding:9px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(184,203,255,.1);color:var(--ink);font-size:13.5px;line-height:1.5}
+.shNote b{color:#b8cbff}
+.fs.flash{animation:shFl 1.6s ease-out}
+@keyframes shFl{0%{outline:3px solid #b8cbff;outline-offset:2px;transform:scale(1.06)}100%{outline:3px solid transparent;outline-offset:2px;transform:none}}
+#fShBtn[aria-pressed=true]{background:var(--grad);color:var(--gradT)}
 .fPick p button{flex:none;border:0;background:transparent;color:var(--mute);font-size:22px;min-width:40px;min-height:32px}
 .fPick .act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .fPick .act button{min-height:46px;border-radius:12px;border:2px solid var(--lc);background:transparent;color:var(--lc);font-weight:800;font-size:15px}
@@ -469,8 +474,10 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
       <select id="fKind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option></select>
       <button class="pill" id="expFeel">이미지로 저장</button>
       <button class="pill" id="fMgBtn" aria-expanded="false">여러 명 평균</button>
+      <button class="pill" id="fShBtn" aria-pressed="false" hidden>같이 편집</button>
     </div>
   </div>
+  <p class="shNote" id="fShNote" hidden aria-live="polite"></p>
   <section class="ofsCard fMg" id="fMg" hidden aria-labelledby="fMgH">
     <h2 id="fMgH">여러 명 체감 평균</h2>
     <p class="sub">각자 체감을 나눈 뒤 <b>내 기록 → 공유 링크 만들기</b>로 링크를 만들어 모아 주세요. 링크들을 아래에 붙여 넣으면 곡마다 상 · 중 · 하 투표를 모아 평균을 내요. 링크에 든 기록은 바뀌지 않아요.</p>
@@ -960,7 +967,7 @@ const DN=n=>(nameKo&&JP.test(n)&&koName(n))||n;/* 영어 제목은 그대로 */
 const all=()=>BASE.map(([n,b,c,...L])=>({n,b,c,L,t:ADDED[n]})).concat(st.extra.map(x=>({n:x.n,b:x.b,c:0,L:x.L,t:x.t})));
 const isNew=s=>{if(!s.t)return false;const t=typeof s.t==="number"?new Date(s.t):new Date(+s.t.slice(0,4),+s.t.slice(5,7)-1,+s.t.slice(8,10));return (Date.now()-t)/864e5<NEW_DAYS};
 const kindOk=(s,k)=>k==="all"||(k==="orig"&&!s.c)||(k==="cover"&&s.c)||(k==="new"&&isNew(s));
-const FL=id=>(st.feel||{})[id]||0;
+let fSh=null;const FL=id=>((fSh&&!$("feelView").hidden?fSh.map:st.feel)||{})[id]||0;
 /* 앨범 재킷: GitHub Pages 같은 일반 호스팅에서만 켜져요 (Claude 아티팩트는 외부 이미지를 막아요) */
 const ART_OK=!/claudeusercontent|frame\./.test(location.hostname)&&/^https?:$/.test(location.protocol);
 const AK=KEY+"-art";let art={};try{art=JSON.parse(localStorage.getItem(AK))||{}}catch(e){}
@@ -1710,7 +1717,7 @@ function fdMove(x,y){if(!fd?.on)return;fd.x=x;fd.y=y;fd.g.style.transform=`trans
 function fdScroll(){if(!fd?.on)return;const y=fd.y,h=innerHeight,e=70;const v=y<e?-(e-y)/3:y>h-e-60?(y-(h-e-60))/3:0;if(v){scrollBy(0,v);fdMove(fd.x,fd.y)}requestAnimationFrame(fdScroll)}
 function fdEnd(drop){if(!fd)return;clearTimeout(fd.t);if(fd.on){const id=fd.id,ln=fd.lane;fd.g.remove();document.body.classList.remove("fDragging");
     document.querySelector(".fs.dragSrc")?.classList.remove("dragSrc");fd.lane?.classList.remove("dropOn");fdJust=true;setTimeout(()=>fdJust=false,50);
-    if(drop&&ln&&view)toast("공유 받은 기록은 볼 수만 있어요");else if(drop&&ln){const f=+ln.dataset.f;if(FL(id)!==f){hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save();toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)}fRender()}}
+    if(drop&&ln&&view)toast("공유 받은 기록은 볼 수만 있어요");else if(drop&&ln){const f=+ln.dataset.f;if(FL(id)!==f){if(fSh)shSet(id,f);else{hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)}fRender()}}
   fd=null}
 $("fBoard").addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;const c=e.target.closest(".fs");if(!c)return;fd={id:c.dataset.id,chip:c,sx:e.clientX,sy:e.clientY,on:false}});
 addEventListener("pointermove",e=>{if(!fd||e.pointerType!=="mouse")return;if(!fd.on&&Math.hypot(e.clientX-fd.sx,e.clientY-fd.sy)>6)fdStart(fd.chip,e.clientX,e.clientY);else fdMove(e.clientX,e.clientY)});
@@ -1724,8 +1731,31 @@ $("fBoard").addEventListener("touchcancel",()=>fdEnd(false));
 $("fBoard").addEventListener("contextmenu",e=>{if(e.target.closest(".fs"))e.preventDefault()});
 $("fBoard").addEventListener("click",e=>{if(fdJust)return;const b=e.target.closest(".fs");if(!b)return;fSel=fSel===b.dataset.id?"":b.dataset.id;fRender();fPickShow()});
 $("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!fSel)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}const f=+b.dataset.f,id=fSel;
-  if(FL(id)!==f){hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}
+  if(FL(id)!==f){if(fSh)shSet(id,f);else{hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}}
   fSel="";fRender();$("fPick").hidden=true;toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)});
+/* ---- 같이 편집(공용 체감판): 아티팩트에서만, 초대받은 사람끼리 실시간 ---- */
+const SHK=KEY+"-sh";let shDb=null,shUn=null,shCanW=true,shQ=Promise.resolve(),shFlash=new Set();
+const shHid=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h<<5)+h+id.charCodeAt(i))|0;return "c"+(h>>>0).toString(36)+"_"+id.length};
+function shNote(){const n=$("fShNote");if(!fSh){n.hidden=true;return}
+  const cnt=Object.keys(fSh.map).length;n.hidden=false;
+  n.innerHTML=`<b>같이 편집 중</b> · 이 화면은 초대받은 사람 모두가 같이 쓰는 공용 판이에요. 누가 곡을 옮기면 바로 보여요. 지금 ${cnt}개 채보가 분류돼 있어요.${shCanW?"":" <b>보기 전용</b>이라 옮길 수는 없어요."} 내 체감은 그대로 따로 있어요.`}
+function shSet(id,f){const m=fSh.map,prev=m[id]||0;if(f)m[id]=f;else delete m[id];
+  const ref=shDb.doc("feel/"+shHid(id));
+  shQ=shQ.then(()=>ref.set({k:id,f,t:Date.now()})).catch(e=>{if(f&&prev)m[id]=prev;else if(prev)m[id]=prev;else delete m[id];
+    toast(e&&e.code==="invalid_argument"?"공용 판은 편집 권한이 있는 사람만 옮길 수 있어요":"공용 판에 저장하지 못했어요");fRender()})}
+async function shOn(){if(fSh||!shDb)return;fSh={map:{}};$("fShBtn").setAttribute("aria-pressed","true");try{localStorage.setItem(SHK,"1")}catch(e){}
+  shNote();fRender();let first=true,tm=setTimeout(()=>{$("fShNote").textContent="공용 판을 아직 불러오지 못했어요. 연결을 확인해 주세요."},10000);
+  shUn=shDb.collection("feel").onSnapshot(sn=>{clearTimeout(tm);if(!fSh)return;
+    const map={};sn.docs.forEach(x=>{const v=x.data();if(v&&typeof v.k==="string"&&v.f>=1&&v.f<=3)map[v.k]=v.f});
+    if(!first)sn.docChanges().forEach(c=>{if(c.type!=="removed"&&!c.doc.metadata.hasPendingWrites){const v=c.doc.data();if(v&&typeof v.k==="string")shFlash.add(v.k)}});
+    first=false;fSh.map=map;shNote();fRender();
+    if(shFlash.size){const ids=[...shFlash];shFlash.clear();requestAnimationFrame(()=>ids.forEach(id=>{const el=[...$("fBoard").querySelectorAll(".fs")].find(b=>b.dataset.id===id);if(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}}))}},
+    e=>{clearTimeout(tm);toast("공용 판 연결이 끊겼어요. 다시 켜 주세요");shOff()})}
+function shOff(){if(shUn){try{shUn()}catch(e){}shUn=null}fSh=null;$("fShBtn").setAttribute("aria-pressed","false");try{localStorage.setItem(SHK,"0")}catch(e){}shNote();fRender()}
+$("fShBtn").addEventListener("click",()=>{if(fSh)shOff();else shOn()});
+(async()=>{try{if(!window.claude?.use)return;const [db,user]=await Promise.all([claude.use("db"),claude.use("user").catch(()=>null)]);if(!db)return;shDb=db;
+  try{const w=await user?.can?.("data.write");if(w===false)shCanW=false}catch(e){}
+  $("fShBtn").hidden=false;let on=false;try{on=localStorage.getItem(SHK)==="1"}catch(e){}if(on)shOn()}catch(e){}})();
 $("fPickX").addEventListener("click",()=>{fSel="";fRender();$("fPick").hidden=true});
 $("fDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;d=+b.dataset.d;try{localStorage.setItem(KEY+"-d",d)}catch(x){}fSel="";$("fPick").hidden=true;fRender()});
 $("fBand").addEventListener("change",e=>{fBand=e.target.value;fRender()});
