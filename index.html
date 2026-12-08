@@ -1763,9 +1763,12 @@ $("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if
 /* ---- 같이 편집(공용 체감판): 아티팩트에서만, 초대받은 사람끼리 실시간 ---- */
 const SHK=KEY+"-sh";let shDb=null,shUn=null,shCanW=true,shQ=Promise.resolve(),shFlash=new Set();
 const shHid=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h<<5)+h+id.charCodeAt(i))|0;return "c"+(h>>>0).toString(36)+"_"+id.length};
+function rmWho(){const fs=fSh,now=Date.now(),o=Object.values(fs.pres||{}).filter(v=>now-v.t<80000).map(v=>esc(v.n));
+  let h=`<br>접속 중 ${o.length+1}명 · <b>${esc(rmNick())}</b> (나) <button class="pill" id="fRoomNick" style="min-height:26px;padding:0 8px;font-size:12px">이름 바꾸기</button>${o.length?" · "+o.join(", "):""}`;
+  if(fs.last){const sn=fs.last.id.slice(0,fs.last.id.lastIndexOf("|"));h+=`<br>마지막 변경: ${esc(fs.last.n)}님이 ${esc(DN(sn))} → ${fs.last.f?FEEL[fs.last.f]:"미분류"}`}return h}
 function shNote(){const n=$("fShNote");if(!fSh){n.hidden=true;return}
   const cnt=Object.keys(fSh.map).length;n.hidden=false;
-  if(fSh.room){n.innerHTML=`<b>방 ${esc(fSh.room)}</b> · 같은 코드로 들어온 사람과 한 판을 같이 써요. ${fSh.on?"연결됨":"연결 중…"} · ${cnt}개 채보가 분류돼 있어요. <button class="pill" id="fShOut" style="min-height:30px;padding:0 10px;font-size:12.5px">내보내기</button> <button class="pill" id="fRoomCopy" style="min-height:30px;padding:0 10px;font-size:12.5px">초대 링크 복사</button> <button class="pill" id="fRoomLeave" style="min-height:30px;padding:0 10px;font-size:12.5px">나가기</button><br><small>코드를 아는 사람은 누구나 고칠 수 있어요. 내 체감은 그대로 따로 있어요.</small>`;return}
+  if(fSh.room){n.innerHTML=`<b>방 ${esc(fSh.room)}</b> · 같은 코드로 들어온 사람과 한 판을 같이 써요. ${fSh.on?"연결됨":"연결 중…"} · ${cnt}개 채보가 분류돼 있어요. <button class="pill" id="fShOut" style="min-height:30px;padding:0 10px;font-size:12.5px">내보내기</button> <button class="pill" id="fRoomCopy" style="min-height:30px;padding:0 10px;font-size:12.5px">초대 링크 복사</button> <button class="pill" id="fRoomLeave" style="min-height:30px;padding:0 10px;font-size:12.5px">나가기</button>${rmWho()}<br><small>코드를 아는 사람은 누구나 고칠 수 있어요. 내 체감은 그대로 따로 있어요.</small>`;return}
   n.innerHTML=`<b>같이 편집 중</b> · <button class="pill" id="fShOut" style="min-height:30px;padding:0 10px;font-size:12.5px">내보내기</button> 이 화면은 초대받은 사람 모두가 같이 쓰는 공용 판이에요. 누가 곡을 옮기면 바로 보여요. 지금 ${cnt}개 채보가 분류돼 있어요.${shCanW?"":" <b>보기 전용</b>이라 옮길 수는 없어요."} 내 체감은 그대로 따로 있어요.`}
 function shSet(id,f){if(fSh.room){rmSet(id,f);return}const m=fSh.map,prev=m[id]||0;if(f)m[id]=f;else delete m[id];
   const ref=shDb.doc("feel/"+shHid(id));
@@ -1792,28 +1795,42 @@ const rmCache=c=>KEY+"-rm-"+c;
 function rmApply(fs,list,live){let any=false;for(const e of list){if(!Array.isArray(e)||typeof e[0]!=="string"||e[0].length>200)continue;const k=e[0],f=e[1]|0,t=+e[2]||0;if(f<0||f>3)continue;
     if(t>=(fs.t[k]||0)){const was=fs.map[k]||0;fs.t[k]=t;if(f)fs.map[k]=f;else delete fs.map[k];if(was!==f){any=true;if(live)fs.fl.add(k)}}}return any}
 function rmSave(fs){try{localStorage.setItem(rmCache(fs.room),JSON.stringify({m:fs.map,t:fs.t}))}catch(e){}}
-function rmSend(list){const body=JSON.stringify({c:rmCid,b:list});return fetch(RMH+"ournotes-"+fSh.room,{method:"POST",body}).then(r=>{if(!r.ok)throw new Error(r.status)})}
-function rmSet(id,f){const fs=fSh,t=Date.now();rmApply(fs,[[id,f,t]],false);rmSave(fs);rmQ.push([id,f,t]);clearTimeout(rmT);
+const rmNick=()=>{let n="";try{n=(localStorage.getItem(KEY+"-nick")||"").trim()}catch(e){}if(!n)n=(P().name||"").trim();return(n||"손님"+rmCid.slice(0,3)).slice(0,12)};
+const rmPost=o=>fetch(RMH+"ournotes-"+(fSh&&fSh.room||""),{method:"POST",body:JSON.stringify({c:rmCid,n:rmNick(),...o}),keepalive:true}).catch(()=>0);
+const rmPing=()=>{if(fSh&&fSh.room&&!document.hidden)rmPost({p:1})};
+function rmSend(list){const body=JSON.stringify({c:rmCid,n:rmNick(),b:list});return fetch(RMH+"ournotes-"+fSh.room,{method:"POST",body}).then(r=>{if(!r.ok)throw new Error(r.status)})}
+function rmSet(id,f){const fs=fSh,t=Date.now();rmApply(fs,[[id,f,t]],false);fs.last={n:rmNick(),id,f};rmSave(fs);shNote();rmQ.push([id,f,t]);clearTimeout(rmT);
   rmT=setTimeout(async()=>{const list=rmQ.splice(0);if(!list.length)return;try{for(let i=0;i<list.length;i+=30)await rmSend(list.slice(i,i+30))}catch(e){toast("방에 보내지 못했어요. 연결을 확인해 주세요")}},350)}
-function rmClose(){clearTimeout(rmT);if(rmES){rmES.close();rmES=null}rmQ=[]}
+function rmClose(){clearTimeout(rmT);if(fSh&&fSh.room){rmPost({bye:1});clearInterval(fSh.tp);clearInterval(fSh.te)}if(rmES){rmES.close();rmES=null}rmQ=[]}
 function rmJoin(code){code=String(code||"").trim().toLowerCase();if(!rmOk(code)){$("fRoomSt").textContent="방 코드는 영문 소문자와 숫자 6~24자예요.";return}
   if(fSh)shOff();let c={m:{},t:{}};try{c=JSON.parse(localStorage.getItem(rmCache(code))||"{}");c.m=c.m||{};c.t=c.t||{}}catch(e){c={m:{},t:{}}}
-  const fs=fSh={room:code,map:{...c.m},t:{...c.t},fl:new Set(),on:false};try{localStorage.setItem(RMK,code)}catch(e){}
+  const fs=fSh={room:code,map:{...c.m},t:{...c.t},fl:new Set(),on:false,pres:{},last:null,tp:0,te:0};try{localStorage.setItem(RMK,code)}catch(e){}
   $("fShBtn").setAttribute("aria-pressed","true");$("fRoom").hidden=true;$("fRoomIn").value=code;shNote();fRender();
   let live=false,tm=setTimeout(()=>{if(fSh===fs&&!fs.on)$("fShNote").insertAdjacentHTML("beforeend","<br>아직 연결되지 않았어요. 인터넷이 되는지, 중계 서버가 막힌 네트워크는 아닌지 확인해 주세요.")},10000);
   const es=rmES=new EventSource(RMH+"ournotes-"+code+"/sse?since=12h");
-  es.addEventListener("open",()=>{if(fSh!==fs)return;clearTimeout(tm);fs.on=true;shNote();
+  es.addEventListener("open",()=>{if(fSh!==fs)return;clearTimeout(tm);fs.on=true;shNote();rmPing();clearInterval(fs.tp);clearInterval(fs.te);fs.tp=setInterval(rmPing,25000);fs.te=setInterval(()=>{if(fSh===fs)shNote()},10000);
     setTimeout(()=>{if(fSh!==fs)return;live=true;
       const mine=Object.keys(fs.map).map(k=>[k,fs.map[k],fs.t[k]||Date.now()]);// 서버 기록이 12시간 지나 비었을 때 내 기록으로 다시 채워 줘요
       (async()=>{try{for(let i=0;i<mine.length;i+=30)await rmSend(mine.slice(i,i+30))}catch(e){}})()},1500)});
   es.addEventListener("message",ev=>{if(fSh!==fs)return;let o;try{o=JSON.parse(ev.data)}catch(e){return}if(!o||o.event!=="message")return;
-    let m;try{m=JSON.parse(o.message)}catch(e){return}if(!m||!Array.isArray(m.b))return;
-    const ch=rmApply(fs,m.b.slice(0,60),live&&m.c!==rmCid);if(ch){rmSave(fs);shNote();fRender();
+    let m;try{m=JSON.parse(o.message)}catch(e){return}if(!m||typeof m.c!=="string")return;
+    const nm=typeof m.n==="string"?m.n.slice(0,12):"";
+    if(m.p||m.bye){if(m.c===rmCid)return;const age=o.time?Date.now()-o.time*1000:0;
+      if(m.bye){delete fs.pres[m.c];shNote();return}
+      if(age>80000)return;const isNew=!fs.pres[m.c];fs.pres[m.c]={n:nm||"손님",t:Date.now()};shNote();
+      if(isNew&&live)setTimeout(rmPing,300+Math.random()*1200);return}
+    if(!Array.isArray(m.b))return;
+    if(m.c!==rmCid&&nm){const o2=fs.pres[m.c];fs.pres[m.c]={n:nm,t:o.time&&Date.now()-o.time*1000>80000?(o2?o2.t:0):Date.now()}}
+    const lastE=m.b[m.b.length-1];if(nm&&Array.isArray(lastE)&&typeof lastE[0]==="string")fs.last={n:nm,id:lastE[0].slice(0,200),f:lastE[1]|0};
+    const ch=rmApply(fs,m.b.slice(0,60),live&&m.c!==rmCid);if(ch&&live&&m.c!==rmCid&&fs.last&&nm){const sn=fs.last.id.slice(0,fs.last.id.lastIndexOf("|"));toast(`${nm}님이 ${DN(sn)}을(를) ${fs.last.f?FEEL[fs.last.f]:"미분류"}로 옮겼어요`)}
+    if(ch||fs.last){rmSave(fs);shNote();}if(ch){fRender();
       if(fs.fl.size){const ids=[...fs.fl];fs.fl.clear();requestAnimationFrame(()=>ids.forEach(id=>{const el=[...$("fBoard").querySelectorAll(".fs")].find(b=>b.dataset.id===id);if(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}}))}}});
   es.addEventListener("error",()=>{if(fSh===fs&&fs.on){fs.on=false;shNote()}})}
 function rmInit(){$("fShBtn").hidden=false;
   let code="";try{const u=new URLSearchParams(location.search).get("room");if(u&&rmOk(u.toLowerCase()))code=u.toLowerCase();else code=localStorage.getItem(RMK)||""}catch(e){}
   if(code&&rmOk(code)){if(location.hash.slice(1)!=="feel"&&new URLSearchParams(location.search).get("room"))location.hash="#feel";rmJoin(code)}}
+addEventListener("pagehide",()=>{if(fSh&&fSh.room)rmPost({bye:1})});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)rmPing()});
 $("fRoomNew").addEventListener("click",()=>rmJoin(rmNew()));
 $("fRoomGo").addEventListener("click",()=>rmJoin($("fRoomIn").value));
 $("fRoomIn").addEventListener("keydown",e=>{if(e.key==="Enter")rmJoin($("fRoomIn").value)});
@@ -1823,6 +1840,7 @@ function feelImport(raw){let o;try{o=JSON.parse(decodeURIComponent(escape(atob(r
   for(const [k,v] of Object.entries(o)){const i=k.lastIndexOf("|"),nm=k.slice(0,i),di=+k.slice(i+1);if(i>0&&ok.has(nm)&&di>=0&&di<=3&&(v===1||v===2||v===3)){add[k]=v;n++}}
   if(!n)throw 0;hist.push(JSON.stringify(st));st.feel={...(st.feel||{}),...add};save();refreshAll();return n}
 $("fShNote").addEventListener("click",async e=>{if(e.target.closest("#fShOut")&&fSh){const c=feelCode(fSh.map);try{await navigator.clipboard.writeText(c);toast("체감 코드를 복사했어요. 내 기록 → 백업의 불러오기에 붙여넣으세요")}catch(x){prompt("이 코드를 복사해 두세요",c)}return}
+  if(e.target.closest("#fRoomNick")){const v=prompt("방에서 보일 이름",rmNick());if(v!==null){try{localStorage.setItem(KEY+"-nick",v.trim().slice(0,12))}catch(x){}shNote();rmPing()}return}
   if(e.target.closest("#fRoomLeave")){shOff();return}
   if(e.target.closest("#fRoomCopy")&&fSh?.room){const u=location.origin+location.pathname+"?room="+fSh.room+"#feel";try{await navigator.clipboard.writeText(u);toast("초대 링크를 복사했어요")}catch(x){prompt("이 링크를 복사해서 보내세요",u)}}});
 $("fPickX").addEventListener("click",()=>{fSel="";fRender();$("fPick").hidden=true});
