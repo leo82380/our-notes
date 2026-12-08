@@ -456,6 +456,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .shNote b{color:#b8cbff}
 .fs.flash{animation:shFl 1.6s ease-out}
 @keyframes shFl{0%{outline:3px solid #b8cbff;outline-offset:2px;transform:scale(1.06)}100%{outline:3px solid transparent;outline-offset:2px;transform:none}}
+#fRoomIn{flex:1 1 140px;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:rgba(13,18,48,.7);color:var(--ink);padding:0 12px;font-size:16px;letter-spacing:.04em}
 #fShBtn[aria-pressed=true]{background:var(--grad);color:var(--gradT)}
 .fPick p button{flex:none;border:0;background:transparent;color:var(--mute);font-size:22px;min-width:40px;min-height:32px}
 .fPick .act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -477,6 +478,12 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
       <button class="pill" id="fShBtn" aria-pressed="false" hidden>같이 편집</button>
     </div>
   </div>
+  <section class="ofsCard fMg" id="fRoom" hidden aria-labelledby="fRoomH">
+    <h2 id="fRoomH">같이 편집 · 방 코드</h2>
+    <p class="sub">방을 만들면 코드가 생겨요. 같은 코드로 들어온 사람끼리 한 판을 같이 보고 같이 옮겨요. 가입도 설치도 필요 없어요. <b>코드나 링크를 아는 사람은 누구나 고칠 수 있으니</b> 같이 할 사람한테만 보내세요. 기록은 공개 중계 서버에 12시간쯤 남고, 누가 들어오면 다시 채워져요.</p>
+    <div class="fMgRow"><input id="fRoomIn" maxlength="24" placeholder="방 코드" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="방 코드"><button class="pill b-ap" aria-pressed="true" id="fRoomGo">들어가기</button><button class="pill" id="fRoomNew">새 방 만들기</button></div>
+    <p class="ocrSt" id="fRoomSt" aria-live="polite"></p>
+  </section>
   <p class="shNote" id="fShNote" hidden aria-live="polite"></p>
   <section class="ofsCard fMg" id="fMg" hidden aria-labelledby="fMgH">
     <h2 id="fMgH">여러 명 체감 평균</h2>
@@ -1738,8 +1745,9 @@ const SHK=KEY+"-sh";let shDb=null,shUn=null,shCanW=true,shQ=Promise.resolve(),sh
 const shHid=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h<<5)+h+id.charCodeAt(i))|0;return "c"+(h>>>0).toString(36)+"_"+id.length};
 function shNote(){const n=$("fShNote");if(!fSh){n.hidden=true;return}
   const cnt=Object.keys(fSh.map).length;n.hidden=false;
+  if(fSh.room){n.innerHTML=`<b>방 ${esc(fSh.room)}</b> · 같은 코드로 들어온 사람과 한 판을 같이 써요. ${fSh.on?"연결됨":"연결 중…"} · ${cnt}개 채보가 분류돼 있어요. <button class="pill" id="fRoomCopy" style="min-height:30px;padding:0 10px;font-size:12.5px">초대 링크 복사</button> <button class="pill" id="fRoomLeave" style="min-height:30px;padding:0 10px;font-size:12.5px">나가기</button><br><small>코드를 아는 사람은 누구나 고칠 수 있어요. 내 체감은 그대로 따로 있어요.</small>`;return}
   n.innerHTML=`<b>같이 편집 중</b> · 이 화면은 초대받은 사람 모두가 같이 쓰는 공용 판이에요. 누가 곡을 옮기면 바로 보여요. 지금 ${cnt}개 채보가 분류돼 있어요.${shCanW?"":" <b>보기 전용</b>이라 옮길 수는 없어요."} 내 체감은 그대로 따로 있어요.`}
-function shSet(id,f){const m=fSh.map,prev=m[id]||0;if(f)m[id]=f;else delete m[id];
+function shSet(id,f){if(fSh.room){rmSet(id,f);return}const m=fSh.map,prev=m[id]||0;if(f)m[id]=f;else delete m[id];
   const ref=shDb.doc("feel/"+shHid(id));
   shQ=shQ.then(()=>ref.set({k:id,f,t:Date.now()})).catch(e=>{if(f&&prev)m[id]=prev;else if(prev)m[id]=prev;else delete m[id];
     toast(e&&e.code==="invalid_argument"?"공용 판은 편집 권한이 있는 사람만 옮길 수 있어요":"공용 판에 저장하지 못했어요");fRender()})}
@@ -1751,11 +1759,46 @@ async function shOn(){if(fSh||!shDb)return;fSh={map:{}};$("fShBtn").setAttribute
     first=false;fSh.map=map;shNote();fRender();
     if(shFlash.size){const ids=[...shFlash];shFlash.clear();requestAnimationFrame(()=>ids.forEach(id=>{const el=[...$("fBoard").querySelectorAll(".fs")].find(b=>b.dataset.id===id);if(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}}))}},
     e=>{clearTimeout(tm);toast("공용 판 연결이 끊겼어요. 다시 켜 주세요");shOff()})}
-function shOff(){if(shUn){try{shUn()}catch(e){}shUn=null}fSh=null;$("fShBtn").setAttribute("aria-pressed","false");try{localStorage.setItem(SHK,"0")}catch(e){}shNote();fRender()}
-$("fShBtn").addEventListener("click",()=>{if(fSh)shOff();else shOn()});
-(async()=>{try{if(!window.claude?.use)return;const [db,user]=await Promise.all([claude.use("db"),claude.use("user").catch(()=>null)]);if(!db)return;shDb=db;
+function shOff(){if(shUn){try{shUn()}catch(e){}shUn=null}if(fSh&&fSh.room){rmClose();try{localStorage.removeItem(KEY+"-room")}catch(e){}}fSh=null;$("fShBtn").setAttribute("aria-pressed","false");try{localStorage.setItem(SHK,"0")}catch(e){}shNote();fRender()}
+$("fShBtn").addEventListener("click",()=>{if(fSh)shOff();else if(shDb)shOn();else{const p=$("fRoom");p.hidden=!p.hidden;if(!p.hidden)$("fRoomIn").focus()}});
+(async()=>{try{if(!window.claude?.use){setTimeout(rmInit,0);return}const [db,user]=await Promise.all([claude.use("db"),claude.use("user").catch(()=>null)]);if(!db){setTimeout(rmInit,0);return}shDb=db;
   try{const w=await user?.can?.("data.write");if(w===false)shCanW=false}catch(e){}
   $("fShBtn").hidden=false;let on=false;try{on=localStorage.getItem(SHK)==="1"}catch(e){}if(on)shOn()}catch(e){}})();
+/* ---- 방 코드 방식(GitHub Pages 등, 계정 없이): ntfy.sh 공개 중계를 이용 ---- */
+const RMK=KEY+"-room",RMH="https://ntfy.sh/";let rmES=null,rmQ=[],rmT=0,rmCid=Math.random().toString(36).slice(2,10);
+const rmOk=c=>/^[a-z0-9]{6,24}$/.test(c);
+const rmNew=()=>{const A="abcdefghjkmnpqrstuvwxyz23456789",a=new Uint8Array(10);crypto.getRandomValues(a);return[...a].map(x=>A[x%A.length]).join("")};
+const rmCache=c=>KEY+"-rm-"+c;
+function rmApply(fs,list,live){let any=false;for(const e of list){if(!Array.isArray(e)||typeof e[0]!=="string"||e[0].length>200)continue;const k=e[0],f=e[1]|0,t=+e[2]||0;if(f<0||f>3)continue;
+    if(t>=(fs.t[k]||0)){const was=fs.map[k]||0;fs.t[k]=t;if(f)fs.map[k]=f;else delete fs.map[k];if(was!==f){any=true;if(live)fs.fl.add(k)}}}return any}
+function rmSave(fs){try{localStorage.setItem(rmCache(fs.room),JSON.stringify({m:fs.map,t:fs.t}))}catch(e){}}
+function rmSend(list){const body=JSON.stringify({c:rmCid,b:list});return fetch(RMH+"ournotes-"+fSh.room,{method:"POST",body}).then(r=>{if(!r.ok)throw new Error(r.status)})}
+function rmSet(id,f){const fs=fSh,t=Date.now();rmApply(fs,[[id,f,t]],false);rmSave(fs);rmQ.push([id,f,t]);clearTimeout(rmT);
+  rmT=setTimeout(async()=>{const list=rmQ.splice(0);if(!list.length)return;try{for(let i=0;i<list.length;i+=30)await rmSend(list.slice(i,i+30))}catch(e){toast("방에 보내지 못했어요. 연결을 확인해 주세요")}},350)}
+function rmClose(){clearTimeout(rmT);if(rmES){rmES.close();rmES=null}rmQ=[]}
+function rmJoin(code){code=String(code||"").trim().toLowerCase();if(!rmOk(code)){$("fRoomSt").textContent="방 코드는 영문 소문자와 숫자 6~24자예요.";return}
+  if(fSh)shOff();let c={m:{},t:{}};try{c=JSON.parse(localStorage.getItem(rmCache(code))||"{}");c.m=c.m||{};c.t=c.t||{}}catch(e){c={m:{},t:{}}}
+  const fs=fSh={room:code,map:{...c.m},t:{...c.t},fl:new Set(),on:false};try{localStorage.setItem(RMK,code)}catch(e){}
+  $("fShBtn").setAttribute("aria-pressed","true");$("fRoom").hidden=true;$("fRoomIn").value=code;shNote();fRender();
+  let live=false,tm=setTimeout(()=>{if(fSh===fs&&!fs.on)$("fShNote").insertAdjacentHTML("beforeend","<br>아직 연결되지 않았어요. 인터넷이 되는지, 중계 서버가 막힌 네트워크는 아닌지 확인해 주세요.")},10000);
+  const es=rmES=new EventSource(RMH+"ournotes-"+code+"/sse?since=12h");
+  es.addEventListener("open",()=>{if(fSh!==fs)return;clearTimeout(tm);fs.on=true;shNote();
+    setTimeout(()=>{if(fSh!==fs)return;live=true;
+      const mine=Object.keys(fs.map).map(k=>[k,fs.map[k],fs.t[k]||Date.now()]);// 서버 기록이 12시간 지나 비었을 때 내 기록으로 다시 채워 줘요
+      (async()=>{try{for(let i=0;i<mine.length;i+=30)await rmSend(mine.slice(i,i+30))}catch(e){}})()},1500)});
+  es.addEventListener("message",ev=>{if(fSh!==fs)return;let o;try{o=JSON.parse(ev.data)}catch(e){return}if(!o||o.event!=="message")return;
+    let m;try{m=JSON.parse(o.message)}catch(e){return}if(!m||!Array.isArray(m.b))return;
+    const ch=rmApply(fs,m.b.slice(0,60),live&&m.c!==rmCid);if(ch){rmSave(fs);shNote();fRender();
+      if(fs.fl.size){const ids=[...fs.fl];fs.fl.clear();requestAnimationFrame(()=>ids.forEach(id=>{const el=[...$("fBoard").querySelectorAll(".fs")].find(b=>b.dataset.id===id);if(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}}))}}});
+  es.addEventListener("error",()=>{if(fSh===fs&&fs.on){fs.on=false;shNote()}})}
+function rmInit(){$("fShBtn").hidden=false;
+  let code="";try{const u=new URLSearchParams(location.search).get("room");if(u&&rmOk(u.toLowerCase()))code=u.toLowerCase();else code=localStorage.getItem(RMK)||""}catch(e){}
+  if(code&&rmOk(code)){if(location.hash.slice(1)!=="feel"&&new URLSearchParams(location.search).get("room"))location.hash="#feel";rmJoin(code)}}
+$("fRoomNew").addEventListener("click",()=>rmJoin(rmNew()));
+$("fRoomGo").addEventListener("click",()=>rmJoin($("fRoomIn").value));
+$("fRoomIn").addEventListener("keydown",e=>{if(e.key==="Enter")rmJoin($("fRoomIn").value)});
+$("fShNote").addEventListener("click",async e=>{if(e.target.closest("#fRoomLeave")){shOff();return}
+  if(e.target.closest("#fRoomCopy")&&fSh?.room){const u=location.origin+location.pathname+"?room="+fSh.room+"#feel";try{await navigator.clipboard.writeText(u);toast("초대 링크를 복사했어요")}catch(x){prompt("이 링크를 복사해서 보내세요",u)}}});
 $("fPickX").addEventListener("click",()=>{fSel="";fRender();$("fPick").hidden=true});
 $("fDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;d=+b.dataset.d;try{localStorage.setItem(KEY+"-d",d)}catch(x){}fSel="";$("fPick").hidden=true;fRender()});
 $("fBand").addEventListener("change",e=>{fBand=e.target.value;fRender()});
