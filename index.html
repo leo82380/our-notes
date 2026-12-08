@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1230">
 <title>아워노트 도구</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 리듬게임 유저용 도구, 빠르고 밝게
    IDEA: 라이브 하우스 셋리스트 보드 — 레벨별 줄에 곡 스티커를 붙이고 색으로 클리어 표시
    PICTURE: 레벨 서열 보드 자체 + 상단 달성률 스택 바
    COLOUR and TYPE: 흰 바탕/밤엔 먹색, 난이도색(EASY 파랑·NORMAL 초록·HARD 주황·EXPERT 빨강), 클리어 하늘·FC 핑크·AP 금색
    LAYOUT: 제목·난이도·달성률 → 입력 도구 → 레벨 보드 → 추가·백업 */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#15131a);--card:light-dark(#fff,#201d27);--ink:light-dark(#18161c,#f1eef5);--mute:light-dark(#6c6774,#a29cad);--line:light-dark(#e7e3ea,#332e3c);--cl:#3aa7ff;--fc:#ff3d8b;--ap:#f2b705;--pink:#ff3d8b;--d:#e5364b}
+:root{color-scheme:dark;--bg:#0d1230;--card:#1a2150;--ink:#f2f4ff;--mute:#9ea8d4;--line:rgba(160,176,255,.2);--cl:#3aa7ff;--fc:#ff3d8b;--ap:#f2b705;--pink:#ff3d8b;--d:#e5364b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -849,6 +850,64 @@ details.ofsCard:not([open]){padding-block:4px}
   </div>
 </div>
 
+<style id="onTheme">
+/* 아워노트 느낌: 남색 무대 + 조명 줄기, 반투명 판, 라벤더→하늘 그라데이션 버튼, 반짝이(✦). 게임 그림·로고는 쓰지 않음 */
+:root{--glass:rgba(34,44,96,.78);--glass2:rgba(52,64,128,.62);--edge:rgba(190,205,255,.28);--grad:linear-gradient(180deg,#dfe6ff 0%,#a9c2ff 55%,#7fa6ff 100%);--gradT:#152050;--lvR:linear-gradient(180deg,#ff5a68,#c8283c);--num:"Barlow Condensed","M PLUS Rounded 1c",sans-serif}
+html{background:#0d1230}
+body{background:radial-gradient(120% 70% at 50% -10%,#2b3a86 0%,rgba(43,58,134,0) 60%),linear-gradient(180deg,#141b44 0%,#0d1230 45%,#0a0e26 100%) fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  linear-gradient(112deg,transparent 0 30%,rgba(130,170,255,.10) 36%,transparent 44%),
+  linear-gradient(68deg,transparent 0 55%,rgba(170,140,255,.09) 61%,transparent 69%),
+  linear-gradient(98deg,transparent 0 72%,rgba(120,220,255,.07) 77%,transparent 84%),
+  radial-gradient(40% 30% at 15% 100%,rgba(90,140,255,.22),transparent 70%),
+  radial-gradient(35% 25% at 90% 95%,rgba(160,120,255,.18),transparent 70%)}
+::selection{background:#7fa6ff;color:#0d1230}
+h1{font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(120,160,255,.35)}
+h1::before{content:"✦";display:inline-block;margin-right:.3em;font-size:.55em;vertical-align:.35em;color:#cfe0ff;text-shadow:0 0 12px #9cc0ff,0 0 2px #fff}
+.sub{color:var(--mute)}
+/* 판(카드) */
+.stats,.row,.box,.fRow,.irow,.ofsCard,.gkRow,.scCard,.lvjP,.sheet{background:var(--glass)!important;border:1px solid var(--edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,10,.25)}
+.det>*:first-child{background:#1a2254!important;border:1px solid var(--edge)}
+.song,.fs,.moreIn a{background:rgba(14,20,56,.7)!important;border-color:var(--edge)}
+/* 버튼 */
+.pill{background:rgba(20,28,72,.75);border:1px solid var(--edge);color:var(--ink)}
+.pill:hover{border-color:#a9c2ff}
+.pill[aria-pressed=true]:not(.b-cl):not(.b-fc):not(.b-ap):not(.b-feel){background:var(--grad);color:var(--gradT);border-color:#e6ecff;box-shadow:0 0 14px rgba(140,175,255,.45)}
+#fMgGo,#oApply,#shareBtn,.pill.prim{background:var(--grad)!important;color:var(--gradT)!important;border-color:#e6ecff!important;box-shadow:0 0 14px rgba(140,175,255,.4)}
+.diff{background:rgba(14,20,56,.6);border-width:1.5px}
+.diff[aria-pressed=true]{box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+input:not(#pName):not(#pRank):not(#pId),select,textarea{background:rgba(10,15,44,.8)!important;color:var(--ink)!important;border-color:var(--edge)!important}
+#pName,#pRank,#pId{color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#7f8ab8}
+/* 레벨: 빨간 Lv 배지 느낌 */
+.lv,.fHead{background:var(--lvR)!important}
+.lv b,.fHead b{font-family:var(--num);font-style:italic;font-weight:800;letter-spacing:.01em}
+.lv b::before,.fHead b::before{content:"Lv.";font-size:.5em;margin-right:2px;font-style:italic;opacity:.9}
+/* 숫자는 게임처럼 굵은 좁은 글꼴 */
+.stats b,.scCard .cd,.ofsRes b,#detAcc,.cd{font-family:var(--num)}
+/* 위쪽 메뉴 */
+.brand::before{content:"✦";margin-right:6px;color:#cfe0ff;text-shadow:0 0 10px #9cc0ff}
+.tab{background:rgba(20,28,72,.7);border-color:var(--edge);color:#dfe5ff}
+.tab[aria-current=page]{background:var(--grad);color:var(--gradT);border-color:#e6ecff;box-shadow:0 0 16px rgba(140,175,255,.5)}
+.tab svg{stroke:currentColor}
+.tools,.iBar{background:rgba(13,18,48,.85)!important;backdrop-filter:blur(10px)}
+.ihead{background:transparent!important}
+@media(max-width:600px){
+ .nav{background:rgba(12,17,46,.9)!important;border-top:1px solid var(--edge)!important;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+ .tab,.tab[aria-current=page]{background:transparent!important;box-shadow:none!important;border:0}
+ .tab{color:#8f9acb}
+ .tab[aria-current=page]{color:#fff}
+ .tab[aria-current=page] svg{stroke:#a9c2ff;filter:drop-shadow(0 0 6px #7fa6ff)}
+ .tab[aria-current=page]::after{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--grad)}
+ .nav .tab{position:relative}
+}
+.moreIn{background:#18205a!important;border-color:var(--edge)!important}
+.moreIn svg{stroke:#a9c2ff}
+.moreIn a[aria-current=page]{border-color:#a9c2ff!important;box-shadow:0 0 0 2px rgba(169,194,255,.35)}
+.toast{background:#1d2660!important;color:#fff!important;border:1px solid var(--edge)}
+a{color:#a9c2ff}
+</style>
 <script>
 {
 const BANDS={mygo:["MyGO!!!!!","#3388bb"],ave:["Ave Mujica","#8a1c3c"],yume:["夢限大みゅーたいぷ","#ff6fb5"],mill:["millsage","#38b28e"],dumb:["一家Dumb Rock!","#f08a24"],etc:["기타","#9aa3ad"]};
