@@ -1305,15 +1305,16 @@ const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,"0");return `${t.g
 const W=1080,PD=40;
 function legend(c,y){let x=PD;[["미기록",X.line],["클리어",X.cl],["FC",X.fc],["AP",X.ap]].forEach(([t,col])=>{c.fillStyle=col;rrect(c,x,y-16,20,20,5);c.fill();c.fillStyle=X.mute;c.font=font(20);c.fillText(t,x+28,y);x+=c.measureText(t).width+60})}
 
-function drawTier(){
+async function drawTier(){
   const songs=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
   const lvs=[...new Set(songs.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
   const R=s=>st.rec[s.n+"|"+d]||0,A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS);
   const cmp={game:(a,b)=>gi(a)-gi(b),feel:(a,b)=>(FL(a.n+"|"+d)||9)-(FL(b.n+"|"+d)||9),name:(a,b)=>a.n.localeCompare(b.n,"ja"),low:(a,b)=>(b.L[d-1]??0)-(a.L[d-1]??0),todo:(a,b)=>(R(a)?1:0)-(R(b)?1:0),best:(a,b)=>R(b)-R(a),acc:(a,b)=>A(b)-A(a)}[sortBy]||(()=>0);
+  const IM=await jkLoad(songs);
   const m=document.createElement("canvas").getContext("2d");m.font=font(22);
   const LX=PD+96,LW=W-PD-LX-14,CH=50,GAP=10;
   const blocks=lvs.map(l=>{const g=songs.filter(s=>s.L[d]===l).sort((a,b)=>cmp(a,b)||bi.indexOf(a.b)-bi.indexOf(b.b));let x=0,y=0;
-    const chips=g.map(s=>{let w=Math.min(LW,m.measureText(s.n).width+46+(FL(s.n+"|"+d)?36:0));if(x&&x+w>LW){x=0;y+=CH+GAP}const p={s,x,y,w};x+=w+GAP;return p});
+    const chips=g.map(s=>{let w=Math.min(LW,m.measureText(DN(s.n)).width+46+(IM[s.n]?24:0)+(FL(s.n+"|"+d)?36:0));if(x&&x+w>LW){x=0;y+=CH+GAP}const p={s,x,y,w};x+=w+GAP;return p});
     return{l,g,chips,h:Math.max(y+CH+28,96)}});
   const top=210,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+70;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
@@ -1330,8 +1331,8 @@ function drawTier(){
     c.font=font(17);c.fillText(`${b.g.filter(s=>R(s)).length}/${b.g.length}`,PD+42,y+b.h/2+34);c.textAlign="left";
     b.chips.forEach(p=>{const cx=LX+p.x,cy=y+14+p.y,v=R(p.s);c.fillStyle=stFill(c,v,cx,cy,p.w,CH);rrect(c,cx,cy,p.w,CH,12);c.fill();
       if(!v){c.strokeStyle=X.line;c.lineWidth=2;c.stroke()}
-      c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill();
-      const fl=FL(p.s.n+"|"+d),tw=fl?36:0;c.save();c.beginPath();c.rect(cx,cy,p.w-12-tw,CH);c.clip();c.fillStyle=v===3?"#221a00":v?"#fff":X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+32,cy+CH/2+8);c.restore();
+      const im=IM[p.s.n];if(im)jkDraw(c,im,cx+6,cy+6,CH-12);else{c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill()}
+      const fl=FL(p.s.n+"|"+d),tw=fl?36:0;c.save();c.beginPath();c.rect(cx,cy,p.w-12-tw,CH);c.clip();c.fillStyle=v===3?"#221a00":v?"#fff":X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+(im?CH+2:32),cy+CH/2+8);c.restore();
       if(fl){const fx=cx+p.w-38,fy=cy+12;c.fillStyle=X.card;rrect(c,fx,fy,28,26,6);c.fill();c.strokeStyle=["","#e5364b","#d97a00","#2f9a42"][fl];c.lineWidth=2;c.stroke();c.fillStyle=c.strokeStyle;c.font=font(15,800);c.textAlign="center";c.fillText(FEEL[fl],fx+14,fy+19);c.textAlign="left"}});
     y+=b.h+14});
   c.fillStyle=X.mute;c.font=font(18);c.fillText(`${P().name||""}${P().name?" · ":""}${stamp()}`,PD,H-28);
@@ -1345,6 +1346,8 @@ function bestList(){const out=[];for(const s of all())for(let k=0;k<4;k++){const
 const playerR=()=>bestList().slice(0,BEST_N).reduce((a,b)=>a+b.pt,0);
 const loadImg=(src,cors)=>new Promise(r=>{if(!src)return r(null);const i=new Image();if(cors)i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";
   const t=setTimeout(()=>r(null),6000);i.onload=()=>{clearTimeout(t);r(i)};i.onerror=()=>{clearTimeout(t);r(null)};i.src=src});
+const jkLoad=async list=>{const IM={};await Promise.all(list.map(async s=>{const a=artU(s);if(a){const im=await loadImg(a.u,true);if(im)IM[s.n]=im}}));return IM};
+const jkDraw=(c,im,x,y,z)=>{c.save();rrect(c,x,y,z,z,8);c.clip();c.drawImage(im,x,y,z,z);c.restore()};
 const clip=(c,t,w)=>{t=String(t);if(c.measureText(t).width<=w)return t;while(t.length&&c.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
 
 async function drawProfile(){
@@ -1810,13 +1813,14 @@ $("fDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if
 $("fBand").addEventListener("change",e=>{fBand=e.target.value;fRender()});
 $("fLv").addEventListener("change",e=>{fLv=e.target.value;fRender()});
 $("fKind").addEventListener("change",e=>{fKind=e.target.value;fRender()});
-function drawFeel(){
+async function drawFeel(){
   const sg=fSongs(),lvAll=[...new Set(sg.map(s=>s.L[d]))].sort((a,b)=>b-a),lvs=fLv==="all"?lvAll:[+fLv],bi=Object.keys(BANDS);
+  const IM=await jkLoad(sg.filter(s=>lvs.includes(s.L[d])));
   const m=document.createElement("canvas").getContext("2d");m.font=font(22);
   const LBW=70,LX=PD+84+LBW+14,LW=W-PD-LX-14,CH=46,GAP=8;
   const blocks=lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
     const lanes=FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);if(!f&&!gs.length)return null;let x=0,y=0;
-      const chips=gs.map(s=>{const w=Math.min(LW,m.measureText(s.n).width+44);if(x&&x+w>LW){x=0;y+=CH+GAP}const p={s,x,y,w};x+=w+GAP;return p});
+      const chips=gs.map(s=>{const w=Math.min(LW,m.measureText(DN(s.n)).width+44+(IM[s.n]?22:0));if(x&&x+w>LW){x=0;y+=CH+GAP}const p={s,x,y,w};x+=w+GAP;return p});
       return{f,chips,h:y+CH+20}}).filter(Boolean);
     return{l,g,lanes,h:lanes.reduce((a,b)=>a+b.h,0)}});
   const top=180,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
@@ -1836,8 +1840,8 @@ function drawFeel(){
       c.fillStyle=col;c.textAlign="center";c.font=font(ln.f?26:18,800);c.fillText(ln.f?FEEL[ln.f]:"미분류",PD+84+LBW/2,ly+ln.h/2+(ln.f?9:6));c.textAlign="left";
       if(!ln.chips.length){c.fillStyle=X.mute;c.font=font(18);c.fillText("없음",LX,ly+ln.h/2+6)}
       ln.chips.forEach(p=>{const cx=LX+p.x,cy=ly+10+p.y;c.fillStyle=X.bg;rrect(c,cx,cy,p.w,CH,12);c.fill();c.strokeStyle=ln.f?col:X.line;c.lineWidth=2;c.stroke();
-        c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill();
-        c.save();c.beginPath();c.rect(cx,cy,p.w-10,CH);c.clip();c.fillStyle=X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+32,cy+CH/2+8);c.restore()});
+        const im=IM[p.s.n];if(im)jkDraw(c,im,cx+5,cy+5,CH-10);else{c.fillStyle=BANDS[p.s.b][1];c.beginPath();c.arc(cx+18,cy+CH/2,6,0,7);c.fill()}
+        c.save();c.beginPath();c.rect(cx,cy,p.w-10,CH);c.clip();c.fillStyle=X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+(im?CH:32),cy+CH/2+8);c.restore()});
       ly+=ln.h});
     y+=b.h+14});
   c.fillStyle=X.mute;c.font=font(18);c.fillText(`${fSh?"같이 편집한 공용 판 · ":(P().name||"")+(P().name?" · ":"")}${stamp()} · 비공식 팬 도구`,PD,H-24);
