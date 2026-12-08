@@ -1840,7 +1840,7 @@ function drawFeel(){
         c.save();c.beginPath();c.rect(cx,cy,p.w-10,CH);c.clip();c.fillStyle=X.ink;c.font=font(22);c.fillText(DN(p.s.n),cx+32,cy+CH/2+8);c.restore()});
       ly+=ln.h});
     y+=b.h+14});
-  c.fillStyle=X.mute;c.font=font(18);c.fillText(`${P().name||""}${P().name?" · ":""}${stamp()} · 비공식 팬 도구`,PD,H-24);
+  c.fillStyle=X.mute;c.font=font(18);c.fillText(`${fSh?"같이 편집한 공용 판 · ":(P().name||"")+(P().name?" · ":"")}${stamp()} · 비공식 팬 도구`,PD,H-24);
   return cv;
 }
 $("expFeel").addEventListener("click",()=>exportImg(drawFeel,`아워노트 체감 서열표 ${DIFFS[d][0]} ${stamp()}.png`));
