@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:28:51.772Z",
+ "updated": "2026-12-09T01:36:01.640Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -359,40 +359,36 @@
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/32/0a/af/320aafa3-d156-522f-93bd-01b05541af3b/823375437567_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/%E5%BE%AE%E7%AC%91%E3%81%BF%E3%81%AE%E7%88%86%E5%BC%BE-cover/6812149720?i=6812149721&uo=4"
   },
-  "ハレ晴レユカイ": null
+  "ハレ晴レユカイ": null,
+  "叶有灯": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/09/db/92/09db9235-74da-8d2d-54a7-ec4397edc4d0/823375629009_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%8F%B6%E6%9C%89%E7%81%AF/6841285882?i=6841285884&uo=4"
+  }
  },
  "notFound": {
-  "ないものねだり": [
-   "ないものねだり / KANA-BOON",
-   "ないものねだり / 乃木坂46",
-   "ないものねだり / GO!GO!7188",
-   "ないものねだり (Cover ver.) / Rino Watanabe",
-   "ないものねだり (Cover) / ノートンビート",
-   "(MyGO!!!!! 전체 목록 140개 확인)"
-  ],
   "青春コンプレックス": [
    "青春コンプレックス / 結束バンド",
    "青春コンプレックス / Bow",
    "青春コンプレックス / GakuChannel",
    "青春コンプレックス / Okea",
    "青春コンプレックス / 雑音のない世界",
-   "(MyGO!!!!! 전체 목록 140개 확인)"
+   "(MyGO!!!!! 전체 목록 141개 확인)"
   ],
   "シャルル": [
    "シャルル (Cover) / J-POP CHANNEL PROJECT",
    "シャルル (Cover) / CocoTsuki",
    "シャルル (Cover Ver.) / Rino Watanabe",
    "シャルル (Cover ver.) / 平間美賀",
-   "シャルル / 96猫",
-   "(MyGO!!!!! 전체 목록 140개 확인)"
+   "シャルル / 富士葵",
+   "(MyGO!!!!! 전체 목록 141개 확인)"
   ],
   "ホワイトノイズ": [
    "ホワイトノイズ (Cover) / オルゴール・ポップスメドレー",
+   "ホワイトノイズ (Cover) / Smile Piano",
    "ホワイトノイズ / Official髭男dism",
    "ホワイトノイズ / ラグジュアリー オルゴール",
-   "ホワイトノイズ / SIX LOUNGE",
-   "ホワイトノイズ (Cover) / Smile Piano",
-   "(MyGO!!!!! 전체 목록 140개 확인)"
+   "ホワイトノイズ / Blue Mash",
+   "(MyGO!!!!! 전체 목록 141개 확인)"
   ],
   "空に歌えば": [
    "空に歌えば / amazarashi",
@@ -400,7 +396,7 @@
    "空に歌えば / Nothingman",
    "空に歌えば / リラクシュ",
    "空に歌えば(TV edit.) / amazarashi",
-   "(MyGO!!!!! 전체 목록 140개 확인)"
+   "(MyGO!!!!! 전체 목록 141개 확인)"
   ],
   "残酷な天使のテーゼ": [
    "残酷な天使のテーゼ (Cover) / Photon Maiden",
@@ -428,8 +424,8 @@
   ],
   "UNDEAD": [
    "UNDEAD (Cover) / 凪乃ましろ",
-   "UNDEAD (Cover) / オルゴール・ポップスメドレー",
    "UNDEAD / YOASOBI",
+   "UNDEAD (Cover) / オルゴール・ポップスメドレー",
    "UNDEAD / SUNGHANBIN",
    "UNDEAD / 麻婆豆腐",
    "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
@@ -444,9 +440,9 @@
   ],
   "ちゅ、多様性。": [
    "ちゅ、多様性。 (Cover) / Poppin'Party",
-   "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
    "ちゅ、多様性 (Cover) / 松チョコ",
    "ちゅ、多様性。 (Cover) / Party DJ's",
+   "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
    "ちゅ、多様性。 / コロムビア・オーケストラ",
    "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
   ],
@@ -462,8 +458,8 @@
    "PRETENDER (Cover) / Relax Lab",
    "Pretender (Cover) / Peaky P-key",
    "Pretender (Cover ver.) / acane",
-   "Pretender (Cover) / J-POP CHANNEL PROJECT",
    "Pretender (Cover) / オルゴール・ポップスメドレー",
+   "Pretender (Cover) / Dan098",
    "(millsage 전체 목록 21개 확인)"
   ],
   "ハレ晴レユカイ": [
