@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:36:01.640Z",
+ "updated": "2026-12-17T00:10:36.818Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -363,47 +363,59 @@
   "叶有灯": {
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/09/db/92/09db9235-74da-8d2d-54a7-ec4397edc4d0/823375629009_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/%E5%8F%B6%E6%9C%89%E7%81%AF/6841285882?i=6841285884&uo=4"
+  },
+  "DIVINE": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/fc/88/1dfc881b-d94d-03f5-2f6e-29d2de0da4bf/198704613470_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/divine/1826733222?i=1826733224&uo=4"
   }
  },
  "notFound": {
+  "ないものねだり": [
+   "ないものねだり / KANA-BOON",
+   "ないものねだり / 乃木坂46",
+   "ないものねだり / GO!GO!7188",
+   "ないものねだり (Cover ver.) / Rino Watanabe",
+   "ないものねだり (Cover) / ノートンビート",
+   "(MyGO!!!!! 전체 목록 142개 확인)"
+  ],
   "青春コンプレックス": [
    "青春コンプレックス / 結束バンド",
    "青春コンプレックス / Bow",
    "青春コンプレックス / GakuChannel",
    "青春コンプレックス / Okea",
    "青春コンプレックス / 雑音のない世界",
-   "(MyGO!!!!! 전체 목록 141개 확인)"
+   "(MyGO!!!!! 전체 목록 142개 확인)"
   ],
   "シャルル": [
-   "シャルル (Cover) / J-POP CHANNEL PROJECT",
    "シャルル (Cover) / CocoTsuki",
    "シャルル (Cover Ver.) / Rino Watanabe",
    "シャルル (Cover ver.) / 平間美賀",
    "シャルル / 富士葵",
-   "(MyGO!!!!! 전체 목록 141개 확인)"
+   "シャルル / 96猫",
+   "(MyGO!!!!! 전체 목록 142개 확인)"
   ],
   "ホワイトノイズ": [
+   "ホワイトノイズ / Blue Mash",
    "ホワイトノイズ (Cover) / オルゴール・ポップスメドレー",
-   "ホワイトノイズ (Cover) / Smile Piano",
    "ホワイトノイズ / Official髭男dism",
    "ホワイトノイズ / ラグジュアリー オルゴール",
-   "ホワイトノイズ / Blue Mash",
-   "(MyGO!!!!! 전체 목록 141개 확인)"
+   "ホワイトノイズ / 睡眠導入音楽",
+   "(MyGO!!!!! 전체 목록 142개 확인)"
   ],
   "空に歌えば": [
    "空に歌えば / amazarashi",
    "空に歌えば / 緑黄色社会",
-   "空に歌えば / Nothingman",
    "空に歌えば / リラクシュ",
+   "空に歌えば / Nothingman",
    "空に歌えば(TV edit.) / amazarashi",
-   "(MyGO!!!!! 전체 목록 141개 확인)"
+   "(MyGO!!!!! 전체 목록 142개 확인)"
   ],
   "残酷な天使のテーゼ": [
+   "残酷な天使のテーゼ (Cover) / Roselia",
    "残酷な天使のテーゼ (Cover) / Photon Maiden",
    "残酷な天使のテーゼ (Cover) / SALTY DOG",
    "残酷な天使のテーゼ / 高橋洋子",
    "残酷な天使のテーゼ (Cover) / 朝倉さや",
-   "残酷な天使のテーゼ / 中川 翔子",
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "ファタール": [
@@ -424,8 +436,8 @@
   ],
   "UNDEAD": [
    "UNDEAD (Cover) / 凪乃ましろ",
-   "UNDEAD / YOASOBI",
    "UNDEAD (Cover) / オルゴール・ポップスメドレー",
+   "UNDEAD / YOASOBI",
    "UNDEAD / SUNGHANBIN",
    "UNDEAD / 麻婆豆腐",
    "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
