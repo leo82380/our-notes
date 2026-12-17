@@ -1,7 +1,12 @@
 name: 재킷 불러오기
 
-# Actions 탭에서 "Run workflow"를 눌렀을 때만 실행돼요.
+# index.html(곡 목록)이 main에 올라갈 때 자동으로 실행돼요(재킷 없는 곡만 찾아요).
+# Actions 탭에서 "Run workflow"를 눌러 직접 실행할 수도 있어요.
+# 이 작업이 올리는 커밋(artwork.json)은 자동 실행을 다시 일으키지 않아요.
 on:
+  push:
+    branches: [main]
+    paths: ["index.html"]
   workflow_dispatch:
     inputs:
       missing_only:
@@ -29,7 +34,7 @@ jobs:
       - name: iTunes에서 재킷 주소 찾기
         run: node scripts/fetch-artwork.mjs
         env:
-          MISSING_ONLY: ${{ inputs.missing_only }}
+          MISSING_ONLY: ${{ github.event_name == 'push' && 'true' || inputs.missing_only }}
       - name: 바뀐 내용이 있으면 커밋
         run: |
           if git ls-files --error-unmatch artwork.json >/dev/null 2>&1 && git diff --quiet -- artwork.json; then
