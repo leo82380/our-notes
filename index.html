@@ -435,6 +435,13 @@ html{overflow-x:hidden}.box{overflow:hidden}
 .fHead+.lane{border-top:0}
 .lane>span{display:grid;place-items:center;font:800 15px/1 "Noto Sans KR",sans-serif;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent)}
 .lane[data-f="0"]>span{font-size:12px}
+.fColHead{display:grid;grid-template-columns:58px repeat(3,minmax(0,1fr));font:800 12.5px "Noto Sans KR",sans-serif;color:var(--mute);text-align:center;margin:0 0 4px}.fColHead b{font:inherit}.fColHead::before{content:""}
+.fColHead b:nth-child(1){color:#e0703c}.fColHead b:nth-child(3){color:#7b61d9}
+.lane>div.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:0;align-items:stretch}
+.cell{display:flex;flex-wrap:wrap;gap:6px;padding:8px 6px;min-height:48px;align-items:center;align-content:center;border-left:1px dashed var(--line)}.cell:first-child{border-left:0}
+.cell.dropCell{background:color-mix(in srgb,var(--lc) 22%,transparent);outline:2px dashed var(--lc);outline-offset:-3px}
+.fColsOn .fs{font-size:11.5px;min-width:0;overflow-wrap:anywhere;padding-right:6px}
+.fs .ft{font:800 10px/1 "Noto Sans KR",sans-serif;font-style:normal;padding:2px 4px;border-radius:5px;margin-left:2px;color:#fff;background:#e0703c}.fs .ft.t2{background:#7b61d9}
 .lane>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:48px;align-items:center}
 .lane:has(.none)>div{min-height:38px;padding-block:4px}
 .lane .none{font-size:12px;color:var(--mute);padding-left:4px}
@@ -473,6 +480,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
       <select id="fBand" class="pill" aria-label="밴드"></select>
       <select id="fLv" class="pill" aria-label="레벨"></select>
       <select id="fKind" class="pill" aria-label="곡 구분"><option value="all">전체 곡</option><option value="orig">오리지널</option><option value="cover">커버</option></select>
+      <button class="pill" id="fColBtn" aria-pressed="false">3열 보기</button>
       <button class="pill" id="expFeel">이미지로 저장</button>
       <button class="pill" id="fMgBtn" aria-expanded="false">여러 명 평균</button>
       <button class="pill" id="fShBtn" aria-pressed="false" hidden>같이 편집</button>
@@ -495,7 +503,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <div id="fBoard"></div>
   <div id="fAvg" hidden></div>
 </div>
-<div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickA"></div></div>
+<div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickA"></div><div class="act" id="fPickTy" aria-label="종류"></div></div>
 <style>
 .song{-webkit-touch-callout:none}
 .det{position:fixed;inset:0;z-index:45;background:rgba(10,8,14,.55);display:grid;place-items:center;padding:16px}
@@ -953,7 +961,7 @@ let st={rec:{},extra:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.rec)st=s;else{const o=JSON.parse(localStorage.getItem("ournotes-tier-v1"));if(o&&o.rec){for(const[k,v]of Object.entries(o.rec))st.rec[k.replace(/^[a-z]+:/,"")+"|3"]=v}}}catch(e){}
 const store=()=>{if(view)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const save=()=>{st.updated=Date.now();store()};
-st.feel=st.feel||{};
+st.feel=st.feel||{};st.ftype=st.ftype||{};
 let brush="cycle",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind="all",bview="",stf="all";
 try{const v=localStorage.getItem(KEY+"-view");if(v==="tile"||v==="list")bview=v}catch(e){}
 try{const o=JSON.parse(localStorage.getItem(KEY+"-sort"));if(o){sortBy=o.s||sortBy;lvOrder=o.l||lvOrder;kind=o.k||kind}}catch(e){}
@@ -975,7 +983,14 @@ const DN=n=>(nameKo&&JP.test(n)&&koName(n))||n;/* 영어 제목은 그대로 */
 const all=()=>BASE.map(([n,b,c,...L])=>({n,b,c,L,t:ADDED[n]})).concat(st.extra.map(x=>({n:x.n,b:x.b,c:0,L:x.L,t:x.t})));
 const isNew=s=>{if(!s.t)return false;const t=typeof s.t==="number"?new Date(s.t):new Date(+s.t.slice(0,4),+s.t.slice(5,7)-1,+s.t.slice(8,10));return (Date.now()-t)/864e5<NEW_DAYS};
 const kindOk=(s,k)=>k==="all"||(k==="orig"&&!s.c)||(k==="cover"&&s.c)||(k==="new"&&isNew(s));
-let fSh=null;const FL=id=>((fSh&&!$("feelView").hidden?fSh.map:st.feel)||{})[id]||0;
+let fSh=null;
+/* 체감 값: 상중하(1~3) + 종류(0 종합 / 1 피지컬 / 2 뇌지컬)×10 을 한 숫자로. 공용 판은 이 숫자 그대로 주고받아요 */
+const FV=id=>fSh&&!$("feelView").hidden?(fSh.map[id]||0):((st.feel||{})[id]||0)+10*((st.ftype||{})[id]||0);
+const FL=id=>FV(id)%10,FT=id=>Math.floor(FV(id)/10);
+const FTORD=[1,0,2],FTN=["종합","피지컬","뇌지컬"],FTS=["종합","피지컬 (체력)","뇌지컬 (인식난)"];
+let fCols=false;try{const c=localStorage.getItem(KEY+"-fc");fCols=c==null?innerWidth>=760:c==="1"}catch(e){}
+function fPut(id,f,t){const v=f+10*t;if(FV(id)===v)return false;
+  if(fSh)shSet(id,v);else{hist.push(JSON.stringify(st));st.feel=st.feel||{};st.ftype=st.ftype||{};if(f)st.feel[id]=f;else delete st.feel[id];if(t)st.ftype[id]=t;else delete st.ftype[id];save()}return true}
 /* 앨범 재킷: GitHub Pages 같은 일반 호스팅에서만 켜져요 (Claude 아티팩트는 외부 이미지를 막아요) */
 const ART_OK=!/claudeusercontent|frame\./.test(location.hostname)&&/^https?:$/.test(location.protocol);
 const AK=KEY+"-art";let art={};try{art=JSON.parse(localStorage.getItem(AK))||{}}catch(e){}
@@ -1148,10 +1163,10 @@ $("undo").addEventListener("click",()=>{if(!hist.length){$("addMsg").textContent
 $("copy").addEventListener("click",async()=>{let code;try{code=Z_OK?await packBackup():null}catch(e){code=null}
   if(!code)code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("code").value=code;
   try{await navigator.clipboard.writeText(code);$("bMsg").textContent="복사했어요. 다른 기기에서 붙여넣고 불러오기 하세요."}catch(e){$("bMsg").textContent="위 코드를 직접 복사해 주세요."}});
-$("load").addEventListener("click",async()=>{try{const raw=$("code").value.trim();if(/^체감:/.test(raw)){const n=feelImport(raw);$("bMsg").textContent=`체감 ${n}개를 내 체감에 합쳤어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`;return}const s=/^아워/.test(raw)?await unpackBackup(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s.rec)throw 0;hist.push(JSON.stringify(st));st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();render();$("bMsg").textContent="기록을 불러왔어요."}catch(e){$("bMsg").textContent="코드가 올바르지 않아요."}});
+$("load").addEventListener("click",async()=>{try{const raw=$("code").value.trim();if(/^체감:/.test(raw)){const n=feelImport(raw);$("bMsg").textContent=`체감 ${n}개를 내 체감에 합쳤어요. 되돌리기로 이전 상태로 돌아갈 수 있어요.`;return}const s=/^아워/.test(raw)?await unpackBackup(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s.rec)throw 0;hist.push(JSON.stringify(st));st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},ftype:s.ftype||{},profile:s.profile||st.profile,updated:s.updated};save();render();$("bMsg").textContent="기록을 불러왔어요."}catch(e){$("bMsg").textContent="코드가 올바르지 않아요."}});
 /* ---- 파일 백업 (JSON) ---- */
 function applyBackup(s){if(!s||typeof s!=="object"||!s.rec)throw 0;hist.push(JSON.stringify(st));
-  st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},profile:s.profile||st.profile,updated:s.updated};save();refreshAll()}
+  st={rec:s.rec,extra:s.extra||[],acc:s.acc||{},feel:s.feel||{},ftype:s.ftype||{},profile:s.profile||st.profile,updated:s.updated};save();refreshAll()}
 $("fileOut").addEventListener("click",async()=>{
   const t=new Date(),z=n=>String(n).padStart(2,"0"),name=`아워노트 기록 ${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}.json`;
   const body=JSON.stringify({app:"ournotes-tier",format:1,exported:t.toISOString(),songs:BASE.length,data:st,myArt},null,1);
@@ -1636,7 +1651,7 @@ function fromHangul(t){const out=[];let acc=0,bits=0;for(const ch of t.replace(/
   acc=(acc<<13)|v;bits+=13;while(bits>=8){bits-=8;out.push((acc>>>bits)&255)}acc&=(1<<bits)-1}
   const n=(out[0]<<16)|(out[1]<<8)|out[2];if(out.length-3<n)throw new Error("short");return new Uint8Array(out.slice(3,3+n))}
 async function packBackup(){
-  const p=st.profile||{},js=[...TE.encode(JSON.stringify({x:st.extra||[],c:p.crop||null}))],av=durl2b(p.ava),sr=new Uint8Array(0);/* 원본(다시 자르기용)은 빼고 잘린 사진만 */
+  const p=st.profile||{},js=[...TE.encode(JSON.stringify({x:st.extra||[],c:p.crop||null,t:st.ftype||{}}))],av=durl2b(p.ava),sr=new Uint8Array(0);/* 원본(다시 자르기용)은 빼고 잘린 사진만 */
   const b=coreBytes();b.push(...u32(js.length),...js,...u32(av.length));
   const head=new Uint8Array(b),all=new Uint8Array(head.length+av.length+4+sr.length);
   all.set(head);all.set(av,head.length);all.set(u32(sr.length),head.length+av.length);all.set(sr,head.length+av.length+4);
@@ -1647,7 +1662,7 @@ async function unpackBackup(code){
   const[d,o0]=parseCore(arr);let o=o0;const g32=()=>{const v=((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;o+=4;return v};
   const jl=g32(),js=JSON.parse(TD.decode(b.subarray(o,o+jl)));o+=jl;
   const al=g32(),av=b.subarray(o,o+al);o+=al;const sl=g32(),sr=b.subarray(o,o+sl);
-  d.extra=js.x||[];if(al){d.profile.ava=b2durl(av);d.profile.crop=js.c||null;if(sl)d.profile.avaSrc=b2durl(sr)}
+  d.extra=js.x||[];d.ftype=js.t&&typeof js.t==="object"?js.t:{};if(al){d.profile.ava=b2durl(av);d.profile.crop=js.c||null;if(sl)d.profile.avaSrc=b2durl(sr)}
   return d;
 }
 const Z_OK=typeof CompressionStream==="function"&&typeof DecompressionStream==="function";
@@ -1676,7 +1691,7 @@ async function tryShareHash(){const m=/^#(v1-[0-9A-Za-z]+|v[23]-[0-9A-Za-z_-]+)$
 $("vExit").addEventListener("click",exitView);
 let impArmed=false;
 $("vImport").addEventListener("click",e=>{if(!impArmed){impArmed=true;e.target.textContent="한 번 더 누르면 내 기록을 덮어써요";setTimeout(()=>{impArmed=false;e.target.textContent="이 기록 가져오기"},3500);return}
-  const shared=st,keep=mine;exitView();hist.push(JSON.stringify(st));st={...keep,rec:shared.rec,feel:shared.feel,acc:shared.acc};save();refreshAll();
+  const shared=st,keep=mine;exitView();hist.push(JSON.stringify(st));st={...keep,rec:shared.rec,feel:shared.feel,ftype:shared.ftype||{},acc:shared.acc};save();refreshAll();
   impArmed=false;e.target.textContent="이 기록 가져오기";toast("공유 기록을 내 기록으로 가져왔어요")});
 document.addEventListener("click",e=>{if(!view)return;
   const t=e.target.closest(".song,.st,.lvbtn,[data-all],#cSave,#add button[type=submit],#undo,#load,#reset,#pAva,#toastU,#iCascade");
@@ -1733,16 +1748,20 @@ function fRender(){
   $("fLv").innerHTML=`<option value="all">모든 레벨</option>`+lvAll.map(l=>`<option value="${l}">레벨 ${l}</option>`).join("");$("fLv").value=fLv;
   const lvs=fLv==="all"?lvAll:[+fLv],bi=Object.keys(BANDS);
   $("fAvg").hidden=!fAvg;$("fBoard").hidden=!!fAvg;if(fAvg){fAvgRender(sg,lvs);return}
-  $("fBoard").innerHTML=lvs.length?lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
+  $("fColBtn").setAttribute("aria-pressed",fCols);
+  $("fBoard").classList.toggle("fColsOn",fCols);
+  $("fBoard").innerHTML=(fCols&&lvs.length?`<div class="fColHead">${FTORD.map(t=>`<b>${FTS[t]}</b>`).join("")}</div>`:"")+(lvs.length?lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
     const done=g.filter(s=>FL(s.n+"|"+d)).length;
+    const chip=s=>{const id=s.n+"|"+d,a=artU(s),t=FT(id);return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(DN(s.n))}${!fCols&&t?`<i class="ft t${t}">${t===1?"피":"뇌"}</i>`:""}</button>`};
     return `<section class="fRow"><div class="fHead"><b>${l}</b><small>${done}/${g.length}곡 분류</small></div>${FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);
-      return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"미분류"}</span><div>${gs.length?gs.map(s=>{const id=s.n+"|"+d,a=artU(s);
-        return `<button class="fs" data-id="${esc(id)}" aria-pressed="${id===fSel}">${a?`<img src="${esc(a.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`:`<span class="dot" style="background:${BANDS[s.b][1]}"></span>`}${esc(DN(s.n))}</button>`}).join(""):`<span class="none">없음</span>`}</div></div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
+      const body=fCols?`<div class="cols">${FTORD.map(t=>{const cs=gs.filter(s=>FT(s.n+"|"+d)===t);return `<div class="cell" data-t="${t}">${cs.length?cs.map(chip).join(""):`<span class="none">없음</span>`}</div>`}).join("")}</div>`:`<div>${gs.length?gs.map(chip).join(""):`<span class="none">없음</span>`}</div>`;
+      return `<div class="lane" data-f="${f}" style="--lc:${FCOL[f]}"><span>${f?FEEL[f]:"미분류"}</span>${body}</div>`}).join("")}</section>`}).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`);
 }
 function fPickShow(){const id=fSel;if(!id){$("fPick").hidden=true;return}
-  const n=id.slice(0,id.lastIndexOf("|")),cur=FL(id);
+  const n=id.slice(0,id.lastIndexOf("|")),cur=FL(id),ct=FT(id);
   $("fPickT").textContent=`${n} · ${DIFFS[d][0]} ${all().find(s=>s.n===n)?.L[d]??""}`;
   $("fPickA").innerHTML=FORD.map(f=>`<button data-f="${f}" style="--lc:${FCOL[f]}" aria-pressed="${f===cur}">${f?FEEL[f]:"미분류"}</button>`).join("");
+  $("fPickTy").innerHTML=FTORD.map(t=>`<button data-t="${t}" aria-pressed="${t===ct}">${FTS[t]}</button>`).join("");
   $("fPick").hidden=false;$("toast").hidden=true;
   const ch=$("fBoard").querySelector('.fs[aria-pressed="true"]'),pk=$("fPick").getBoundingClientRect();
   if(ch){const r=ch.getBoundingClientRect();if(r.bottom>pk.top-8)scrollBy({top:r.bottom-pk.top+16,behavior:"smooth"})}}
@@ -1752,12 +1771,13 @@ function fdStart(chip,x,y){const r=chip.getBoundingClientRect(),g=chip.cloneNode
   document.body.appendChild(g);chip.classList.add("dragSrc");document.body.classList.add("fDragging");$("fPick").hidden=true;fSel="";
   Object.assign(fd,{on:true,g,dx:x-r.left,dy:y-r.top,row:chip.closest(".fRow"),lane:null});fdMove(x,y);try{navigator.vibrate?.(15)}catch(e){}fdScroll()}
 function fdMove(x,y){if(!fd?.on)return;fd.x=x;fd.y=y;fd.g.style.transform=`translate(${x-fd.dx}px,${y-fd.dy}px) scale(1.06)`;
-  const el=document.elementFromPoint(x,y),ln=el&&el.closest(".lane");const t=ln&&fd.row.contains(ln)?ln:null;
-  if(t!==fd.lane){fd.lane?.classList.remove("dropOn");t?.classList.add("dropOn");fd.lane=t}}
+  const el=document.elementFromPoint(x,y),ln=el&&el.closest(".lane");const t=ln&&fd.row.contains(ln)?ln:null,ce=t&&el.closest(".cell");
+  if(t!==fd.lane){fd.lane?.classList.remove("dropOn");t?.classList.add("dropOn");fd.lane=t}
+  if(ce!==fd.cell){fd.cell?.classList.remove("dropCell");ce?.classList.add("dropCell");fd.cell=ce}}
 function fdScroll(){if(!fd?.on)return;const y=fd.y,h=innerHeight,e=70;const v=y<e?-(e-y)/3:y>h-e-60?(y-(h-e-60))/3:0;if(v){scrollBy(0,v);fdMove(fd.x,fd.y)}requestAnimationFrame(fdScroll)}
-function fdEnd(drop){if(!fd)return;clearTimeout(fd.t);if(fd.on){const id=fd.id,ln=fd.lane;fd.g.remove();document.body.classList.remove("fDragging");
-    document.querySelector(".fs.dragSrc")?.classList.remove("dragSrc");fd.lane?.classList.remove("dropOn");fdJust=true;setTimeout(()=>fdJust=false,50);
-    if(drop&&ln&&view)toast("공유 받은 기록은 볼 수만 있어요");else if(drop&&ln){const f=+ln.dataset.f;if(FL(id)!==f){if(fSh)shSet(id,f);else{hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)}fRender()}}
+function fdEnd(drop){if(!fd)return;clearTimeout(fd.t);if(fd.on){const id=fd.id,ln=fd.lane,ce=fd.cell;fd.g.remove();document.body.classList.remove("fDragging");
+    document.querySelector(".fs.dragSrc")?.classList.remove("dragSrc");fd.lane?.classList.remove("dropOn");fd.cell?.classList.remove("dropCell");fdJust=true;setTimeout(()=>fdJust=false,50);
+    if(drop&&ln&&view)toast("공유 받은 기록은 볼 수만 있어요");else if(drop&&ln){const f=+ln.dataset.f,t=ce?+ce.dataset.t:FT(id);if(fPut(id,f,t))toast(`${id.slice(0,id.lastIndexOf("|"))} → ${f?FEEL[f]:"미분류"}${t?" · "+FTS[t]:""}`);fRender()}}
   fd=null}
 $("fBoard").addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;const c=e.target.closest(".fs");if(!c)return;fd={id:c.dataset.id,chip:c,sx:e.clientX,sy:e.clientY,on:false}});
 addEventListener("pointermove",e=>{if(!fd||e.pointerType!=="mouse")return;if(!fd.on&&Math.hypot(e.clientX-fd.sx,e.clientY-fd.sy)>6)fdStart(fd.chip,e.clientX,e.clientY);else fdMove(e.clientX,e.clientY)});
@@ -1771,14 +1791,17 @@ $("fBoard").addEventListener("touchcancel",()=>fdEnd(false));
 $("fBoard").addEventListener("contextmenu",e=>{if(e.target.closest(".fs"))e.preventDefault()});
 $("fBoard").addEventListener("click",e=>{if(fdJust)return;const b=e.target.closest(".fs");if(!b)return;fSel=fSel===b.dataset.id?"":b.dataset.id;fRender();fPickShow()});
 $("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!fSel)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}const f=+b.dataset.f,id=fSel;
-  if(FL(id)!==f){if(fSh)shSet(id,f);else{hist.push(JSON.stringify(st));st.feel=st.feel||{};if(f)st.feel[id]=f;else delete st.feel[id];save()}}
+  fPut(id,f,FT(id));
   fSel="";fRender();$("fPick").hidden=true;toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)});
+$("fPickTy").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||!fSel)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}const t=+b.dataset.t,id=fSel;
+  fPut(id,FL(id),t);fRender();fPickShow();toast(`${id.slice(0,id.lastIndexOf("|"))} → ${FTS[t]}`)});
+$("fColBtn").addEventListener("click",()=>{fCols=!fCols;try{localStorage.setItem(KEY+"-fc",fCols?"1":"0")}catch(e){}fRender()});
 /* ---- 같이 편집(공용 체감판): 아티팩트에서만, 초대받은 사람끼리 실시간 ---- */
 const SHK=KEY+"-sh";let shDb=null,shUn=null,shCanW=true,shQ=Promise.resolve(),shFlash=new Set();
 const shHid=id=>{let h=5381;for(let i=0;i<id.length;i++)h=((h<<5)+h+id.charCodeAt(i))|0;return "c"+(h>>>0).toString(36)+"_"+id.length};
 function rmWho(){const fs=fSh,now=Date.now(),o=Object.values(fs.pres||{}).filter(v=>now-v.t<80000).map(v=>esc(v.n));
   let h=`<br>접속 중 ${o.length+1}명 · <b>${esc(rmNick())}</b> (나) <button class="pill" id="fRoomNick" style="min-height:26px;padding:0 8px;font-size:12px">이름 바꾸기</button>${o.length?" · "+o.join(", "):""}`;
-  if(fs.last){const sn=fs.last.id.slice(0,fs.last.id.lastIndexOf("|"));h+=`<br>마지막 변경: ${esc(fs.last.n)}님이 ${esc(DN(sn))} → ${fs.last.f?FEEL[fs.last.f]:"미분류"}`}return h}
+  if(fs.last){const sn=fs.last.id.slice(0,fs.last.id.lastIndexOf("|"));h+=`<br>마지막 변경: ${esc(fs.last.n)}님이 ${esc(DN(sn))} → ${fs.last.f%10?FEEL[fs.last.f%10]:"미분류"}${fs.last.f>=10?" · "+FTN[Math.floor(fs.last.f/10)]:""}`}return h}
 function shNote(){const n=$("fShNote");if(!fSh){n.hidden=true;return}
   const cnt=Object.keys(fSh.map).length;n.hidden=false;
   if(fSh.room){n.innerHTML=`<b>방 ${esc(fSh.room)}</b> · 같은 코드로 들어온 사람과 한 판을 같이 써요. ${fSh.on?"연결됨":"연결 중…"} · ${cnt}개 채보가 분류돼 있어요. <button class="pill" id="fShOut" style="min-height:30px;padding:0 10px;font-size:12.5px">내보내기</button> <button class="pill" id="fRoomCopy" style="min-height:30px;padding:0 10px;font-size:12.5px">초대 링크 복사</button> <button class="pill" id="fRoomLeave" style="min-height:30px;padding:0 10px;font-size:12.5px">나가기</button>${rmWho()}<br><small>코드를 아는 사람은 누구나 고칠 수 있어요. 내 체감은 그대로 따로 있어요.</small>`;return}
@@ -1790,7 +1813,7 @@ function shSet(id,f){if(fSh.room){rmSet(id,f);return}const m=fSh.map,prev=m[id]|
 async function shOn(){if(fSh||!shDb)return;fSh={map:{}};$("fShBtn").setAttribute("aria-pressed","true");try{localStorage.setItem(SHK,"1")}catch(e){}
   shNote();fRender();let first=true,tm=setTimeout(()=>{$("fShNote").textContent="공용 판을 아직 불러오지 못했어요. 연결을 확인해 주세요."},10000);
   shUn=shDb.collection("feel").onSnapshot(sn=>{clearTimeout(tm);if(!fSh)return;
-    const map={};sn.docs.forEach(x=>{const v=x.data();if(v&&typeof v.k==="string"&&v.f>=1&&v.f<=3)map[v.k]=v.f});
+    const map={};sn.docs.forEach(x=>{const v=x.data();if(v&&typeof v.k==="string"&&v.f>=1&&v.f<=23&&v.f%10<=3)map[v.k]=v.f});
     if(!first)sn.docChanges().forEach(c=>{if(c.type!=="removed"&&!c.doc.metadata.hasPendingWrites){const v=c.doc.data();if(v&&typeof v.k==="string")shFlash.add(v.k)}});
     first=false;fSh.map=map;shNote();fRender();
     if(shFlash.size){const ids=[...shFlash];shFlash.clear();requestAnimationFrame(()=>ids.forEach(id=>{const el=[...$("fBoard").querySelectorAll(".fs")].find(b=>b.dataset.id===id);if(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}}))}},
@@ -1805,7 +1828,7 @@ const RMK=KEY+"-room",RMH="https://ntfy.sh/";let rmES=null,rmQ=[],rmT=0,rmCid=Ma
 const rmOk=c=>/^[a-z0-9]{6,24}$/.test(c);
 const rmNew=()=>{const A="abcdefghjkmnpqrstuvwxyz23456789",a=new Uint8Array(10);crypto.getRandomValues(a);return[...a].map(x=>A[x%A.length]).join("")};
 const rmCache=c=>KEY+"-rm-"+c;
-function rmApply(fs,list,live){let any=false;for(const e of list){if(!Array.isArray(e)||typeof e[0]!=="string"||e[0].length>200)continue;const k=e[0],f=e[1]|0,t=+e[2]||0;if(f<0||f>3)continue;
+function rmApply(fs,list,live){let any=false;for(const e of list){if(!Array.isArray(e)||typeof e[0]!=="string"||e[0].length>200)continue;const k=e[0],f=e[1]|0,t=+e[2]||0;if(f<0||f>23||f%10>3)continue;
     if(t>=(fs.t[k]||0)){const was=fs.map[k]||0;fs.t[k]=t;if(f)fs.map[k]=f;else delete fs.map[k];if(was!==f){any=true;if(live)fs.fl.add(k)}}}return any}
 function rmSave(fs){try{localStorage.setItem(rmCache(fs.room),JSON.stringify({m:fs.map,t:fs.t}))}catch(e){}}
 const rmNick=()=>{let n="";try{n=(localStorage.getItem(KEY+"-nick")||"").trim()}catch(e){}if(!n)n=(P().name||"").trim();return(n||"손님"+rmCid.slice(0,3)).slice(0,12)};
@@ -1850,8 +1873,8 @@ $("fRoomIn").addEventListener("keydown",e=>{if(e.key==="Enter")rmJoin($("fRoomIn
 function feelCode(map){return "체감:"+btoa(unescape(encodeURIComponent(JSON.stringify(map)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function feelImport(raw){let o;try{o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(3).replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){throw 0}
   if(!o||typeof o!=="object")throw 0;const ok=new Set(all().map(x=>x.n)),add={};let n=0;
-  for(const [k,v] of Object.entries(o)){const i=k.lastIndexOf("|"),nm=k.slice(0,i),di=+k.slice(i+1);if(i>0&&ok.has(nm)&&di>=0&&di<=3&&(v===1||v===2||v===3)){add[k]=v;n++}}
-  if(!n)throw 0;hist.push(JSON.stringify(st));st.feel={...(st.feel||{}),...add};save();refreshAll();return n}
+  for(const [k,v] of Object.entries(o)){const i=k.lastIndexOf("|"),nm=k.slice(0,i),di=+k.slice(i+1);if(i>0&&ok.has(nm)&&di>=0&&di<=3&&Number.isInteger(v)&&v>0&&v<=23&&v%10<=3){add[k]=v;n++}}
+  if(!n)throw 0;hist.push(JSON.stringify(st));st.feel=st.feel||{};st.ftype=st.ftype||{};for(const [k,v] of Object.entries(add)){if(v%10)st.feel[k]=v%10;const t=Math.floor(v/10);if(t)st.ftype[k]=t}save();refreshAll();return n}
 $("fShNote").addEventListener("click",async e=>{if(e.target.closest("#fShOut")&&fSh){const c=feelCode(fSh.map);try{await navigator.clipboard.writeText(c);toast("체감 코드를 복사했어요. 내 기록 → 백업의 불러오기에 붙여넣으세요")}catch(x){prompt("이 코드를 복사해 두세요",c)}return}
   if(e.target.closest("#fRoomNick")){const v=prompt("방에서 보일 이름",rmNick());if(v!==null){try{localStorage.setItem(KEY+"-nick",v.trim().slice(0,12))}catch(x){}shNote();rmPing()}return}
   if(e.target.closest("#fRoomLeave")){shOff();return}
@@ -1864,12 +1887,14 @@ $("fKind").addEventListener("change",e=>{fKind=e.target.value;fRender()});
 async function drawFeel(){
   const sg=fSongs(),lvAll=[...new Set(sg.map(s=>s.L[d]))].sort((a,b)=>b-a),lvs=fLv==="all"?lvAll:[+fLv],bi=Object.keys(BANDS);
   const IM=await jkLoad(sg.filter(s=>lvs.includes(s.L[d])));
-  const LBW=70,LX=PD+84+LBW+14,LW=W-PD-LX-16,COLS=8,GAP=8;
+  const LBW=70,LX=PD+84+LBW+14,LW=W-PD-LX-16,GAP=8,useCols=fCols||sg.some(s=>FT(s.n+"|"+d)),CG=14;
+  const CW=useCols?Math.floor((LW-CG*2)/3):LW,COLS=useCols?3:8,TY=useCols?FTORD:[-1];
   const blocks=lvs.map(l=>{const g=sg.filter(s=>s.L[d]===l).sort((a,b)=>bi.indexOf(a.b)-bi.indexOf(b.b));
-    const lanes=FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);if(!f&&!gs.length)return null;const t=tileGrid(gs.length,LW,COLS,GAP);
-      return{f,gs,T:t.T,h:gs.length?t.H+20:44}}).filter(Boolean);
+    const lanes=FORD.map(f=>{const gs=g.filter(s=>FL(s.n+"|"+d)===f);if(!f&&!gs.length)return null;
+      const cells=TY.map(t=>{const cs=t<0?gs:gs.filter(s=>FT(s.n+"|"+d)===t),tg=tileGrid(cs.length,CW,COLS,GAP);return{t,cs,T:tg.T,h:cs.length?tg.H+20:44}});
+      return{f,gs,cells,h:Math.max(...cells.map(x=>x.h))}}).filter(Boolean);
     return{l,g,lanes,h:lanes.reduce((a,b)=>a+b.h,0)}});
-  const top=180,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
+  const top=useCols?232:180,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
   const{cv,c}=mkCv(W,H);
   c.fillStyle=X.bg;c.fillRect(0,0,W,H);
   c.fillStyle="#b8cbff";c.font=font(40,900);c.fillText("✦",PD,82);c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 체감 서열표",PD+58,84);
@@ -1877,6 +1902,7 @@ async function drawFeel(){
   const cnt=sg.filter(s=>lvs.includes(s.L[d])),done=cnt.filter(s=>FL(s.n+"|"+d)).length;
   c.fillStyle=X.mute;c.font=font(22);c.fillText(`${done}/${cnt.length}곡 분류${fBand!=="all"?" · "+BANDS[fBand][0]:""} · 같은 레벨 안 상대 난이도`,PD+188,138);
   let y=top;
+  if(useCols){c.textAlign="center";c.font=font(24,800);TY.forEach((t,ci)=>{c.fillStyle=t===1?"#ff9a6b":t===2?"#a98bff":X.ink;c.fillText(FTS[t],LX+ci*(CW+CG)+CW/2,top-18)});c.textAlign="left"}
   blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();c.strokeStyle="rgba(190,205,255,.28)";c.lineWidth=1.5;c.stroke();
     c.fillStyle=DIFFS[d][1];rrect(c,PD,y,84,b.h,16);c.fill();c.fillRect(PD+60,y,24,b.h);
     c.fillStyle="#fff";c.textAlign="center";c.font=fontN(46,800);c.fillText(b.l,PD+42,y+b.h/2+14);c.textAlign="left";
@@ -1884,8 +1910,10 @@ async function drawFeel(){
       if(i){c.fillStyle=X.line;c.fillRect(PD+84,ly-1,W-PD*2-84,2)}
       const col=FCOL[ln.f];c.fillStyle=col;c.globalAlpha=.16;c.fillRect(PD+84,ly,LBW,ln.h);c.globalAlpha=1;
       c.fillStyle=col;c.textAlign="center";c.font=font(ln.f?26:18,800);c.fillText(ln.f?FEEL[ln.f]:"미분류",PD+84+LBW/2,ly+ln.h/2+(ln.f?9:6));c.textAlign="left";
-      if(!ln.gs.length){c.fillStyle=X.mute;c.font=font(18);c.fillText("없음",LX,ly+ln.h/2+6)}
-      ln.gs.forEach((s,k)=>tile(c,LX+(k%COLS)*(ln.T+GAP),ly+12+Math.floor(k/COLS)*(ln.T+CAPH+GAP),ln.T,s,IM[s.n],{ring:ln.f?col:null}));
+      ln.cells.forEach((ce,ci)=>{const x0=LX+ci*(CW+CG);
+        if(useCols&&ci){c.strokeStyle="rgba(190,205,255,.22)";c.setLineDash([6,6]);c.lineWidth=1.5;c.beginPath();c.moveTo(x0-CG/2,ly+8);c.lineTo(x0-CG/2,ly+ln.h-8);c.stroke();c.setLineDash([])}
+        if(!ce.cs.length){c.fillStyle=X.mute;c.font=font(18);c.fillText("없음",x0,ly+ln.h/2+6)}
+        ce.cs.forEach((s,k)=>tile(c,x0+(k%COLS)*(ce.T+GAP),ly+12+Math.floor(k/COLS)*(ce.T+CAPH+GAP),ce.T,s,IM[s.n],{ring:ln.f?col:null}))});
       ly+=ln.h});
     y+=b.h+14});
   c.fillStyle=X.mute;c.font=font(18);c.fillText(`${fSh?"같이 편집한 공용 판 · ":(P().name||"")+(P().name?" · ":"")}${stamp()} · 비공식 팬 도구`,PD,H-24);
