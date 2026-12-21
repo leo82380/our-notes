@@ -2041,7 +2041,7 @@ $("gkList").addEventListener("click",e=>{const r=e.target.closest("[data-reset]"
   const nb=$("gkList").querySelector(`.gkS button[data-k="${k}"][data-n="${CSS.escape(n)}"]`);nb&&nb.focus()});
 
 /* ---- 이벤트 일정 (시각은 한국·일본 시간 +09:00) ---- */
-const SCHED_UPDATED="2026-12-08";
+const SCHED_UPDATED="2026-12-21";
 const SCHED=[
  {k:"event",b:"etc",n:"アイの奔流 AtoZ",s:"2026-09-30T18:00",e:"2026-10-08T20:59"},
  {k:"event",b:"etc",n:"お願い、サイドスロー",s:"2026-10-09T15:00",e:"2026-10-17T14:59"},
@@ -2054,6 +2054,8 @@ const SCHED=[
  {k:"gacha",b:"etc",n:"誰が為のサクリファイス",s:"2026-11-30T15:00",e:"2026-12-29T14:59",note:"SSR 和泉朋花 · 汐見蛍"},
  {k:"event",b:"mygo",n:"聖なる灯の下、迷い子たちは",s:"2026-12-09T15:00",e:"2026-12-18T14:59",note:"트라이 라이브 이벤트 · MyGO!!!!! 신곡 「叶有灯」(캔들)이 트라이 곡으로 나와요 (한국 이름: 성스러운 불빛 아래, 길 잃은 아이들은)",song:"叶有灯"},
  {k:"gacha",b:"mygo",n:"ルミエール・ド・ノエルガチャ",s:"2026-12-09T15:00",e:"2026-12-19T14:59",note:"기간 한정 SSR 치하야 아논 · SSR 나가사키 소요 / 기간 한정 SSR 스냅 타카마츠 토모리 · MyGO!!!!! (한국 이름: Lumière de Noël 뽑기)"},
+ {k:"event",b:"dumb",n:"Hangry 야심 Session!!",s:"2026-12-19T15:00",e:null,note:"챌린지 라이브 이벤트 · 일가 Dumb Rock! 신곡 「라이드 온 프라이드!」가 이벤트곡으로 나와요(이벤트 종료 후 게임에 추가 예정, 작사·작곡·편곡 藤井健太郎) · 스토리: 치에리와 라이카"},
+ {k:"gacha",b:"dumb",n:"限界を穿つAMBITIOUS ROCKガチャ",s:"2026-12-19T15:00",e:null,note:"SSR 우메자토 치에리 · SSR 마하시 미쿠 / SSR 스냅 우메자토 치에리 · SSR 스냅 라이카&치에리 (한국 이름: 한계를 돌파하는 AMBITIOUS ROCK 뽑기)"},
 ];
 const scT=x=>new Date(x+":00+09:00").getTime();
 const scEnd=x=>x.e?scT(x.e):Infinity;
