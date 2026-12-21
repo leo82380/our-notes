@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:19:00.258Z",
+ "updated": "2026-12-21T08:38:34.243Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -405,8 +405,8 @@
   "空に歌えば": [
    "空に歌えば / amazarashi",
    "空に歌えば / 緑黄色社会",
-   "空に歌えば / リラクシュ",
    "空に歌えば / Nothingman",
+   "空に歌えば / リラクシュ",
    "空に歌えば(TV edit.) / amazarashi",
    "(MyGO!!!!! 전체 목록 142개 확인)"
   ],
@@ -420,10 +420,10 @@
   ],
   "ファタール": [
    "ファタール (Cover) / Roselia",
-   "ファタール (Cover) / Party DJ's",
    "ファタール (Cover) / 彷徨 鈴",
+   "ファタール (Cover) / Party DJ's",
+   "ファタール (Cover) / オルゴール・ポップスメドレー",
    "ファタール (Cover Ver.) [Mixed] / minamo",
-   "ファタール - Fatal / GEMN, 中島健人 & キタニタツヤ",
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "怪物": [
@@ -437,9 +437,9 @@
   "UNDEAD": [
    "UNDEAD (Cover) / 凪乃ましろ",
    "UNDEAD / YOASOBI",
+   "UNDEAD (Cover) / オルゴール・ポップスメドレー",
    "UNDEAD / SUNGHANBIN",
    "UNDEAD / 麻婆豆腐",
-   "UNDEAD / RiNCENT #",
    "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
   ],
   "六兆年と一夜物語": [
@@ -451,9 +451,9 @@
    "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
   ],
   "ちゅ、多様性。": [
-   "ちゅ、多様性。 (Cover) / Party DJ's",
    "ちゅ、多様性。 (Cover) / Poppin'Party",
    "ちゅ、多様性 (Cover) / 松チョコ",
+   "ちゅ、多様性。 (Cover) / Party DJ's",
    "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
    "ちゅ、多様性。 / コロムビア・オーケストラ",
    "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
@@ -480,7 +480,7 @@
    "ハレ晴レユカイ(カバー) / 下川みくに",
    "ハレ晴レユカイ / 平野 綾, 茅原実里 & 後藤邑子",
    "ハレ晴レユカイ / アーリャ(CV:上坂すみれ)",
-   "(一家Dumb Rock! 전체 목록 21개 확인)"
+   "(一家Dumb Rock! 전체 목록 23개 확인)"
   ]
  }
 }
