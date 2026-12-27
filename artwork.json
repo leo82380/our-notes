@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:38:34.243Z",
+ "updated": "2026-12-27T12:00:17.684Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -275,7 +275,10 @@
    "l": "https://music.apple.com/jp/album/%E5%94%B1-cover/6811782193?i=6811782196&uo=4"
   },
   "UNDEAD": null,
-  "六兆年と一夜物語": null,
+  "六兆年と一夜物語": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e7/5d/a2/e75da2cd-6ff2-84e2-873c-62fc90b03fd5/823375639619_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E5%85%AD%E5%85%86%E5%B9%B4%E3%81%A8%E4%B8%80%E5%A4%9C%E7%89%A9%E8%AA%9E-cover/6842351127?i=6842351128&uo=4"
+  },
   "ちゅ、多様性。": null,
   "起死開戦": {
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/51/16/e85116f0-3311-d0a7-e47a-d9016c4beb3d/823375008965_Cover.jpg/200x200bb.jpg",
@@ -367,7 +370,8 @@
   "DIVINE": {
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/fc/88/1dfc881b-d94d-03f5-2f6e-29d2de0da4bf/198704613470_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/divine/1826733222?i=1826733224&uo=4"
-  }
+  },
+  "ずうっといっしょ！": null
  },
  "notFound": {
   "ないものねだり": [
@@ -427,36 +431,28 @@
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "怪物": [
+   "怪物 (Cover) / Party DJ's",
    "怪物 (Cover) / Poppin'Party",
    "怪物 (Cover) / Relax Lab",
    "怪物 (Cover) / Abyssmare",
    "怪物 (Cover) / Unvision",
-   "怪物 (Cover) / ムギタロー",
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "UNDEAD": [
    "UNDEAD (Cover) / 凪乃ましろ",
    "UNDEAD / YOASOBI",
    "UNDEAD (Cover) / オルゴール・ポップスメドレー",
+   "UNDEAD / HIMEHINA",
    "UNDEAD / SUNGHANBIN",
-   "UNDEAD / 麻婆豆腐",
-   "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
-  ],
-  "六兆年と一夜物語": [
-   "六兆年と一夜物語 / まふまふ",
-   "六兆年と一夜物語 (カバー) / FM STAR",
-   "六兆年と一夜物語 / ぐるたみん",
-   "六兆年と一夜物語 (Cover) / Roselia",
-   "六兆年と一夜物語 / 鈴華ゆう子with和楽器バンド",
-   "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
+   "(夢限大みゅーたいぷ 전체 목록 95개 확인)"
   ],
   "ちゅ、多様性。": [
    "ちゅ、多様性。 (Cover) / Poppin'Party",
-   "ちゅ、多様性 (Cover) / 松チョコ",
    "ちゅ、多様性。 (Cover) / Party DJ's",
+   "ちゅ、多様性 (Cover) / 松チョコ",
    "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
    "ちゅ、多様性。 / コロムビア・オーケストラ",
-   "(夢限大みゅーたいぷ 전체 목록 93개 확인)"
+   "(夢限大みゅーたいぷ 전체 목록 95개 확인)"
   ],
   "ロウワー": [
    "ロウワー (Cover) / オルゴール・ポップスメドレー",
@@ -481,6 +477,14 @@
    "ハレ晴レユカイ / 平野 綾, 茅原実里 & 後藤邑子",
    "ハレ晴レユカイ / アーリャ(CV:上坂すみれ)",
    "(一家Dumb Rock! 전체 목록 23개 확인)"
+  ],
+  "ずうっといっしょ！": [
+   "ずうっといっしょ! (Cover) / 青木葉",
+   "ずうっといっしょ! (Cover) / San Han KikanZ",
+   "ずうっといっしょ! (カバー) / しゅーず",
+   "ずうっといっしょ! / キタニタツヤ",
+   "ずうっといっしょ! / 麻婆豆腐",
+   "(夢限大みゅーたいぷ 전체 목록 95개 확인)"
   ]
  }
 }
