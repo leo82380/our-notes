@@ -183,15 +183,36 @@ body.viewing .tools{top:58px}
 .hmC{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
 .hmC b{font-size:16px}.hmC small{color:var(--mute);font-size:13px;line-height:1.4}
 @media(min-width:601px){#tHome,#tData{display:none!important}}
+.hmHero{margin-bottom:22px}
+.hmStats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hmSt{display:grid;gap:2px;min-width:112px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.hmSt b{font:800 26px/1.1 var(--num,"Barlow Condensed"),sans-serif}.hmSt small{font-size:12px;color:var(--mute)}
+.hmSt:hover{border-color:#a9c2ff}
+.hmLive b{color:#7dd3a8}
+.hmCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.hmCard{position:relative;display:grid;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card) 60%);overflow:hidden}
+.hmCard::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.12;pointer-events:none}
+.hmTop{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.hmTop i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.hmTop svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hmTop span{display:grid;gap:2px}.hmTop b{font-size:20px}.hmTop small{color:var(--mute);font-size:13px}
+.hmChips{display:flex;flex-wrap:wrap;gap:8px}
+.hmChips a{padding:8px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.hmChips a:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+@media(max-width:600px){.hmSt{min-width:calc(50% - 5px);flex:1}.hmCard{padding:16px}}
 .hmBig .hmC{padding:20px 20px}.hmBig .hmC b{font-size:18px}
 .hmC:hover,.hmC:focus-visible{border-color:var(--ink)}
 </style>
-<h1 class="hmH">아워노트 도구</h1>
-<p class="sub" id="hmStat">원하는 묶음을 골라 주세요.</p>
-<div class="hmG hmBig" style="margin-top:22px">
-<a class="hmC" href="#grp1"><b>채보 관련</b><small>서열표 · 체감 서열 · 격주 구간</small></a>
-<a class="hmC" href="#grp2"><b>데이터 관련</b><small>성과 입력 · 내 기록 · 백업과 로그인</small></a>
-<a class="hmC" href="#grp3"><b>기타 도구</b><small>정확도 계산 · 판정 보정 · 이벤트 일정</small></a>
+<div class="hmHero"><h1 class="hmH">아워노트 도구</h1>
+<p class="sub">서열표 · 체감 · 기록 · 일정을 한곳에서</p>
+<div class="hmStats"><a href="#chart" class="hmSt"><b id="hmRec">0</b><small>기록한 채보</small></a><a href="#chart" class="hmSt"><b id="hmFc">0</b><small>FC 이상</small></a><a href="#chart" class="hmSt"><b id="hmAp">0</b><small>AP</small></a><a href="#sched" class="hmSt hmLive"><b id="hmEv">0</b><small>진행 중 이벤트</small></a></div></div>
+<div class="hmCards">
+<section class="hmCard" style="--c:#6ea8ff"><a class="hmTop" href="#grp1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><span><b>채보 관련</b><small>곡 난이도와 구간 살펴보기</small></span></a>
+<div class="hmChips"><a href="#tier">서열표</a><a href="#feel">체감 서열</a><a href="#gek">격주 구간</a></div></section>
+<section class="hmCard" style="--c:#ff6fa8"><a class="hmTop" href="#grp2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span><b>데이터 관련</b><small>내 기록 넣고 · 보고 · 보관하기</small></span></a>
+<div class="hmChips"><a href="#input">성과 입력</a><a href="#chart">내 기록</a><a href="#data">백업 · 로그인</a></div></section>
+<section class="hmCard" style="--c:#f2b705"><a class="hmTop" href="#grp3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></i><span><b>기타 도구</b><small>계산기와 이벤트 일정</small></span></a>
+<div class="hmChips"><a href="#calc">정확도 계산</a><a href="#ofs">판정 보정</a><a href="#sched">이벤트 일정</a></div></section>
 </div>
 </div>
 
@@ -2285,7 +2306,7 @@ koSync();
 /* ---- 화면 전환 ---- */
 function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3"].includes(h)?h:"tier";
   $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 계정 로그인 · 앨범 재킷"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
-$("dataView").hidden=v!=="data";if(v==="home"){const n=Object.keys(st.rec||{}).length;$("hmStat").textContent=n?`지금까지 기록 ${n}개가 저장돼 있어요.`:"원하는 메뉴를 골라 주세요."}
+$("dataView").hidden=v!=="data";if(v==="home"){const r=Object.values(st.rec||{}),now=Date.now();$("hmRec").textContent=r.filter(x=>x>=1).length;$("hmFc").textContent=r.filter(x=>x>=2).length;$("hmAp").textContent=r.filter(x=>x>=3).length;$("hmEv").textContent=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).length}
   $("ofsView").hidden=v!=="ofs";
   $("gekView").hidden=v!=="gek";$("schedView").hidden=v!=="sched";clearInterval(scTimer);if(v==="gek")gkRender();if(v==="sched"){scRender();scTimer=setInterval(scRender,3e4)}
   $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
