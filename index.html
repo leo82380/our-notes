@@ -208,13 +208,13 @@ body.viewing .tools{top:58px}
 .hmSt:hover{border-color:#a9c2ff}
 .hmLive b{color:#7dd3a8}
 .hmCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.hmCard{position:relative;display:grid;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card) 60%);overflow:hidden}
+.hmCard{position:relative;display:grid;align-content:start;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card) 60%);overflow:hidden}
 .hmCard::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.12;pointer-events:none}
 .hmTop{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .hmTop i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
 .hmTop svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hmTop span{display:grid;gap:2px}.hmTop b{font-size:20px}.hmTop small{color:var(--mute);font-size:13px}
-.hmChips{display:flex;flex-wrap:wrap;gap:8px}
+.hmChips{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}
 .hmChips a{padding:8px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
 .hmChips a:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
 @media(max-width:600px){.hmSt{min-width:0;flex:1;padding:10px 12px}.hmCard{padding:16px}}
