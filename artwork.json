@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:16:47.752Z",
+ "updated": "2026-12-28T06:26:54.254Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -371,7 +371,11 @@
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/fc/88/1dfc881b-d94d-03f5-2f6e-29d2de0da4bf/198704613470_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/divine/1826733222?i=1826733224&uo=4"
   },
-  "ずうっといっしょ！": null
+  "ずうっといっしょ！": null,
+  "ライド・オン・プライド！": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/28/32/dd283259-8fe6-7642-bbe9-c81473eed9f3/823375629047_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/%E3%83%A9%E3%82%A4%E3%83%89-%E3%82%AA%E3%83%B3-%E3%83%97%E3%83%A9%E3%82%A4%E3%83%89/6841285932?i=6841285933&uo=4"
+  }
  },
  "notFound": {
   "ないものねだり": [
@@ -403,7 +407,7 @@
    "ホワイトノイズ (Cover) / オルゴール・ポップスメドレー",
    "ホワイトノイズ / Official髭男dism",
    "ホワイトノイズ / ラグジュアリー オルゴール",
-   "ホワイトノイズ / 睡眠導入音楽",
+   "ホワイトノイズ / SIX LOUNGE",
    "(MyGO!!!!! 전체 목록 142개 확인)"
   ],
   "空に歌えば": [
@@ -447,8 +451,8 @@
    "(夢限大みゅーたいぷ 전체 목록 95개 확인)"
   ],
   "ちゅ、多様性。": [
-   "ちゅ、多様性。 (Cover) / Party DJ's",
    "ちゅ、多様性。 (Cover) / Poppin'Party",
+   "ちゅ、多様性。 (Cover) / Party DJ's",
    "ちゅ、多様性 (Cover) / 松チョコ",
    "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
    "ちゅ、多様性。 / コロムビア・オーケストラ",
