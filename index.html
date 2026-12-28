@@ -44,6 +44,8 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .band{padding-top:16px}
 }
 .tab.more{display:none}
+@media(min-width:601px){.nav .tab.tool{display:none}.tab.more{display:inline-flex;cursor:pointer;font:700 15px/1.2 "Noto Sans KR",sans-serif;-webkit-appearance:none;appearance:none;margin:0}
+.moreSh .moreIn{bottom:auto;top:68px;left:auto;right:max(4vw,14px);width:min(520px,92vw)}.moreSh .koRow{display:none}}
 .moreSh{position:fixed;inset:0;z-index:14;background:rgba(10,8,14,.35)}
 .moreIn{position:absolute;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .moreIn a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:64px}
