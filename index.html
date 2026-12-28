@@ -439,6 +439,11 @@ html{overflow-x:hidden}.box{overflow:hidden}
       <p class="sub" id="clConfT" style="font-size:13px;margin:0 0 8px"></p>
       <div class="act"><button class="pill" id="clUseCloud">계정 기록 불러오기</button><button class="pill" id="clUseLocal">이 기기 기록으로 덮어쓰기</button><button class="pill" id="clLater">나중에</button></div>
     </div>
+    <details id="clMv" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:14px">다른 계정으로 기록 이전</summary>
+      <p class="sub" style="font-size:13px;margin:8px 0">① 기록이 있는 계정에서 이전 코드를 만들어 복사해요. ② 로그아웃하고 옮길 계정으로 로그인해요. ③ 아래에 코드를 붙여넣고 가져오면, 그 계정에 기록이 저장돼요. 이전 코드에는 기록 전체가 들어 있으니 다른 사람에게 보여주지 마세요.</p>
+      <textarea id="clCode" aria-label="이전 코드" placeholder="이전 코드를 만들거나 여기에 붙여넣기" style="width:100%;min-height:90px"></textarea>
+      <div class="act"><button class="pill" id="clMake">이전 코드 만들기·복사</button><button class="pill" id="clTake">이 계정으로 가져오기</button></div>
+    </details>
     <p class="msg" id="clMsg"></p>
   </div>
   <div class="box" id="artBox">
@@ -1783,6 +1788,17 @@ $("clDel").addEventListener("click",async e=>{const b=e.currentTarget;
   CL.del=false;b.textContent="계정 기록 삭제";
   try{const f=CL.fb;await f.c.deleteDoc(f.c.doc(f.db,"users",CL.user.uid));CL.ready=false;clMsg("계정에 저장된 기록을 삭제했어요. 이 기기의 기록은 그대로예요. 다시 저장하려면 '지금 동기화'를 눌러 주세요.")}
   catch(er){clMsg("삭제에 실패했어요: "+(er.code||er.message))}});
+
+$("clMake").addEventListener("click",async()=>{try{const c=await packBackup();$("clCode").value=c;try{await navigator.clipboard.writeText(c);clMsg("이전 코드를 복사했어요. 로그아웃하고 옮길 계정으로 로그인한 뒤 붙여넣어 주세요.")}catch(e){clMsg("위 코드를 직접 복사해 주세요.")}}catch(e){clMsg("이전 코드를 만들지 못했어요.")}});
+let clTakeArm=false;
+$("clTake").addEventListener("click",async e=>{const b=e.currentTarget,raw=$("clCode").value.trim();
+  if(!raw){clMsg("이전 코드를 붙여넣어 주세요.");return}
+  if(!CL.user){clMsg("먼저 옮길 계정으로 로그인해 주세요.");return}
+  if(!clTakeArm){clTakeArm=true;b.textContent="한 번 더 누르면 이 계정 기록을 덮어써요";setTimeout(()=>{clTakeArm=false;b.textContent="이 계정으로 가져오기"},4000);return}
+  clTakeArm=false;b.textContent="이 계정으로 가져오기";
+  try{const s=/^아워/.test(raw)?await unpackBackup(raw):JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s.rec)throw 0;
+    $("clConf").hidden=true;CL.pend=null;applyBackup(s);CL.ready=true;await clPush();$("clCode").value="";clMsg("가져와서 이 계정에 저장했어요. 이 기기에서는 되돌리기로 이전 상태로 돌아갈 수 있어요.")}
+  catch(er){clMsg("코드가 올바르지 않아요.")}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&CL.dirty)clPush()});
 if(!ART_OK){$("clIn").hidden=true;$("clMsg").textContent="로그인은 GitHub Pages 사이트에서만 쓸 수 있어요. 여기서는 파일·코드 백업을 써 주세요."}
 else{try{if(localStorage.getItem(CLK)==="1")clStart()}catch(e){}}
