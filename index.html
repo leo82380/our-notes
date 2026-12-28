@@ -392,6 +392,17 @@ html{overflow-x:hidden}.box{overflow:hidden}
     <div class="act"><button class="pill" id="copy">코드 복사</button><button class="pill" id="load">불러오기</button><button class="pill" id="reset">전체 초기화</button></div>
     <p class="msg" id="bMsg"></p>
   </div>
+  <div class="box" id="clBox">
+    <h2>계정 로그인 · 기록 자동 저장</h2>
+    <p class="sub" style="font-size:13px;margin:0 0 8px">Google로 로그인하면 기록이 계정에 자동으로 저장되고, 다른 기기에서도 같은 기록을 쓸 수 있어요. 로그인하지 않아도 지금처럼 이 기기에만 저장돼요. 로그인하면 기록(서열표·체감·프로필)이 Google Firebase 서버에 저장되고, 본인 계정으로만 읽을 수 있어요.</p>
+    <p class="sub" id="clWho" style="font-size:13px;margin:0 0 8px" hidden></p>
+    <div class="act"><button class="pill b-ap" aria-pressed="true" id="clIn">Google로 로그인</button><button class="pill" id="clSyncB" hidden>지금 동기화</button><button class="pill" id="clOut" hidden>로그아웃</button><button class="pill" id="clDel" hidden>계정 기록 삭제</button></div>
+    <div id="clConf" hidden style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px">
+      <p class="sub" id="clConfT" style="font-size:13px;margin:0 0 8px"></p>
+      <div class="act"><button class="pill" id="clUseCloud">계정 기록 불러오기</button><button class="pill" id="clUseLocal">이 기기 기록으로 덮어쓰기</button><button class="pill" id="clLater">나중에</button></div>
+    </div>
+    <p class="msg" id="clMsg"></p>
+  </div>
   <div class="box" id="artBox">
     <h2>앨범 재킷</h2>
     <p class="sub" style="font-size:13px;margin:0 0 6px">재킷이 없는 곡은 서열표에서 곡을 꾹 눌러(PC는 오른쪽 클릭) "내 이미지로 재킷 넣기"를 누르면 내 사진을 쓸 수 있어요. 이 브라우저에만 저장되고, 파일 백업에도 들어가요.</p>
@@ -959,7 +970,8 @@ let view=false,mine=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let st={rec:{},extra:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.rec)st=s;else{const o=JSON.parse(localStorage.getItem("ournotes-tier-v1"));if(o&&o.rec){for(const[k,v]of Object.entries(o.rec))st.rec[k.replace(/^[a-z]+:/,"")+"|3"]=v}}}catch(e){}
-const store=()=>{if(view)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cloudHook=null;
+const store=()=>{if(view)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(cloudHook)cloudHook()};
 const save=()=>{st.updated=Date.now();store()};
 st.feel=st.feel||{};st.ftype=st.ftype||{};
 let brush="cycle",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind="all",bview="",stf="all";
@@ -1680,6 +1692,62 @@ const shareUrl=async()=>{const h=location.hostname,inFrame=/claudeusercontent|fr
   let code;try{code=Z_OK?await packShare3():null}catch(e){code=null}
   return (inFrame?ART_URL:location.origin+location.pathname)+"#"+(code||packShare())};
 const refreshAll=()=>{render();iRender();fRender();calc();if(!$("chartView").hidden){profile();charts()}};
+/* ---- 계정 로그인 (Firebase · GitHub Pages 전용) ---- */
+const FB_CFG={apiKey:"AIzaSyDXQ91om9kGQFH539v07FXGRfr-JmLAMfo",authDomain:"our-notes-tools.firebaseapp.com",projectId:"our-notes-tools",storageBucket:"our-notes-tools.firebasestorage.app",messagingSenderId:"100908269240",appId:"1:100908269240:web:14c45f1a071d9eebab3e4d"};
+const FBU=n=>`https://www.gstatic.com/firebasejs/10.14.1/firebase-${n}.js`;
+const CL={user:null,fb:null,started:false,ready:false,skip:false,t:0,dirty:false,pend:null,del:false};
+const CLK=KEY+"-cl";
+const clMsg=m=>{$("clMsg").textContent=m||""};
+const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
+const clSig=x=>stab({rec:x.rec||{},extra:x.extra||[],acc:x.acc||{},feel:x.feel||{},ftype:x.ftype||{}});
+function clCore(){const p=st.profile?{...st.profile}:null;if(p)delete p.avaSrc;const o={rec:st.rec,extra:st.extra||[],acc:st.acc||{},feel:st.feel||{},ftype:st.ftype||{},profile:p};let s=JSON.stringify(o);if(s.length>280000&&p){delete p.ava;delete p.crop;s=JSON.stringify(o)}return s}
+function clUi(){const u=CL.user,on=!!u;$("clIn").hidden=on;$("clSyncB").hidden=!on;$("clOut").hidden=!on;$("clDel").hidden=!on;
+  const w=$("clWho");w.hidden=!on;if(on)w.textContent=`로그인됨: ${u.email||u.displayName||"Google 계정"}`;if(!on)$("clConf").hidden=true}
+async function clLoad(){if(CL.fb)return CL.fb;
+  const[a,b,c]=await Promise.all([import(FBU("app")),import(FBU("auth")),import(FBU("firestore"))]);
+  const app=a.initializeApp(FB_CFG);CL.fb={a,b,c,auth:b.getAuth(app),db:c.getFirestore(app)};return CL.fb}
+async function clStart(){if(CL.started)return;CL.started=true;
+  try{const f=await clLoad();f.b.onAuthStateChanged(f.auth,u=>{CL.user=u;CL.ready=false;clUi();if(u)clSync()})}
+  catch(e){CL.started=false;clMsg("로그인 서비스를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.")}}
+const clN=c=>Object.keys((c&&c.rec)||{}).length;
+function clApply(c){CL.skip=true;try{applyBackup({rec:c.rec||{},extra:c.extra||[],acc:c.acc||{},feel:c.feel||{},ftype:c.ftype||{},profile:c.profile?{...st.profile,...c.profile}:st.profile,updated:c.u})}finally{CL.skip=false}}
+async function clPush(){clearTimeout(CL.t);CL.dirty=false;if(!CL.user||!CL.ready||CL.skip||view)return;
+  try{const f=CL.fb;await f.c.setDoc(f.c.doc(f.db,"users",CL.user.uid),{d:clCore(),u:Date.now()});const t=new Date(),z=n=>String(n).padStart(2,"0");clMsg(`계정에 저장했어요 (${z(t.getHours())}:${z(t.getMinutes())})`)}
+  catch(e){clMsg("계정 저장에 실패했어요: "+(e.code||e.message)+" · 인터넷 연결을 확인해 주세요.")}}
+cloudHook=()=>{if(!CL.user||!CL.ready||CL.skip)return;CL.dirty=true;clearTimeout(CL.t);CL.t=setTimeout(clPush,2500)};
+async function clSync(){CL.ready=false;$("clConf").hidden=true;
+  if(view){clMsg("공유 기록을 보는 중에는 동기화하지 않아요.");return}
+  try{const f=CL.fb,snap=await f.c.getDoc(f.c.doc(f.db,"users",CL.user.uid));
+    if(!snap.exists()){CL.ready=true;await clPush();return}
+    const cd=snap.data();let c;try{c=JSON.parse(cd.d)}catch(e){clMsg("계정 기록 형식이 올바르지 않아요.");return}
+    c.u=cd.u;
+    const same=clSig(c)===clSig(st),empty=!Object.keys(st.rec).length&&!Object.keys(st.feel||{}).length&&!(st.extra||[]).length;
+    if(same){CL.ready=true;clMsg("계정과 같은 기록이에요.");return}
+    if(empty){clApply(c);CL.ready=true;clMsg("계정에 저장된 기록을 불러왔어요.");return}
+    CL.pend=c;const fmt=u=>{if(!u)return"?";const t=new Date(u),z=n=>String(n).padStart(2,"0");return`${t.getMonth()+1}/${t.getDate()} ${z(t.getHours())}:${z(t.getMinutes())}`};
+    $("clConfT").textContent=`이 기기 기록과 계정 기록이 달라요. 이 기기: 기록 ${clN(st)}개 (${fmt(st.updated)}) · 계정: 기록 ${clN(c)}개 (${fmt(cd.u)}). 어느 쪽을 쓸까요? 불러오기는 되돌리기로 이전 상태로 돌아갈 수 있어요.`;
+    $("clConf").hidden=false;clMsg("")}
+  catch(e){clMsg("계정 기록을 불러오지 못했어요: "+(e.code||e.message))}}
+$("clUseCloud").addEventListener("click",()=>{if(!CL.pend)return;clApply(CL.pend);CL.pend=null;CL.ready=true;$("clConf").hidden=true;clMsg("계정 기록을 불러왔어요.")});
+$("clUseLocal").addEventListener("click",async()=>{CL.pend=null;CL.ready=true;$("clConf").hidden=true;await clPush()});
+$("clLater").addEventListener("click",()=>{CL.pend=null;$("clConf").hidden=true;clMsg("동기화를 보류했어요. 자동 저장은 멈춘 상태예요. '지금 동기화'로 다시 시작해요.")});
+$("clSyncB").addEventListener("click",()=>{if(CL.user){clMsg("동기화 중…");clSync()}});
+$("clIn").addEventListener("click",async()=>{
+  try{localStorage.setItem(CLK,"1")}catch(e){}
+  clMsg("Google 로그인 창을 여는 중…");
+  try{await clStart();const f=await clLoad();await f.b.signInWithPopup(f.auth,new f.b.GoogleAuthProvider());clMsg("")}
+  catch(e){const c=e&&e.code||"";clMsg(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"로그인을 취소했어요.":c==="auth/popup-blocked"?"팝업이 막혔어요. 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.":c==="auth/unauthorized-domain"?"이 주소는 로그인이 허용되지 않았어요.":"로그인에 실패했어요: "+(c||e.message||e))}});
+$("clOut").addEventListener("click",async()=>{try{await clPush()}catch(e){}try{const f=await clLoad();await f.b.signOut(f.auth)}catch(e){}
+  try{localStorage.removeItem(CLK)}catch(e){}CL.ready=false;CL.pend=null;clMsg("로그아웃했어요. 이 기기의 기록은 그대로 남아 있어요.")});
+$("clDel").addEventListener("click",async e=>{const b=e.currentTarget;
+  if(!CL.del){CL.del=true;b.textContent="한 번 더 누르면 삭제";setTimeout(()=>{CL.del=false;b.textContent="계정 기록 삭제"},4000);return}
+  CL.del=false;b.textContent="계정 기록 삭제";
+  try{const f=CL.fb;await f.c.deleteDoc(f.c.doc(f.db,"users",CL.user.uid));CL.ready=false;clMsg("계정에 저장된 기록을 삭제했어요. 이 기기의 기록은 그대로예요. 다시 저장하려면 '지금 동기화'를 눌러 주세요.")}
+  catch(er){clMsg("삭제에 실패했어요: "+(er.code||er.message))}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&CL.dirty)clPush()});
+if(!ART_OK){$("clIn").hidden=true;$("clMsg").textContent="로그인은 GitHub Pages 사이트에서만 쓸 수 있어요. 여기서는 파일·코드 백업을 써 주세요."}
+else{try{if(localStorage.getItem(CLK)==="1")clStart()}catch(e){}}
+
 function enterView(data){mine=st;st=data;view=true;document.body.classList.add("viewing");
   $("vbarT").textContent=`${data.profile.name||"이름 없음"}님의 공유 기록을 보고 있어요 · 볼 수만 있어요`;$("vbar").hidden=false;
   for(const id of["pName","pRank","pId"])$(id).readOnly=true;refreshAll()}
