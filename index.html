@@ -978,8 +978,6 @@ function SM(n,q){const qn=SN(q||"");if(!qn)return true;const k=sKeys(n);if(k.t.s
   if(!/[ㄱ-ㅎ]/.test(qr))return false;const qc=choOf(qr);return k.c.some(c=>c.includes(qc))}
 const koName=n=>(KO[n]||"").split(",")[0]||"";
 let nameKo=false;try{nameKo=localStorage.getItem(KEY+"-ko")==="1"}catch(e){}
-Object.defineProperty(BANDS.mill,0,{get:()=>nameKo?"미르사주":"millsage"});/* 밴드 이름도 한글 보기를 켜면 미르사주 */
-const bandRefresh=()=>document.querySelectorAll('option[value="mill"],[data-k="mill"]').forEach(e=>{e.textContent=BANDS.mill[0]});
 const JP=/[\u3040-\u30ff\u3400-\u9fff]/;
 const DN=n=>(nameKo&&JP.test(n)&&koName(n))||n;/* 영어 제목은 그대로 */
 const all=()=>BASE.map(([n,b,c,...L])=>({n,b,c,L,t:ADDED[n]})).concat(st.extra.map(x=>({n:x.n,b:x.b,c:0,L:x.L,t:x.t})));
@@ -2074,7 +2072,7 @@ function scCard(x,now){const s=scT(x.s),e=scEnd(x),open=!x.e,on=now>=s,bc=BANDS[
   <span class="tm">${scFmt(s)} ~ ${open?"종료 미정":scFmt(e)}</span>
   <span class="cd${soon?" soon":""}">${on&&open?"진행 중":scLeft(left)}<small>${on?(open?"":"남음"):"뒤 시작"}</small></span>
   ${on&&!open?`<span class="scBar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span>`:""}
-  ${x.note?`<p class="nt">${esc(nameKo?x.note:x.note.replace(/미르사주/g,"millsage"))}</p>`:""}${song}</article>`}
+  ${x.note?`<p class="nt">${esc(x.note)}</p>`:""}${song}</article>`}
 function scRender(){const now=Date.now(),L=SCHED.slice().sort((a,b)=>(scEnd(a)===scEnd(b)?scT(a.s)-scT(b.s):scEnd(a)-scEnd(b)));
   const cur=L.filter(x=>scT(x.s)<=now&&now<=scEnd(x)),nx=L.filter(x=>scT(x.s)>now).sort((a,b)=>scT(a.s)-scT(b.s)),past=L.filter(x=>scEnd(x)<now).reverse();
   $("scSub").textContent=`시각은 한국 시간이에요(일본과 같아요). 일정 자료는 ${SCHED_UPDATED.slice(5).replace("-","/")} 기준이라, 새 공지는 바로 반영되지 않을 수 있어요.`;
@@ -2096,7 +2094,7 @@ function moreMark(v){const on=TOOLV.includes(v);if(on)$("tMore").setAttribute("a
 /* ---- 곡 제목: 원문 / 한글 ---- */
 function koSync(){$("koV").textContent=nameKo?"한글":"원문";$("koT").setAttribute("aria-pressed",nameKo);
   document.querySelectorAll("[data-ko]").forEach(b=>b.setAttribute("aria-pressed",String(nameKo===(b.dataset.ko==="1"))))}
-function koSet(v){if(nameKo===v)return;nameKo=v;try{localStorage.setItem(KEY+"-ko",v?"1":"0")}catch(e){}koSync();bandRefresh();
+function koSet(v){if(nameKo===v)return;nameKo=v;try{localStorage.setItem(KEY+"-ko",v?"1":"0")}catch(e){}koSync();
   if(typeof cSongFill==="function")cSongFill($("cQ").value);route();toast(v?"곡 제목을 한글로 보여 줘요":"곡 제목을 원문으로 보여 줘요",1)}
 $("koT").addEventListener("click",()=>koSet(!nameKo));
 $("moreSh").querySelector(".koRow").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-ko]");if(b)koSet(b.dataset.ko==="1")});
