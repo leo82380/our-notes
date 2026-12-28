@@ -1015,7 +1015,9 @@ input:not(#pName):not(#pRank):not(#pId),select,textarea{background:#0f1538!impor
  .nav{padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:none;padding-inline:max(4vw,14px)}
  .nav .tab{background:transparent!important;border-color:transparent!important;color:var(--mute);font-weight:600}
  .nav .tab:hover{color:var(--ink);background:rgba(255,255,255,.06)!important}
- .nav .tab[aria-current=page]{background:var(--grad)!important;color:var(--gradT)!important}
+ .nav .tab{border-radius:999px;padding:0 16px;min-height:40px}
+ .nav .tab[aria-current=page]{background:rgba(169,194,255,.14)!important;color:#fff!important;border-color:rgba(169,194,255,.38)!important}
+ .nav .tab[aria-current=page] svg{stroke:#a9c2ff}
  .nav .tab.koT,.nav .tab.more{border-color:var(--line)!important}
  .brand{margin-right:14px;font-size:17px}
 }
