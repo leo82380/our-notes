@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#0f1218">
 <title>아워노트 도구</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
@@ -990,6 +990,47 @@ input::placeholder,textarea::placeholder{color:#7f8ab8}
 .moreIn a[aria-current=page]{border-color:#a9c2ff!important;box-shadow:none}
 .toast{background:#1d2660!important;color:#fff!important;border:1px solid var(--edge)}
 a{color:#a9c2ff}
+/* ---- 정리: 평평하고 조용한 스타일 (위 장식을 덮어씀) ---- */
+:root{--bg:#0f1218;--card:#171b24;--ink:#eef1f7;--mute:#9aa3b5;--line:rgba(255,255,255,.09);--glass:#171b24;--glass2:#1d222d;--edge:rgba(255,255,255,.1);--grad:#e9edf6;--gradT:#0f1218;--pink:#7aa2ff}
+html{background:#0f1218}
+body{background:#0f1218!important}
+body::before{display:none}
+::selection{background:#7aa2ff;color:#0f1218}
+h1::before,.brand::before{content:none!important}
+h1{font-weight:800;letter-spacing:-.02em}
+a{color:#9db8ff}
+.stats,.row,.box,.fRow,.irow,.ofsCard,.gkRow,.scCard,.lvjP,.sheet{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px}
+.det>*:first-child{background:#1d222d!important;border:1px solid var(--line)}
+.song,.fs,.moreIn a{background:#11151c!important;border-color:var(--line)!important}
+.moreIn{background:var(--card)!important;border-color:var(--line)!important}
+.moreIn svg{stroke:#9db8ff}
+.moreIn a[aria-current=page]{border-color:#7aa2ff!important}
+.pill{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink)}
+.pill:hover{border-color:rgba(255,255,255,.3)}
+.diff{background:transparent;border-width:1px}
+input:not(#pName):not(#pRank):not(#pId),select,textarea{background:#11151c!important;border-color:var(--line)!important}
+.tools,.iBar{background:rgba(15,18,24,.92)!important}
+.toast{background:#232937!important;border-color:var(--line)}
+/* 위쪽 메뉴: 박스 없이 글자만, 선택한 곳만 표시 */
+@media(min-width:601px){
+ .nav{padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:none;padding-inline:max(4vw,14px)}
+ .nav>*{}
+ .nav .tab{background:transparent!important;border-color:transparent!important;color:var(--mute);font-weight:600}
+ .nav .tab:hover{color:var(--ink);background:rgba(255,255,255,.05)!important}
+ .nav .tab[aria-current=page]{background:rgba(255,255,255,.09)!important;color:var(--ink)!important}
+ .nav .tab.koT,.nav .tab.more{border-color:var(--line)!important}
+ .brand{margin-right:14px;font-size:17px}
+}
+@media(max-width:600px){
+ .nav{background:rgba(15,18,24,.94)!important;border-top:1px solid var(--line)!important;box-shadow:none}
+ .tab[aria-current=page] svg{stroke:#9db8ff}
+ .tab[aria-current=page]::after{background:#9db8ff}
+}
+/* 홈 */
+.hmC{background:var(--card);border-color:var(--line);transition:border-color .15s,background .15s}
+.hmC:hover{background:#1d222d;border-color:rgba(255,255,255,.25)}
+.hmS h2{font-size:13px;letter-spacing:.02em}
+.hmH{font-weight:800}
 </style>
 <script>
 {
