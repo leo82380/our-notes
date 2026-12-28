@@ -57,7 +57,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .seg2{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge,var(--line));border-radius:99px;overflow:hidden}
 .seg2 button{min-height:40px;min-width:70px;border:0;background:transparent;color:var(--mute);font-weight:800;font-size:14px}
 .seg2 button[aria-pressed=true]{background:var(--grad,var(--ink));color:var(--gradT,var(--bg))}
-@media(max-width:600px){.nav .tab.koT{display:none}}
+@media(max-width:600px){.nav .tab.koT,.nav .tab.acct{display:none}}
 [hidden]{display:none!important}
 .smT{display:none}@media(max-width:600px){.lgT{display:none}.smT{display:inline}}
 </style>
@@ -72,14 +72,15 @@ body.viewing .tools{top:58px}
 @media(max-width:600px){body.viewing .tools{top:96px}}
 </style>
 <div class="vbar" id="vbar" role="status" hidden><span id="vbarT"></span><button class="pill ghost" id="vExit">내 기록으로 돌아가기</button><button class="pill" id="vImport">이 기록 가져오기</button></div>
-<nav class="nav" aria-label="메뉴"><a class="brand" href="#home" style="text-decoration:none">아워노트 도구</a><a class="tab tool" href="#home" id="tHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>홈</span></a><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab tool" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab tool" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab tool" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab tool" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a><a class="tab tool" href="#data" id="tData"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>설정</span></a><button class="tab koT" id="koT" type="button" aria-pressed="false" title="곡 제목 표시 바꾸기"><span class="koL">곡 제목</span><b id="koV">원문</b></button><button class="tab more" id="tMore" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span id="tMoreT">도구</span></button></nav>
+<nav class="nav" aria-label="메뉴"><a class="brand" href="#home" style="text-decoration:none">아워노트 도구</a><a class="tab tool" href="#home" id="tHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>홈</span></a><a class="tab" href="#tier" id="tTier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>서열표</span></a><a class="tab" href="#feel" id="tFeel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M4 12h5M4 18h5M13 6h7M13 12h4M13 18h2"/></svg><span class="lgT">체감 서열</span><span class="smT">체감</span></a><a class="tab" href="#input" id="tInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="lgT">성과 입력</span><span class="smT">입력</span></a><a class="tab" href="#chart" id="tChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>내 기록</span></a><a class="tab tool" href="#calc" id="tCalc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span class="lgT">정확도 계산</span><span class="smT">정확도</span></a><a class="tab tool" href="#ofs" id="tOfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><span class="lgT">판정 보정</span><span class="smT">보정</span></a><a class="tab tool" href="#gek" id="tGek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><span class="lgT">격주 구간</span><span class="smT">격주</span></a><a class="tab tool" href="#sched" id="tSched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lgT">이벤트 일정</span><span class="smT">일정</span></a><a class="tab tool" href="#data" id="tData"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>설정</span></a><button class="tab koT" id="koT" type="button" aria-pressed="false" title="곡 제목 표시 바꾸기"><span class="koL">곡 제목</span><b id="koV">원문</b></button><a class="tab acct" href="#login" id="tAcct"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>로그인</span></a><button class="tab more" id="tMore" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span id="tMoreT">도구</span></button></nav>
 <div class="moreSh" id="moreSh" role="dialog" aria-label="도구" hidden><div class="moreIn"><div class="koRow"><span>곡 제목</span><div class="seg2" role="group" aria-label="곡 제목 표시"><button type="button" data-ko="0">원문</button><button type="button" data-ko="1">한글</button></div></div>
 <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><b>홈</b><small>전체 메뉴 보기</small></a>
 <a href="#calc" data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>정확도 계산</b><small>판정 개수로 정확도 · 결과</small></a>
 <a href="#ofs" data-v="ofs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="1.5"/></svg><b>판정 보정</b><small>FAST · SLOW로 추천값</small></a>
 <a href="#gek" data-v="gek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-12 4 9 3-5 4 8"/></svg><b>격주 구간</b><small>곡별 JUST · COMBO · LUCK</small></a>
 <a href="#sched" data-v="sched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>이벤트 일정</b><small>남은 시간 · 예정</small></a>
-<a href="#data" data-v="data"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><b>데이터 · 설정</b><small>곡 추가 · 백업 · 로그인 · 재킷</small></a>
+<a href="#login" data-v="login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><b>로그인 · 계정</b><small>기록을 계정에 저장</small></a>
+<a href="#data" data-v="data"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><b>데이터 · 설정</b><small>곡 추가 · 백업 · 재킷</small></a>
 </div></div>
 
 <style>
@@ -233,7 +234,7 @@ body.viewing .tools{top:58px}
 <section class="hmCard" style="--c:#6ea8ff"><a class="hmTop" href="#grp1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><span><b>채보 관련</b><small>곡 난이도와 구간 살펴보기</small></span></a>
 <div class="hmChips"><a href="#tier">서열표</a><a href="#feel">체감 서열</a><a href="#gek">격주 구간</a></div></section>
 <section class="hmCard" style="--c:#ff6fa8"><a class="hmTop" href="#grp2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span><b>데이터 관련</b><small>내 기록 넣고 · 보고 · 보관하기</small></span></a>
-<div class="hmChips"><a href="#input">성과 입력</a><a href="#chart">내 기록</a><a href="#data">백업 · 로그인</a></div></section>
+<div class="hmChips"><a href="#input">성과 입력</a><a href="#chart">내 기록</a><a href="#data">백업 · 설정</a><a href="#login">로그인</a></div></section>
 <section class="hmCard" style="--c:#f2b705"><a class="hmTop" href="#grp3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></i><span><b>기타 도구</b><small>계산기와 이벤트 일정</small></span></a>
 <div class="hmChips"><a href="#calc">정확도 계산</a><a href="#ofs">판정 보정</a><a href="#sched">이벤트 일정</a></div></section>
 </div>
@@ -243,6 +244,27 @@ body.viewing .tools{top:58px}
 <p class="sub" style="margin:0 0 8px"><a href="#home" id="grpBack">← 홈</a></p>
 <h1 class="hmH" id="grpT"></h1><p class="sub" id="grpD"></p>
 <div class="hmG hmBig" id="grpL" style="margin-top:22px"></div>
+</div>
+<div id="loginView" class="band" hidden style="max-width:680px">
+<p class="sub" style="margin:0 0 8px"><a href="#home">← 홈</a></p>
+<h1 class="hmH">로그인 · 계정</h1>
+<p class="sub" style="margin-bottom:16px">Google 계정으로 로그인해서 기록을 계정에 저장해요.</p>
+  <div class="box" id="clBox">
+    <h2>계정 로그인 · 기록 자동 저장</h2>
+    <p class="sub" style="font-size:13px;margin:0 0 8px">Google로 로그인하면 기록이 계정에 자동으로 저장되고, 다른 기기에서도 같은 기록을 쓸 수 있어요. 로그인하지 않아도 지금처럼 이 기기에만 저장돼요. 로그인하면 기록(서열표·체감·프로필)이 Google Firebase 서버에 저장되고, 본인 계정으로만 읽을 수 있어요.</p>
+    <p class="sub" id="clWho" style="font-size:13px;margin:0 0 8px" hidden></p>
+    <div class="act"><button class="pill b-ap" aria-pressed="true" id="clIn">Google로 로그인</button><button class="pill" id="clSyncB" hidden>지금 동기화</button><button class="pill" id="clOut" hidden>로그아웃</button><button class="pill" id="clDel" hidden>계정 기록 삭제</button></div>
+    <div id="clConf" hidden style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px">
+      <p class="sub" id="clConfT" style="font-size:13px;margin:0 0 8px"></p>
+      <div class="act"><button class="pill" id="clUseCloud">계정 기록 불러오기</button><button class="pill" id="clUseLocal">이 기기 기록으로 덮어쓰기</button><button class="pill" id="clLater">나중에</button></div>
+    </div>
+    <details id="clMv" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:14px">다른 계정으로 기록 이전</summary>
+      <p class="sub" style="font-size:13px;margin:8px 0">① 기록이 있는 계정에서 이전 코드를 만들어 복사해요. ② 로그아웃하고 옮길 계정으로 로그인해요. ③ 아래에 코드를 붙여넣고 가져오면, 그 계정에 기록이 저장돼요. 이전 코드에는 기록 전체가 들어 있으니 다른 사람에게 보여주지 마세요.</p>
+      <textarea id="clCode" aria-label="이전 코드" placeholder="이전 코드를 만들거나 여기에 붙여넣기" style="width:100%;min-height:90px"></textarea>
+      <div class="act"><button class="pill" id="clMake">이전 코드 만들기·복사</button><button class="pill" id="clTake">이 계정으로 가져오기</button></div>
+    </details>
+    <p class="msg" id="clMsg"></p>
+  </div>
 </div>
 <div id="tierView">
 
@@ -447,7 +469,7 @@ html{overflow-x:hidden}.box{overflow:hidden}
 </div>
 
 <div id="dataView" hidden>
-<div class="band" style="padding-bottom:0"><h1 style="font-size:clamp(24px,4vw,32px)">데이터 · 설정</h1><p class="sub">곡 추가, 기록 백업, 계정 로그인, 앨범 재킷을 여기서 관리해요.</p></div>
+<div class="band" style="padding-bottom:0"><h1 style="font-size:clamp(24px,4vw,32px)">데이터 · 설정</h1><p class="sub">곡 추가, 기록 백업, 앨범 재킷을 여기서 관리해요.</p></div>
 <div class="band more">
   <form class="box" id="add">
     <h2>새 곡 추가</h2>
@@ -469,22 +491,6 @@ html{overflow-x:hidden}.box{overflow:hidden}
     <textarea id="code" aria-label="백업 코드" placeholder="여기에 백업 코드를 붙여넣고 불러오기"></textarea>
     <div class="act"><button class="pill" id="copy">코드 복사</button><button class="pill" id="load">불러오기</button><button class="pill" id="reset">전체 초기화</button></div>
     <p class="msg" id="bMsg"></p>
-  </div>
-  <div class="box" id="clBox">
-    <h2>계정 로그인 · 기록 자동 저장</h2>
-    <p class="sub" style="font-size:13px;margin:0 0 8px">Google로 로그인하면 기록이 계정에 자동으로 저장되고, 다른 기기에서도 같은 기록을 쓸 수 있어요. 로그인하지 않아도 지금처럼 이 기기에만 저장돼요. 로그인하면 기록(서열표·체감·프로필)이 Google Firebase 서버에 저장되고, 본인 계정으로만 읽을 수 있어요.</p>
-    <p class="sub" id="clWho" style="font-size:13px;margin:0 0 8px" hidden></p>
-    <div class="act"><button class="pill b-ap" aria-pressed="true" id="clIn">Google로 로그인</button><button class="pill" id="clSyncB" hidden>지금 동기화</button><button class="pill" id="clOut" hidden>로그아웃</button><button class="pill" id="clDel" hidden>계정 기록 삭제</button></div>
-    <div id="clConf" hidden style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px">
-      <p class="sub" id="clConfT" style="font-size:13px;margin:0 0 8px"></p>
-      <div class="act"><button class="pill" id="clUseCloud">계정 기록 불러오기</button><button class="pill" id="clUseLocal">이 기기 기록으로 덮어쓰기</button><button class="pill" id="clLater">나중에</button></div>
-    </div>
-    <details id="clMv" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:14px">다른 계정으로 기록 이전</summary>
-      <p class="sub" style="font-size:13px;margin:8px 0">① 기록이 있는 계정에서 이전 코드를 만들어 복사해요. ② 로그아웃하고 옮길 계정으로 로그인해요. ③ 아래에 코드를 붙여넣고 가져오면, 그 계정에 기록이 저장돼요. 이전 코드에는 기록 전체가 들어 있으니 다른 사람에게 보여주지 마세요.</p>
-      <textarea id="clCode" aria-label="이전 코드" placeholder="이전 코드를 만들거나 여기에 붙여넣기" style="width:100%;min-height:90px"></textarea>
-      <div class="act"><button class="pill" id="clMake">이전 코드 만들기·복사</button><button class="pill" id="clTake">이 계정으로 가져오기</button></div>
-    </details>
-    <p class="msg" id="clMsg"></p>
   </div>
   <div class="box" id="artBox">
     <h2>앨범 재킷</h2>
@@ -1836,7 +1842,7 @@ const clMsg=m=>{$("clMsg").textContent=m||""};
 const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
 const clSig=x=>stab({rec:x.rec||{},extra:x.extra||[],acc:x.acc||{},feel:x.feel||{},ftype:x.ftype||{}});
 function clCore(){const p=st.profile?{...st.profile}:null;if(p)delete p.avaSrc;const o={rec:st.rec,extra:st.extra||[],acc:st.acc||{},feel:st.feel||{},ftype:st.ftype||{},profile:p};let s=JSON.stringify(o);if(s.length>280000&&p){delete p.ava;delete p.crop;s=JSON.stringify(o)}return s}
-function clUi(){const u=CL.user,on=!!u;$("clIn").hidden=on;$("clSyncB").hidden=!on;$("clOut").hidden=!on;$("clDel").hidden=!on;
+function clUi(){const u=CL.user,on=!!u;{const s=$("tAcct").querySelector("span");if(s)s.textContent=on?"내 계정":"로그인"}$("clIn").hidden=on;$("clSyncB").hidden=!on;$("clOut").hidden=!on;$("clDel").hidden=!on;
   const w=$("clWho");w.hidden=!on;if(on)w.textContent=`로그인됨: ${u.email||u.displayName||"Google 계정"}`;if(!on)$("clConf").hidden=true}
 async function clLoad(){if(CL.fb)return CL.fb;
   const[a,b,c]=await Promise.all([import(FBU("app")),import(FBU("auth")),import(FBU("firestore"))]);
@@ -1919,10 +1925,10 @@ $("shareCopy").addEventListener("click",async()=>{try{await navigator.clipboard.
 /* ---- 폰에서는 필터 접기 ---- */
 const mq=window.matchMedia?matchMedia("(max-width:600px)"):{matches:false};
 for(const id of["tFlt","iFlt"])$(id).open=false;
-document.querySelectorAll("h1+p.sub").forEach(p=>{if(p.id||p.closest("#homeView,#dataView"))return;const d=document.createElement("details");d.className="tip";const s=document.createElement("summary");s.textContent="사용 방법";p.replaceWith(d);d.append(s,p)});
+document.querySelectorAll("h1+p.sub").forEach(p=>{if(p.id||p.closest("#homeView,#dataView,#loginView,#grpView"))return;const d=document.createElement("details");d.className="tip";const s=document.createElement("summary");s.textContent="사용 방법";p.replaceWith(d);d.append(s,p)});
 document.addEventListener("click",e=>{const n=e.target.closest(".scCard .nt");if(n)n.classList.toggle("ex")});
 /* 설정 페이지: 자주 쓰는 것 먼저, 새 곡 추가는 맨 끝 */
-{const m=document.querySelector("#dataView .more"),bk=$("code").closest(".box");if(m&&bk){m.insertBefore($("clBox"),bk);m.append($("add"))}}
+{const m=document.querySelector("#dataView .more"),bk=$("code").closest(".box");if(m&&bk){m.append($("add"))}}
 /* 일정 메모: 넘칠 때만 '더 보기' */
 {const fit=()=>document.querySelectorAll(".scCard .nt:not(.ex)").forEach(n=>{if(n.scrollHeight<=n.clientHeight+1)n.classList.add("ex","fit")});
  new MutationObserver(()=>requestAnimationFrame(fit)).observe($("schedView"),{childList:true,subtree:true});}
@@ -2310,13 +2316,13 @@ let scTimer=0;
 $("schedView").addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(b)openDet(b.dataset.det)});
 
 /* ---- 폰 아래 메뉴: 도구 모음 ---- */
-const TOOLV=["home","grp1","grp2","grp3","calc","ofs","gek","sched","data"];
+const TOOLV=["login","home","grp1","grp2","grp3","calc","ofs","gek","sched","data"];
 function moreClose(){$("moreSh").hidden=true;$("tMore").setAttribute("aria-expanded","false")}
 $("tMore").addEventListener("click",()=>{const o=$("moreSh").hidden;$("moreSh").hidden=!o;$("tMore").setAttribute("aria-expanded",o)});
 $("moreSh").addEventListener("click",e=>{if(e.target===$("moreSh")||e.target.closest("a"))moreClose()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("moreSh").hidden)moreClose()});
 function moreMark(v){const on=TOOLV.includes(v);if(on)$("tMore").setAttribute("aria-current","page");else $("tMore").removeAttribute("aria-current");
-  $("tMoreT").textContent=on?{home:"홈",grp1:"홈",grp2:"홈",grp3:"홈",calc:"정확도",ofs:"보정",gek:"격주",sched:"일정",data:"설정"}[v]:"메뉴";
+  $("tMoreT").textContent=on?{login:"계정",home:"홈",grp1:"홈",grp2:"홈",grp3:"홈",calc:"정확도",ofs:"보정",gek:"격주",sched:"일정",data:"설정"}[v]:"메뉴";
   $("moreSh").querySelectorAll("a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 /* ---- 곡 제목: 원문 / 한글 ---- */
 function koSync(){$("koV").textContent=nameKo?"한글":"원문";$("koT").setAttribute("aria-pressed",nameKo);
@@ -2327,8 +2333,8 @@ $("koT").addEventListener("click",()=>koSet(!nameKo));
 $("moreSh").querySelector(".koRow").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-ko]");if(b)koSet(b.dataset.ko==="1")});
 koSync();
 /* ---- 화면 전환 ---- */
-function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3"].includes(h)?h:"tier";
-  $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 계정 로그인 · 앨범 재킷"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
+function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3","login"].includes(h)?h:"tier";
+  $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);$("loginView").hidden=v!=="login";if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 앨범 재킷"],["login","로그인 · 계정","기록을 계정에 자동 저장하고 다른 기기에서 쓰기"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
 $("dataView").hidden=v!=="data";if(v==="home"){const r=Object.values(st.rec||{}),now=Date.now();$("hmRec").textContent=r.filter(x=>x>=1).length;$("hmFc").textContent=r.filter(x=>x>=2).length;$("hmAp").textContent=r.filter(x=>x>=3).length;const cur=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).sort((a,b)=>scEnd(a)-scEnd(b)).slice(0,3);
   $("hmNow").innerHTML=cur.length?cur.map(x=>{const bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad",open=!x.e;return`<a class="hmEv" href="#sched" style="--bc:${bc}"><small>${SCK[x.k]||x.k}${x.b!=="etc"&&BANDS[x.b]?" · "+esc(BANDS[x.b][0]):""}</small><b>${esc(x.n)}</b><em>${open?"진행 중":scLeft(scEnd(x)-now)+" 남음"}</em></a>`}).join(""):'<p class="hmEmpty">지금 진행 중인 일정이 없어요.</p>';
   const nw=Object.entries(ADDED).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,6),bn=n=>{const r=BASE.find(t=>t[0]===n);return r&&BANDS[r[1]]?BANDS[r[1]][1]:"#9aa3ad"};
@@ -2338,7 +2344,7 @@ $("dataView").hidden=v!=="data";if(v==="home"){const r=Object.values(st.rec||{})
   $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
   $("calcView").hidden=v!=="calc";$("chartView").hidden=v!=="chart";$("tierView").hidden=v!=="tier";$("inputView").hidden=v!=="input";$("sheet").hidden=true;
   if(v==="input")iRender();
-  for(const[t,k]of[["tHome","home"],["tData","data"],["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"],["tOfs","ofs"],["tGek","gek"],["tSched","sched"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
+  for(const[t,k]of[["tHome","home"],["tData","data"],["tAcct","login"],["tTier","tier"],["tFeel","feel"],["tInput","input"],["tChart","chart"],["tCalc","calc"],["tOfs","ofs"],["tGek","gek"],["tSched","sched"]]){if(k===v)$(t).setAttribute("aria-current","page");else $(t).removeAttribute("aria-current")}
   moreMark(v);moreClose();
   if(v==="chart"){profile();charts()}if(v==="tier")render();if(v==="feel")fRender();lvjShow()}
 window.addEventListener("hashchange",()=>{tryShareHash();route()});tryShareHash();route();
