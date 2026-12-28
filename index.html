@@ -2287,7 +2287,7 @@ $("koT").addEventListener("click",()=>koSet(!nameKo));
 $("moreSh").querySelector(".koRow").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-ko]");if(b)koSet(b.dataset.ko==="1")});
 koSync();
 /* ---- 화면 전환 ---- */
-function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier"].includes(h)?h:/^v[123]-/.test(h)?"tier":"home";
+function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home"].includes(h)?h:"tier";
   $("homeView").hidden=v!=="home";$("dataView").hidden=v!=="data";if(v==="home"){const n=Object.keys(st.rec||{}).length;$("hmStat").textContent=n?`지금까지 기록 ${n}개가 저장돼 있어요.`:"원하는 메뉴를 골라 주세요."}
   $("ofsView").hidden=v!=="ofs";
   $("gekView").hidden=v!=="gek";$("schedView").hidden=v!=="sched";clearInterval(scTimer);if(v==="gek")gkRender();if(v==="sched"){scRender();scTimer=setInterval(scRender,3e4)}
