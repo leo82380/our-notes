@@ -184,6 +184,23 @@ body.viewing .tools{top:58px}
 .hmC b{font-size:16px}.hmC small{color:var(--mute);font-size:13px;line-height:1.4}
 @media(min-width:601px){#tHome,#tData{display:none!important}}
 .hmHero{margin-bottom:22px}
+.hmHero{position:relative;margin:0 0 26px;padding:30px 0 6px}
+.hmGlow{position:absolute;inset:-60px -10vw auto -10vw;height:340px;background:radial-gradient(60% 100% at 30% 0,rgba(110,140,255,.35),transparent 70%),radial-gradient(40% 80% at 80% 10%,rgba(255,110,170,.16),transparent 70%);pointer-events:none;z-index:-1}
+.hmKick{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.06em;color:#a9c2ff}
+.hmHero .hmH{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:0 0 12px}
+.hmLead{margin:0;color:var(--mute);font-size:clamp(15px,2vw,17px);line-height:1.6}
+.hmCta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hmCta .pill{min-height:46px;padding:0 22px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+.hmSec{margin-top:30px}.hmSH{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.hmSH h2{margin:0;font-size:19px}.hmSH a{font-size:13px;text-decoration:none}
+.hmNow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.hmEv{display:grid;gap:4px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--bc,#9aa3ad);background:var(--card);text-decoration:none;color:var(--ink)}
+.hmEv small{color:var(--mute);font-size:12px;font-weight:700}.hmEv b{font-size:15px;line-height:1.35}.hmEv em{font-style:normal;font:800 18px/1.2 "M PLUS Rounded 1c",sans-serif;color:#ff8da8}
+.hmEv:hover{border-color:#a9c2ff}
+.hmNew{display:flex;flex-wrap:wrap;gap:8px}
+.hmNew a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.hmNew a small{color:var(--mute);font-weight:600;font-size:12px}
+.hmNew a i{width:8px;height:8px;border-radius:50%;background:var(--bc,#9aa3ad)}
+.hmEmpty{color:var(--mute);font-size:14px}
 .hmStats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .hmSt{display:grid;gap:2px;min-width:112px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
 .hmSt b{font:800 26px/1.1 var(--num,"Barlow Condensed"),sans-serif}.hmSt small{font-size:12px;color:var(--mute)}
@@ -199,13 +216,19 @@ body.viewing .tools{top:58px}
 .hmChips{display:flex;flex-wrap:wrap;gap:8px}
 .hmChips a{padding:8px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
 .hmChips a:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
-@media(max-width:600px){.hmSt{min-width:calc(50% - 5px);flex:1}.hmCard{padding:16px}}
+@media(max-width:600px){.hmSt{min-width:0;flex:1;padding:10px 12px}.hmCard{padding:16px}}
 .hmBig .hmC{padding:20px 20px}.hmBig .hmC b{font-size:18px}
 .hmC:hover,.hmC:focus-visible{border-color:var(--ink)}
 </style>
-<div class="hmHero"><h1 class="hmH">아워노트 도구</h1>
-<p class="sub">서열표 · 체감 · 기록 · 일정을 한곳에서</p>
-<div class="hmStats"><a href="#chart" class="hmSt"><b id="hmRec">0</b><small>기록한 채보</small></a><a href="#chart" class="hmSt"><b id="hmFc">0</b><small>FC 이상</small></a><a href="#chart" class="hmSt"><b id="hmAp">0</b><small>AP</small></a><a href="#sched" class="hmSt hmLive"><b id="hmEv">0</b><small>진행 중 이벤트</small></a></div></div>
+<div class="hmHero"><div class="hmGlow" aria-hidden="true"></div>
+<p class="hmKick">BanG Dream! 아워노트 · 팬 도구 모음</p>
+<h1 class="hmH">아워노트 도구</h1>
+<p class="hmLead">서열표 · 체감 · 기록 · 일정을 한곳에서.<br>내 기록은 이 기기에만 저장되고, 로그인하면 계정에도 저장돼요.</p>
+<div class="hmCta"><a class="pill prim" href="#tier">서열표 열기</a><a class="pill" href="#sched">이벤트 일정</a><a class="pill" href="#input">성과 입력</a></div>
+<div class="hmStats"><a href="#chart" class="hmSt"><b id="hmRec">0</b><small>기록한 채보</small></a><a href="#chart" class="hmSt"><b id="hmFc">0</b><small>FC 이상</small></a><a href="#chart" class="hmSt"><b id="hmAp">0</b><small>AP</small></a></div></div>
+<section class="hmSec"><div class="hmSH"><h2>지금 진행 중</h2><a href="#sched">전체 일정 ›</a></div><div class="hmNow" id="hmNow"></div></section>
+<section class="hmSec"><div class="hmSH"><h2>새로 추가된 곡</h2><a href="#tier">서열표에서 보기 ›</a></div><div class="hmNew" id="hmNew"></div></section>
+<section class="hmSec"><div class="hmSH"><h2>메뉴</h2></div></section>
 <div class="hmCards">
 <section class="hmCard" style="--c:#6ea8ff"><a class="hmTop" href="#grp1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><span><b>채보 관련</b><small>곡 난이도와 구간 살펴보기</small></span></a>
 <div class="hmChips"><a href="#tier">서열표</a><a href="#feel">체감 서열</a><a href="#gek">격주 구간</a></div></section>
@@ -2306,7 +2329,10 @@ koSync();
 /* ---- 화면 전환 ---- */
 function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3"].includes(h)?h:"tier";
   $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 계정 로그인 · 앨범 재킷"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
-$("dataView").hidden=v!=="data";if(v==="home"){const r=Object.values(st.rec||{}),now=Date.now();$("hmRec").textContent=r.filter(x=>x>=1).length;$("hmFc").textContent=r.filter(x=>x>=2).length;$("hmAp").textContent=r.filter(x=>x>=3).length;$("hmEv").textContent=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).length}
+$("dataView").hidden=v!=="data";if(v==="home"){const r=Object.values(st.rec||{}),now=Date.now();$("hmRec").textContent=r.filter(x=>x>=1).length;$("hmFc").textContent=r.filter(x=>x>=2).length;$("hmAp").textContent=r.filter(x=>x>=3).length;const cur=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).sort((a,b)=>scEnd(a)-scEnd(b)).slice(0,3);
+  $("hmNow").innerHTML=cur.length?cur.map(x=>{const bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad",open=!x.e;return`<a class="hmEv" href="#sched" style="--bc:${bc}"><small>${SCK[x.k]||x.k}${x.b!=="etc"&&BANDS[x.b]?" · "+esc(BANDS[x.b][0]):""}</small><b>${esc(x.n)}</b><em>${open?"진행 중":scLeft(scEnd(x)-now)+" 남음"}</em></a>`}).join(""):'<p class="hmEmpty">지금 진행 중인 일정이 없어요.</p>';
+  const nw=Object.entries(ADDED).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,6),bn=n=>{const r=BASE.find(t=>t[0]===n);return r&&BANDS[r[1]]?BANDS[r[1]][1]:"#9aa3ad"};
+  $("hmNew").innerHTML=nw.map(([n,d])=>`<a href="#tier" style="--bc:${bn(n)}"><i></i>${esc(DN(n))}<small>${+d.slice(5,7)}/${+d.slice(8)}</small></a>`).join("")}
   $("ofsView").hidden=v!=="ofs";
   $("gekView").hidden=v!=="gek";$("schedView").hidden=v!=="sched";clearInterval(scTimer);if(v==="gek")gkRender();if(v==="sched"){scRender();scTimer=setInterval(scRender,3e4)}
   $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
