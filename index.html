@@ -597,7 +597,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <div id="fBoard"></div>
   <div id="fAvg" hidden></div>
 </div>
-<div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickA"></div><div class="act" id="fPickTy" aria-label="종류"></div></div>
+<div class="fPick" id="fPick" role="dialog" aria-label="체감 고르기" hidden><p><span id="fPickT"></span><button id="fPickX" aria-label="닫기">×</button></p><div class="act" id="fPickMv" aria-label="한 단계씩 이동"><button data-mv="-1" aria-label="한 단계 위로 이동">↑ 한 단계 위로</button><button data-mv="1" aria-label="한 단계 아래로 이동">↓ 한 단계 아래로</button></div><div class="act" id="fPickA"></div><div class="act" id="fPickTy" aria-label="종류"></div></div>
 <style>
 .song{-webkit-touch-callout:none}
 .det{position:fixed;inset:0;z-index:45;background:rgba(10,8,14,.55);display:grid;place-items:center;padding:16px}
@@ -858,9 +858,9 @@ details.ofsCard:not([open]){padding-block:4px}
   <p class="sub">격주(撃奏)에서 곡마다 어떤 구간이 나오는지 모아 봤어요. 칸을 누르면 내 게임에서 본 대로 고칠 수 있어요.</p>
   <div class="gkF">
     <div class="row1"><input id="gkQ" type="search" placeholder="곡 이름 검색 (한국어 · 초성 OK)" aria-label="곡 이름 검색"><select id="gkB" aria-label="밴드"></select></div>
-    <div class="row1 gkT" id="gkT" role="group" aria-label="구간 종류"><button class="pill" data-t="" aria-pressed="true">전체</button><button class="pill" data-t="J" aria-pressed="false">JUST 포함</button><button class="pill" data-t="C" aria-pressed="false">COMBO 포함</button><button class="pill" data-t="L" aria-pressed="false">LUCK 포함</button><button class="pill" data-t="mix" aria-pressed="false">한 개씩</button><button class="pill" data-t="q" aria-pressed="false">순서 모름</button></div>
+    <div class="gkL" id="gkTL">구간 종류</div><div class="row1 gkT" id="gkT" role="group" aria-labelledby="gkTL"><button class="pill" data-t="" aria-pressed="true">전체</button><button class="pill" data-t="J" aria-pressed="false">JUST 포함</button><button class="pill" data-t="C" aria-pressed="false">COMBO 포함</button><button class="pill" data-t="L" aria-pressed="false">LUCK 포함</button><button class="pill" data-t="mix" aria-pressed="false">한 개씩</button><button class="pill" data-t="q" aria-pressed="false">순서 모름</button></div>
   </div>
-  <p class="gkSum" id="gkSum"></p>
+  <div class="gkAct" id="gkAct" hidden></div><p class="gkSum" id="gkSum"></p>
   <ul class="gkList" id="gkList"></ul>
   <details class="ofsCard gkHelp" style="margin-top:14px">
     <summary>구간 종류 · 자료 출처</summary>
@@ -929,7 +929,7 @@ details.ofsCard:not([open]){padding-block:4px}
       <li>소리를 켜고 쳐서, 소리에 맞춰 칠 때가 어색하지 않게 <b>채보 위치</b>를 맞춰요.</li>
       <li>노트 타이밍이 너무 커졌다면(±0.10 이상), 그 값을 채보 위치로 옮기고 노트 타이밍을 0 근처로 돌리는 것도 방법이에요.</li>
     </ol>
-    <p class="sub">참고: <a href="https://spica.wiki/ournotes/settings" target="_blank" rel="noopener">SPICA 아워노트 공략 · 설정</a>, <a href="https://note.com/nanagi485/n/n66eb6a2c2c7a" target="_blank" rel="noopener">nanagi · 판정 조정 이야기</a>, <a href="https://note.com/gentle_deer373/n/n971013d136b9" target="_blank" rel="noopener">のちさ · 撃奏アリーナのすゝめ</a>. 추천값은 FAST · SLOW 비율로 계산한 대략적인 값이에요. 한 번에 크게 바꾸지 말고 몇 판씩 쳐 보며 조금씩 맞추세요.</p>
+    <p class="sub">참고 자료</p><ul class="refs"><li><a href="https://spica.wiki/ournotes/settings" target="_blank" rel="noopener">SPICA 아워노트 공략 · 설정</a></li><li><a href="https://note.com/nanagi485/n/n66eb6a2c2c7a" target="_blank" rel="noopener">nanagi · 판정 조정 이야기</a></li><li><a href="https://note.com/gentle_deer373/n/n971013d136b9" target="_blank" rel="noopener">のちさ · 撃奏アリーナのすゝめ</a></li></ul><p class="sub">추천값은 FAST · SLOW 비율로 계산한 대략적인 값이에요. 한 번에 크게 바꾸지 말고 몇 판씩 쳐 보며 조금씩 맞추세요.</p>
   </details>
 </div>
 
@@ -1180,6 +1180,33 @@ input::placeholder,textarea::placeholder{color:#7f8ab8}
 .tg .bLogo,.hmEv .bLogo{height:16px;max-width:96px}
 #detMeta .bLogo{height:18px;max-width:112px}
 .bTxt{white-space:nowrap}
+
+/* 터치 영역 44px (시각 크기는 유지) */
+.hmSH a,.sub a[href="#data"]{position:relative}
+.hmSH a::after,.sub a[href="#data"]::after,p>a[href^="https://bdon-spica"]::after{content:"";position:absolute;inset:-15px -8px}
+p>a[href^="https://bdon-spica"]{position:relative}
+.refs{list-style:none;margin:2px 0 6px;padding:0}.refs a{display:flex;align-items:center;min-height:44px;color:var(--pink);font-size:14px}
+.chk{min-height:44px}.chk input{width:24px;height:24px;margin:0}
+.hmMenu a{min-height:44px}.hmG a,.hmG .hmC{min-height:44px}.hmNew a{min-height:44px}.hmAcct{min-height:44px}
+.stp button{min-height:44px;min-width:44px}
+@media(max-width:560px){.ofsF:has(.stp){grid-template-columns:minmax(0,1fr);gap:12px}}
+
+#fPickMv{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fPickMv button{min-height:44px;border-radius:var(--r-s);border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+#fPickMv button:disabled{opacity:.35}
+
+.ofsCf{display:grid;gap:10px;margin-top:10px;padding:12px;border:1px solid var(--ac);border-radius:var(--r-m);background:var(--bg)}
+.ofsCf dl{margin:0;display:grid;gap:6px}.ofsCf dl div{display:flex;justify-content:space-between;gap:12px;font-size:var(--t-b)}
+.ofsCf dt{color:var(--mute)}.ofsCf dd{margin:0;font-weight:800;font-family:var(--num)}.ofsCf dd.to{color:var(--ac)}
+.ofsCf .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ofsCf .act .pill{min-height:44px;justify-content:center}
+
+.gkL{font-size:var(--t-xs);font-weight:700;color:var(--mute);margin-top:2px}
+.gkAct{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.gkAct[hidden]{display:none}
+.gkAl{font-size:var(--t-xs);color:var(--mute);font-weight:700}
+.gkChip,.gkClr{min-height:44px;padding:0 12px;border-radius:var(--r-s);border:1px solid var(--ac);background:transparent;color:var(--ink);font-size:var(--t-s);font-weight:700}
+.gkChip i{font-style:normal;color:var(--ac);margin-left:4px}
+.gkClr{border-color:var(--line);color:var(--mute)}
 </style>
 <script>
 {
@@ -1294,7 +1321,7 @@ $("diffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}"
 function rebuildBands(){const el=$("bands");if(!el)return;
   el.innerHTML="<span>밴드</span>"+`<button class="pill" data-k="all" aria-pressed="${band==="all"}">전체</button>`+Object.entries(BANDS).map(([k,[n,c]])=>BAND_LOGO[k]
    ?`<button class="pill bnd logo" data-k="${k}" style="--bc:${c}" aria-label="${esc(n)}" title="${esc(n)}" aria-pressed="${band===k}">${bandMark(k)}</button>`
-   :`<button class="pill bnd" data-k="${k}" style="--bc:${c}" aria-pressed="${band===k}"><i aria-hidden="true">${BAND_MON[k]||"·"}</i>${esc(n)}</button>`).join("")}
+   :`<button class="pill" data-k="${k}" aria-pressed="${band===k}">${esc(n)}</button>`).join("")}
 rebuildBands();
 $("aBand").innerHTML=Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
 
@@ -1584,6 +1611,17 @@ const stFill=(c,v,x,y,w,h)=>{if(v===3){const g=c.createLinearGradient(x,y,x+w,y+
 const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,"0");return `${t.getFullYear()}.${z(t.getMonth()+1)}.${z(t.getDate())}`};
 const W=1080,PD=40;
 function legend(c,y){let x=PD;[["미기록",X.line],["클리어",X.cl],["FC",X.fc],["AP",X.ap]].forEach(([t,col])=>{c.fillStyle=col;rrect(c,x,y-16,20,20,5);c.fill();c.fillStyle=X.mute;c.font=font(20);c.fillText(t,x+28,y);x+=c.measureText(t).width+60})}
+/* 밴드 범례: 로고 대신 밴드 색 + 머리글자 + 이름 (이 사이트 화면의 밴드 배지와 같은 모양) */
+function bandLegend(c,y,songs,x0,maxW){x0=x0??PD;maxW=maxW??W-PD*2;
+  const ks=Object.keys(BANDS).filter(k=>songs.some(s=>s.b===k));if(ks.length<2)return;
+  const cn=k=>songs.filter(s=>s.b===k).length;c.save();c.textAlign="left";c.font=font(18,800);
+  const lab=(k,n)=>BANDS[k][0]+(n?"  "+cn(k):""),wd=n=>ks.reduce((a,k)=>a+c.measureText(lab(k,n)).width+46,0)+(ks.length-1)*10,n=wd(true)<=maxW;
+  const ink=col=>{const v=parseInt(col.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (.2126*r+.7152*g+.0722*b)/255>.62?"#10163a":"#fff"};
+  let x=x0;ks.forEach(k=>{const col=BANDS[k][1],t=lab(k,n),w=c.measureText(t).width+46,ik=ink(col);
+    c.fillStyle=col;rrect(c,x,y,w,32,10);c.fill();
+    c.fillStyle=ik==="#fff"?"rgba(0,0,0,.28)":"rgba(255,255,255,.55)";rrect(c,x+5,y+5,22,22,7);c.fill();
+    c.fillStyle=ik;c.textAlign="center";c.font=font(15,900);c.fillText(BAND_MON[k]||"·",x+16,y+22);
+    c.textAlign="left";c.font=font(18,800);c.fillText(t,x+34,y+22);x+=w+10});c.restore()}
 
 /* 내보내기 옵션: 이름(ko/jp/both) · 화질(배율). 큰 이미지는 브라우저 한도 안으로 배율을 줄여요 */
 let exLang="",exQ=2;try{exLang=localStorage.getItem(KEY+"-exl")||"";exQ=+localStorage.getItem(KEY+"-exq")||2}catch(e){}
@@ -1606,7 +1644,7 @@ function tile(c,x,y,T,s,im,o={}){
     const fs=Math.max(11,Math.round(13.5*k));c.font=font(fs,700);c.fillStyle="#fff";
     if(N.b){const f2=Math.max(9,Math.round(fs*.8));c.fillText(clip(c,nm,T-10),x+6,y+T-9-f2-3);c.font=font(f2,600);c.fillStyle="rgba(255,255,255,.78)";c.fillText(clip(c,N.b,T-10),x+6,y+T-9)}
     else c.fillText(clip(c,nm,T-10),x+6,y+T-9)}
-  c.fillStyle=BANDS[s.b][1];c.fillRect(x,y+T-5,T,5);
+  c.fillStyle=BANDS[s.b][1];c.fillRect(x,y+T-7,T,7);
   if(o.dim){c.fillStyle="rgba(13,18,48,.58)";c.fillRect(x,y,T,T)}
   c.restore();
   if(o.ring){c.strokeStyle=o.ring;c.lineWidth=4;rrect(c,x+2,y+2,T-4,T-4,10);c.stroke()}
@@ -1624,14 +1662,14 @@ async function drawTier(){
   const IM=await jkLoad(songs);
   const LX=PD+96,LW=W-PD-LX-16,COLS=9,GAP=8;
   const blocks=lvs.map(l=>{const g=songs.filter(s=>s.L[d]===l).sort((a,b)=>cmp(a,b)||bi.indexOf(a.b)-bi.indexOf(b.b));const t=tileGrid(g.length,LW,COLS,GAP);return{l,g,T:t.T,h:Math.max(t.H+24,96)}});
-  const top=210,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+70;
+  const top=254,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+70;
   const{cv,c}=mkCv(W,H);
   c.fillStyle=X.bg;c.fillRect(0,0,W,H);
   c.fillStyle="#b8cbff";c.font=font(40,900);c.fillText("✦",PD,82);c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 서열표",PD+58,84);
   c.fillStyle=DIFFS[d][1];rrect(c,PD,108,168,44,12);c.fill();c.fillStyle="#fff";c.font=font(22,800);c.fillText(DIFFS[d][0],PD+20,138);
   const cnt=[0,0,0,0];songs.forEach(s=>cnt[R(s)]++);
   c.fillStyle=X.mute;c.font=font(22);c.fillText(`AP ${cnt[3]} · FC ${cnt[2]} · 클리어 ${cnt[1]} / ${songs.length}곡${band!=="all"?" · "+BANDS[band][0]:""}`,PD+188,138);
-  legend(c,186);
+  legend(c,186);bandLegend(c,206,songs);
   let y=top;const RING=["",X.cl,X.fc,X.ap],LB=["","C","FC","AP"];
   blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();c.strokeStyle="rgba(190,205,255,.28)";c.lineWidth=1.5;c.stroke();
     c.fillStyle=DIFFS[d][1];rrect(c,PD,y,84,b.h,16);c.fill();c.fillRect(PD+60,y,24,b.h);
@@ -1661,7 +1699,7 @@ async function drawProfile(){
   const STC=["",X.cl,X.fc,X.ap],STL=["","C","FC","AP"];
   const COLS=6,TG=16,TW=(IW-TG*(COLS-1))/COLS,TH=TW+74,BROWS=Math.max(1,Math.ceil(best.length/COLS));
   const HEAD=250,CARDS=252,CH=268,CHG=16,GAP=26;
-  const H=PD+HEAD+GAP+CARDS+GAP+CH*2+CHG+GAP+70+BROWS*(TH+TG)+80;
+  const H=PD+HEAD+GAP+CARDS+GAP+CH*2+CHG+GAP+70+(best.length?44:0)+BROWS*(TH+TG)+80;
   const{cv,c}=mkCv(W,H);
   const card=(x,y,w,h,col)=>{c.fillStyle=col||G.card;rrect(c,x,y,w,h,22);c.fill();c.strokeStyle="rgba(190,205,255,.26)";c.lineWidth=1.5;c.stroke()};
   // 배경
@@ -1721,7 +1759,7 @@ async function drawProfile(){
   // ---- 베스트 33
   c.textAlign="left";c.fillStyle=G.ink;c.font=fontN(44,800);c.fillText(`BEST ${BEST_N}`,PD,y+40);const bw0=c.measureText(`BEST ${BEST_N}`).width;
   c.fillStyle=G.mute;c.font=font(18);c.fillText(`FC · AP 채보 중 점수 높은 순  ·  점수 = 레벨 × (FC 7.5 · AP 8)`,PD+bw0+18,y+38);
-  y+=70;
+  y+=70;if(best.length){bandLegend(c,y-12,best.map(b=>b.s),PD,IW);y+=44}
   const jk=await Promise.all(best.map(b=>{const a=artU(b.s);return a?loadImg(a.u,true):null}));
   if(!best.length){card(PD,y,IW,TH);c.fillStyle=G.mute;c.font=font(24);c.textAlign="center";c.fillText("아직 FC · AP 기록이 없어요",W/2,y+TH/2)}
   best.forEach((b,i)=>{
@@ -1746,7 +1784,8 @@ async function drawProfile(){
     c.textAlign="right";c.fillStyle="#fff";c.font=fontN(28,800);c.fillText(b.pt,x+TW-12,ty+TW-14);
     // 곡명
     c.textAlign="left";c.fillStyle=G.ink;c.font=font(18,700);c.fillText(clip(c,exNm(b.s.n).a,TW-24),x+12,ty+TW+30);
-    c.fillStyle=G.mute;c.font=font(14);c.fillText(clip(c,`${DIFFS[b.k][0]} ${b.lv}`,TW-24),x+12,ty+TW+54);
+    c.fillStyle=G.mute;c.font=font(14);c.fillText(clip(c,`${DIFFS[b.k][0]} ${b.lv}`,TW-60),x+12,ty+TW+54);
+    c.fillStyle=bc;rrect(c,x+TW-12-24,ty+TW+38,24,24,8);c.fill();c.fillStyle=/^#(?:f|e|d)/i.test(bc)?"#10163a":"#fff";c.textAlign="center";c.font=font(15,900);c.fillText(BAND_MON[b.s.b]||"·",x+TW-24,ty+TW+55);c.textAlign="left";
   });
   // ---- 꼬리말
   c.fillStyle=G.line;c.fillRect(PD,H-62,IW,2);
@@ -2098,6 +2137,7 @@ function fRender(){
 function fPickShow(){const id=fSel;if(!id){$("fPick").hidden=true;return}
   const n=id.slice(0,id.lastIndexOf("|")),cur=FL(id),ct=FT(id);
   $("fPickT").textContent=`${n} · ${DIFFS[d][0]} ${all().find(s=>s.n===n)?.L[d]??""}`;
+  {const i=FORD.indexOf(cur),m=$("fPickMv").children;m[0].disabled=i<=0;m[1].disabled=i>=FORD.length-1}
   $("fPickA").innerHTML=FORD.map(f=>`<button data-f="${f}" style="--lc:${FCOL[f]}" aria-pressed="${f===cur}">${f?FEEL[f]:"미분류"}</button>`).join("");
   $("fPickTy").innerHTML=FTORD.map(t=>`<button data-t="${t}" aria-pressed="${t===ct}">${FTS[t]}</button>`).join("");
   $("fPick").hidden=false;$("toast").hidden=true;
@@ -2128,6 +2168,9 @@ $("fBoard").addEventListener("touchend",e=>{if(fd?.on){e.preventDefault();fdEnd(
 $("fBoard").addEventListener("touchcancel",()=>fdEnd(false));
 $("fBoard").addEventListener("contextmenu",e=>{if(e.target.closest(".fs"))e.preventDefault()});
 $("fBoard").addEventListener("click",e=>{if(fdJust)return;const b=e.target.closest(".fs");if(!b)return;fSel=fSel===b.dataset.id?"":b.dataset.id;fRender();fPickShow()});
+$("fPickMv").addEventListener("click",e=>{const b=e.target.closest("[data-mv]");if(!b||!fSel||b.disabled)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}
+  const id=fSel,i=FORD.indexOf(FL(id)),j=Math.max(0,Math.min(FORD.length-1,i+ +b.dataset.mv));if(j===i)return;const f=FORD[j];
+  fPut(id,f,FT(id));fRender();fPickShow();toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)});
 $("fPickA").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||!fSel)return;if(view){toast("공유 받은 기록은 볼 수만 있어요");return}const f=+b.dataset.f,id=fSel;
   fPut(id,f,FT(id));
   fSel="";fRender();$("fPick").hidden=true;toast(`${id.slice(0,id.lastIndexOf("|"))} 체감 → ${f?FEEL[f]:"미분류"}`)});
@@ -2232,13 +2275,14 @@ async function drawFeel(){
       const cells=TY.map(t=>{const cs=t<0?gs:gs.filter(s=>FT(s.n+"|"+d)===t),tg=tileGrid(cs.length,CW,COLS,GAP);return{t,cs,T:tg.T,h:cs.length?tg.H+20:44}});
       return{f,gs,cells,h:Math.max(...cells.map(x=>x.h))}}).filter(Boolean);
     return{l,g,lanes,h:lanes.reduce((a,b)=>a+b.h,0)}});
-  const top=useCols?232:180,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
+  const top=(useCols?232:180)+40,H=top+blocks.reduce((a,b)=>a+b.h+14,0)+60;
   const{cv,c}=mkCv(W,H);
   c.fillStyle=X.bg;c.fillRect(0,0,W,H);
   c.fillStyle="#b8cbff";c.font=font(40,900);c.fillText("✦",PD,82);c.fillStyle=X.ink;c.font=font(46,900);c.fillText("아워노트 체감 서열표",PD+58,84);
   c.fillStyle=DIFFS[d][1];rrect(c,PD,108,168,44,12);c.fill();c.fillStyle="#fff";c.font=font(22,800);c.fillText(DIFFS[d][0],PD+20,138);
   const cnt=sg.filter(s=>lvs.includes(s.L[d])),done=cnt.filter(s=>FL(s.n+"|"+d)).length;
   c.fillStyle=X.mute;c.font=font(22);c.fillText(`${done}/${cnt.length}곡 분류${fBand!=="all"?" · "+BANDS[fBand][0]:""} · 같은 레벨 안 상대 난이도`,PD+188,138);
+  bandLegend(c,164,cnt);
   let y=top;
   if(useCols){c.textAlign="center";c.font=font(24,800);TY.forEach((t,ci)=>{c.fillStyle=t===1?"#ff9a6b":t===2?"#a98bff":X.ink;c.fillText(FTS[t],LX+ci*(CW+CG)+CW/2,top-18)});c.textAlign="left"}
   blocks.forEach(b=>{c.fillStyle=X.card;rrect(c,PD,y,W-PD*2,b.h,16);c.fill();c.strokeStyle="rgba(190,205,255,.28)";c.lineWidth=1.5;c.stroke();
@@ -2281,9 +2325,15 @@ function ofsRec(){
   box.innerHTML=`<div class="ofsRes"><p>${why} · FAST ${f} · SLOW ${s} (${ratio})</p>${bar}
     <b class="big">${name} ${cur.toFixed(2)} → ${to.toFixed(2)}</b><p>${sg(dir*step)} 만큼 ${dir>0?"올려":"내려"} 보세요. ${ofs.snd==="on"?"소리를 켜고 쳤으니 채보 위치를 바꿔요.":"소리를 끄고 쳤으니 노트 타이밍을 바꿔요."}</p>${big}${few}
     <div class="act" style="margin:0"><button class="pill prim" id="oApply">이 값으로 내 설정 바꾸기</button></div></div>`;
-  $("oApply").onclick=()=>{ofs[key]=to;$(key==="cw"?"oCW":"oNT").value=to.toFixed(2);
+  const doApply=()=>{ofs[key]=to;$(key==="cw"?"oCW":"oNT").value=to.toFixed(2);
     ofs.log.unshift({t:Date.now(),f,s,k:key,from:cur,to,song:$("oSong").value.trim()});ofs.log=ofs.log.slice(0,20);ofsSave();ofsLog();
     $("oF").value="";$("oS").value="";ofsRec();toast(`${name}을 ${to.toFixed(2)}로 기록했어요. 게임에서도 바꿔 주세요`,1)};
+  $("oApply").onclick=()=>{const act=$("oApply").closest(".act");
+    act.outerHTML=`<div class="ofsCf" role="group" aria-label="적용 확인"><b>이 값으로 바꿀까요?</b>
+      <dl><div><dt>바뀌는 항목</dt><dd>${name}</dd></div><div><dt>적용 전</dt><dd>${cur.toFixed(2)}</dd></div><div><dt>적용 후</dt><dd class="to">${to.toFixed(2)}</dd></div></dl>
+      <p class="sub">다른 설정값은 그대로예요. 적용하면 입력한 FAST · SLOW 개수는 비워지고, 아래 변경 기록에 남아요.</p>
+      <div class="act" style="margin:0"><button class="pill" id="oCfNo">취소</button><button class="pill prim" id="oCfGo">적용</button></div></div>`;
+    $("oCfNo").onclick=()=>ofsRec();$("oCfGo").onclick=doApply;$("oCfNo").focus()};
   return{key,to};
 }
 function ofsLog(){$("oLog").innerHTML=ofs.log.length?ofs.log.map(l=>{const d=new Date(l.t),z=n=>String(n).padStart(2,"0");
@@ -2363,7 +2413,13 @@ function gkRender(){const q=$("gkQ").value.trim(),bd=$("gkB").value;
     if(!gkT)return true;if(gkT==="q")return !!i.mix;
     if(gkT==="mix")return i.mix||new Set(i.s).size===3;
     return i.s.includes(gkT)||(i.mix&&!i.mine)});
-  $("gkSum").textContent=`${rows.length}곡`;
+  const tot=all().length,fl=[];
+  if(bd!=="all")fl.push(["b","밴드",BANDS[bd][0]]);
+  if(gkT)fl.push(["t","종류",($("gkT").querySelector(`[data-t="${gkT}"]`)||{}).textContent||gkT]);
+  if(q)fl.push(["q","검색",q]);
+  $("gkAct").hidden=!fl.length;
+  $("gkAct").innerHTML=fl.length?`<span class="gkAl">적용 중${fl.length>1?" · 모두 함께 적용":""}</span>`+fl.map(([k,l,v])=>`<button class="gkChip" data-clr="${k}" aria-label="${l} 조건 해제: ${esc(v)}">${l}: ${esc(v)} <i aria-hidden="true">×</i></button>`).join("")+`<button class="gkClr" data-clr="all">모두 지우기</button>`:"";
+  $("gkSum").textContent=fl.length?`${rows.length}곡 (전체 ${tot}곡 중)`:`${rows.length}곡`;
   $("gkList").innerHTML=rows.length?rows.map(({s,i})=>{const nm=esc(s.n);
     const cells=[...i.s].map((c,k)=>`<button class="${c==="?"?"Q":c}" data-n="${nm}" data-k="${k}" aria-label="${nm} ${k+1}구간: ${GTN[c]||"모름"}. 눌러서 바꾸기">${c==="?"?"?":c}</button>`).join("");
     const notes=[];
@@ -2371,6 +2427,9 @@ function gkRender(){const q=$("gkQ").value.trim(),bd=$("gkB").value;
     if(i.none)notes.push("구간 자료 없음");
     if(i.mine)notes.push(`<span class="mine">내가 고침</span><button data-reset="${nm}">원래대로</button>`);
     return `<li class="gkRow"><span class="gkN"><span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(DN(s.n))}</span></span><span class="gkS">${cells}</span>${notes.length?`<span class="gkNote">${notes.join("")}</span>`:""}</li>`}).join(""):'<li class="scEmpty">조건에 맞는 곡이 없어요.</li>'}
+$("gkAct").addEventListener("click",e=>{const b=e.target.closest("[data-clr]");if(!b)return;const k=b.dataset.clr;
+  if(k==="b"||k==="all")$("gkB").value="all";if(k==="q"||k==="all")$("gkQ").value="";
+  if(k==="t"||k==="all"){gkT="";for(const x of $("gkT").children)x.setAttribute("aria-pressed",x.dataset.t==="")}gkRender()});
 $("gkQ").addEventListener("input",gkRender);$("gkB").addEventListener("change",gkRender);
 $("gkT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gkT=b.dataset.t;for(const x of $("gkT").children)x.setAttribute("aria-pressed",x===b);gkRender()});
 $("gkList").addEventListener("click",e=>{const r=e.target.closest("[data-reset]");if(r){delete myGek[r.dataset.reset];gkSave();gkRender();toast("원래 자료로 돌렸어요",1);return}
