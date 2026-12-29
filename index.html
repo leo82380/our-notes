@@ -663,7 +663,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .j b{font:800 15px/1 "M PLUS Rounded 1c",sans-serif;color:var(--jc)}
 .j input{min-height:46px;font:800 20px/1 "M PLUS Rounded 1c",sans-serif;text-align:right;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .j button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
-.j.just{opacity:.85}.j.just b{font-size:13px}
+
 .res{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden}
 .res .big{font:800 clamp(48px,10vw,84px)/1 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px}
 .res .big small{font-size:.4em}
@@ -959,7 +959,6 @@ details.ofsCard:not([open]){padding-block:4px}
       <dl class="kv">
         <dt>총 노트</dt><dd id="rTot">0</dd>
         <dt>PERFECT 비율</dt><dd id="rPer">0.00%</dd>
-        <dt>JUST 비율 (PERFECT 중)</dt><dd id="rJust">–</dd>
         <dt>AP까지 남은 판정</dt><dd id="rToAP">–</dd>
         <dt>콤보 끊긴 횟수 (BAD+MISS)</dt><dd id="rBrk">0</dd>
         <dt>판정 점수 합</dt><dd id="rPts">0 / 0</dd>
@@ -1452,8 +1451,8 @@ render();
 /* ---- 정확도 계산 ---- */
 const J=[["PERFECT","#f2b705"],["GREAT","#ff3d8b"],["GOOD","#3aa7ff"],["BAD","#8a8f98"],["MISS","#555a63"]];
 const WDEF=[3,2,1,0,0],CK=KEY+"-calc";
-let cs={n:[0,0,0,0,0],just:0,w:WDEF.slice(),song:"",d:3,total:""};
-try{const s=JSON.parse(localStorage.getItem(CK));if(s&&s.n)cs={...cs,...s}}catch(e){}
+let cs={n:[0,0,0,0,0],w:WDEF.slice(),song:"",d:3,total:""};
+try{const s=JSON.parse(localStorage.getItem(CK));if(s&&s.n){cs={...cs,...s};delete cs.just}}catch(e){}
 const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(cs))}catch(e){}};
 const fmt=x=>(Math.floor(x*100)/100).toFixed(2);
 
@@ -1463,15 +1462,13 @@ function cSongFill(q){const nq=(q||"").normalize("NFKC").toLowerCase().replace(/
 cSongFill("");
 $("cQ").addEventListener("input",e=>cSongFill(e.target.value));
 $("cDiffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
-$("jd").innerHTML=`<div class="j just" style="--jc:#c99700"><b>JUST</b><input id="jJ" type="number" min="0" inputmode="numeric" aria-label="JUST 개수 (PERFECT에 포함)"><button data-s="J" data-v="-1" aria-label="JUST 1 감소">−</button><button data-s="J" data-v="1" aria-label="JUST 1 증가">+</button></div>`
- +J.map(([n,c],i)=>`<div class="j" style="--jc:${c}"><b>${n}</b><input id="j${i}" type="number" min="0" inputmode="numeric" aria-label="${n} 개수"><button data-s="${i}" data-v="-1" aria-label="${n} 1 감소">−</button><button data-s="${i}" data-v="1" aria-label="${n} 1 증가">+</button></div>`).join("");
+$("jd").innerHTML=J.map(([n,c],i)=>`<div class="j" style="--jc:${c}"><b>${n}</b><input id="j${i}" type="number" min="0" inputmode="numeric" aria-label="${n} 개수"><button data-s="${i}" data-v="-1" aria-label="${n} 1 감소">−</button><button data-s="${i}" data-v="1" aria-label="${n} 1 증가">+</button></div>`).join("");
 $("wts").innerHTML=J.map(([n],i)=>`<label>${n}<input id="w${i}" type="number" min="0" step="0.1" inputmode="decimal"></label>`).join("");
 
 function calc(){
   $("cSong").value=cs.song;$("cTotal").value=cs.total;$("cSrc").hidden=!(NOTES[cs.song]||[])[cs.d];
   $("cDiffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cs.d));
   cs.n.forEach((v,i)=>{if(document.activeElement!==$("j"+i))$("j"+i).value=v||""});
-  if(document.activeElement!==$("jJ"))$("jJ").value=cs.just||"";
   cs.w.forEach((v,i)=>{if(document.activeElement!==$("w"+i))$("w"+i).value=v});
   const n=cs.n,tot=n.reduce((a,b)=>a+b,0),wmax=Math.max(...cs.w)||1;
   const pts=n.reduce((a,v,i)=>a+v*cs.w[i],0),acc=tot?pts/(tot*wmax)*100:0;
@@ -1482,26 +1479,24 @@ function calc(){
   $("mInfo").textContent=tot?(r===3?"AP 달성":`AP까지 ${n[1]+n[2]+n[3]+n[4]}개`):"";
   $("rBar").innerHTML=tot?n.map((v,i)=>`<i style="width:${v/tot*100}%;background:${J[i][1]}" title="${J[i][0]} ${v}"></i>`).join(""):"";
   $("rTot").textContent=tot;$("rPer").textContent=fmt(tot?n[0]/tot*100:0)+"%";
-  $("rJust").textContent=cs.just&&n[0]?fmt(cs.just/n[0]*100)+"%":"–";
   $("rToAP").textContent=tot?(r===3?"달성!":`${n[1]+n[2]+n[3]+n[4]}개`):"–";
   $("rBrk").textContent=n[3]+n[4];
   $("rPts").textContent=`${+pts.toFixed(1)} / ${+(tot*wmax).toFixed(1)}`;
   const T=+cs.total,w=[];
   if(T&&tot!==T)w.push(tot<T?`총 노트보다 ${T-tot}개 적어요`:`총 노트보다 ${tot-T}개 많아요`);
-  if(cs.just>n[0])w.push("JUST는 PERFECT 개수보다 많을 수 없어요");
   $("rWarn").textContent=w.join(" · ");
   csave();
 }
-const setN=(k,v)=>{v=Math.max(0,Math.floor(+v||0));if(k==="J")cs.just=v;else cs.n[+k]=v};
-$("jd").addEventListener("input",e=>{const id=e.target.id;if(!id)return;setN(id==="jJ"?"J":id.slice(1),e.target.value);calc()});
-$("jd").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s,cur=k==="J"?cs.just:cs.n[+k];setN(k,cur+ +b.dataset.v);calc()});
+const setN=(k,v)=>{v=Math.max(0,Math.floor(+v||0));cs.n[+k]=v};
+$("jd").addEventListener("input",e=>{const id=e.target.id;if(!id)return;setN(id.slice(1),e.target.value);calc()});
+$("jd").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s,cur=cs.n[+k];setN(k,cur+ +b.dataset.v);calc()});
 $("wts").addEventListener("input",e=>{const i=+e.target.id.slice(1);cs.w[i]=Math.max(0,+e.target.value||0);calc()});
 $("wReset").addEventListener("click",()=>{cs.w=WDEF.slice();calc()});
 const autoTot=()=>{const t=(NOTES[cs.song]||[])[cs.d];if(t)cs.total=String(t)};
 $("cSong").addEventListener("change",e=>{cs.song=e.target.value;autoTot();calc()});
 $("cTotal").addEventListener("input",e=>{cs.total=e.target.value;calc()});
 $("cDiffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;cs.d=+b.dataset.d;autoTot();calc()});
-$("cClear").addEventListener("click",()=>{cs.n=[0,0,0,0,0];cs.just=0;calc();$("cMsg").textContent="판정 개수를 비웠어요"});
+$("cClear").addEventListener("click",()=>{cs.n=[0,0,0,0,0];calc();$("cMsg").textContent="판정 개수를 비웠어요"});
 $("cSave").addEventListener("click",()=>{const n=cs.n,tot=n.reduce((a,b)=>a+b,0);
   if(!cs.song){$("cMsg").textContent="먼저 곡을 선택해 주세요";return}
   if(!tot){$("cMsg").textContent="판정 개수를 입력해 주세요";return}
