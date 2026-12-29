@@ -1166,20 +1166,6 @@ input::placeholder,textarea::placeholder{color:#7f8ab8}
 .hmQuick a:hover,.hmC:hover,.hmEv:hover{transform:translateY(-2px)}
 .bar i{transition:width .4s ease}
 
-/* ---- 밴드 필터: 밴드 색 배지 (공식 로고는 쓰지 않음) ---- */
-#bands .bnd{gap:8px;padding:0 12px 0 6px}
-#bands .bnd i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--bc);color:#fff;font:800 13px/1 var(--num);font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-#bands .bnd[aria-pressed=true]{background:color-mix(in srgb,var(--bc) 30%,var(--bg2));border-color:var(--bc);color:#fff}
-
-/* ---- 밴드 로고 이미지: 원본 비율 유지, 같은 높이 영역 안에서 맞춤 ---- */
-.bLogo{display:inline-block;height:22px;width:auto;max-width:132px;object-fit:contain;vertical-align:middle}
-#bands .bnd.logo{padding:0 12px;background:#eef1ff;border-color:transparent}
-#bands .bnd.logo:hover{background:#fff}
-#bands .bnd.logo[aria-pressed=true]{background:#fff;box-shadow:0 0 0 2px var(--bc)}
-#bands .bnd.logo:not([aria-pressed=true]){opacity:.78}
-.tg .bLogo,.hmEv .bLogo{height:16px;max-width:96px}
-#detMeta .bLogo{height:18px;max-width:112px}
-.bTxt{white-space:nowrap}
 
 /* 터치 영역 44px (시각 크기는 유지) */
 .hmSH a,.sub a[href="#data"]{position:relative}
@@ -1211,15 +1197,7 @@ p>a[href^="https://bdon-spica"]{position:relative}
 <script>
 {
 const BANDS={mygo:["MyGO!!!!!","#3388bb"],ave:["Ave Mujica","#8a1c3c"],yume:["夢限大みゅーたいぷ","#ff6fb5"],mill:["millsage","#38b28e"],dumb:["一家Dumb Rock!","#f08a24"],etc:["기타","#9aa3ad"]};
-/* ---- 밴드 로고: assets/bands/logos.json 에 적힌 파일만 사용. 없거나 못 불러오면 색 배지+이름 글자 ---- */
-const BAND_LOGO={};
 const BAND_MON={mygo:"M",ave:"A",yume:"Y",mill:"m",dumb:"D"};
-const bandName=k=>BANDS[k]?BANDS[k][0]:"";
-function bandMark(k){const n=bandName(k),u=BAND_LOGO[k];
-  return u?`<img class="bLogo" src="${esc(u)}" alt="${esc(n)}" title="${esc(n)}" data-bk="${esc(k)}" loading="lazy" decoding="async">`:esc(n)}
-document.addEventListener("error",e=>{const i=e.target;if(!i||i.tagName!=="IMG"||!i.classList.contains("bLogo"))return;
-  const k=i.dataset.bk;delete BAND_LOGO[k];const t=document.createElement("span");t.className="bTxt";t.textContent=bandName(k);i.replaceWith(t);
-  if(typeof rebuildBands==="function")rebuildBands()},true);
 const DIFFS=[["EASY","#2f8fe0"],["NORMAL","#3aa84a"],["HARD","#f08a00"],["EXPERT","#e5364b"]];
 // [곡, 밴드, 커버여부, EASY, NORMAL, HARD, EXPERT]
 const BASE=[
@@ -1319,9 +1297,7 @@ function render(){
 
 $("diffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
 function rebuildBands(){const el=$("bands");if(!el)return;
-  el.innerHTML="<span>밴드</span>"+`<button class="pill" data-k="all" aria-pressed="${band==="all"}">전체</button>`+Object.entries(BANDS).map(([k,[n,c]])=>BAND_LOGO[k]
-   ?`<button class="pill bnd logo" data-k="${k}" style="--bc:${c}" aria-label="${esc(n)}" title="${esc(n)}" aria-pressed="${band===k}">${bandMark(k)}</button>`
-   :`<button class="pill" data-k="${k}" aria-pressed="${band===k}">${esc(n)}</button>`).join("")}
+  el.innerHTML="<span>밴드</span>"+`<button class="pill" data-k="all" aria-pressed="${band==="all"}">전체</button>`+Object.entries(BANDS).map(([k,[n]])=>`<button class="pill" data-k="${k}" aria-pressed="${band===k}">${esc(n)}</button>`).join("")}
 rebuildBands();
 $("aBand").innerHTML=Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
 
@@ -1362,7 +1338,7 @@ function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=tr
   $("detJ").innerHTML=a?`<img src="${esc(a.mine?a.u:a.u.replace(/\/\d+x\d+bb\.jpg$/,"/400x400bb.jpg"))}" alt="" referrerpolicy="no-referrer">`:`<span style="background:linear-gradient(135deg,${bc},#14111b)">${esc(s.n)}</span>`;
   {const k=JP.test(s.n)?koName(s.n):"",a=nameKo&&k?k:s.n,b=nameKo&&k?s.n:k;$("detNm").innerHTML=esc(a)+(b?`<small class="detKo">${esc(b)}</small>`:"")}
   const added=s.t?(typeof s.t==="number"?new Date(s.t).toISOString().slice(0,10):s.t)+" 추가":"출시 때부터";
-  $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${bandMark(s.b)} · ${s.c?"커버":"오리지널"} · ${added}${isNew(s)?' <span class="nw">NEW</span>':""}`;
+  $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${esc(BANDS[s.b][0])} · ${s.c?"커버":"오리지널"} · ${added}${isNew(s)?' <span class="nw">NEW</span>':""}`;
   $("detRows").innerHTML=DIFFS.map(([dn,dc],k)=>{const id=s.n+"|"+k,v=st.rec[id]||0,ac=(st.acc||{})[id],fl=FL(id),pt=v>=2?Math.round(s.L[k]*RMUL[v]):0;
     return `<div class="detRow${k===d?" cur":""}" style="--dc:${dc}"><div class="detH"><b>${dn}</b><span class="detLv">Lv ${s.L[k]}</span><span>${nt[k]?nt[k].toLocaleString()+" 노트":"노트 수 모름"}</span></div>
       <div class="detSeg" role="group" aria-label="${dn} 기록">${["미기록","C","FC","AP"].map((t,x)=>`<button data-k="${k}" data-v="${x}" class="sv${x}" aria-pressed="${x===v}">${t}</button>`).join("")}</div>
@@ -2471,7 +2447,7 @@ const SCK={event:"이벤트",gacha:"가챠"};
 function scCard(x,now){const s=scT(x.s),e=scEnd(x),open=!x.e,on=now>=s,bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad";
   const left=on?e-now:s-now,pc=on&&!open?Math.min(100,(now-s)/(e-s)*100):0,soon=on&&!open&&left<864e5;
   const song=x.song&&all().some(t=>t.n===x.song)?`<button class="pill" data-det="${esc(x.song)}" style="justify-self:start;min-height:40px">${esc(DN(x.song))} 기록 보기</button>`:"";
-  return `<article class="scCard" style="--bc:${bc}"><span class="tg"><i>${SCK[x.k]||x.k}</i>${x.b!=="etc"?bandMark(x.b):""}</span><b class="t">${esc(x.n)}</b>
+  return `<article class="scCard" style="--bc:${bc}"><span class="tg"><i>${SCK[x.k]||x.k}</i>${x.b!=="etc"&&BANDS[x.b]?esc(BANDS[x.b][0]):""}</span><b class="t">${esc(x.n)}</b>
   <span class="tm">${scFmt(s)} ~ ${open?"종료 미정":scFmt(e)}</span>
   <span class="cd${soon?" soon":""}">${on&&open?"진행 중":scLeft(left)}<small>${on?(open?"":"남음"):"뒤 시작"}</small></span>
   ${on&&!open?`<span class="scBar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span>`:""}
@@ -2518,13 +2494,9 @@ function homeRender(){
   $("hmBar").innerHTML=[[3,"--ap"],[2,"--fc"],[1,"--cl"]].map(([k,v])=>`<i style="width:${c[k]/tot*100}%;background:var(${v})" title="${["","클리어","FC","AP"][k]} ${c[k]}"></i>`).join("");
   $("hmEmpty").hidden=Object.keys(st.rec||{}).length>0;
   const cur=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).sort((a,b)=>scEnd(a)-scEnd(b)).slice(0,3);
-  $("hmNow").innerHTML=cur.length?cur.map(x=>{const bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad",open=!x.e;return`<a class="hmEv" href="#sched" style="--bc:${bc}"><small>${SCK[x.k]||x.k}${x.b!=="etc"&&BANDS[x.b]?" · "+bandMark(x.b):""}</small><b>${esc(x.n)}</b><em>${open?"진행 중":scLeft(scEnd(x)-now)+" 남음"}</em></a>`}).join(""):'<p class="hmEmpty">지금 진행 중인 일정이 없어요.</p>';
+  $("hmNow").innerHTML=cur.length?cur.map(x=>{const bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad",open=!x.e;return`<a class="hmEv" href="#sched" style="--bc:${bc}"><small>${SCK[x.k]||x.k}${x.b!=="etc"&&BANDS[x.b]?" · "+esc(BANDS[x.b][0]):""}</small><b>${esc(x.n)}</b><em>${open?"진행 중":scLeft(scEnd(x)-now)+" 남음"}</em></a>`}).join(""):'<p class="hmEmpty">지금 진행 중인 일정이 없어요.</p>';
   const nw=Object.entries(ADDED).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,6),bn=n=>{const r=BASE.find(t=>t[0]===n);return r&&BANDS[r[1]]?BANDS[r[1]][1]:"#9aa3ad"};
   $("hmNew").innerHTML=nw.map(([n,d])=>`<a href="#tier" style="--bc:${bn(n)}"><i></i>${esc(DN(n))}<small>${+d.slice(5,7)}/${+d.slice(8)}</small></a>`).join("")}
-/* 밴드 로고 목록 불러오기 (파일이 없으면 조용히 건너뜀) */
-fetch("assets/bands/logos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(m=>{let any=false;
-  for(const k of Object.keys(BANDS)){const f=m&&m[k];if(typeof f==="string"&&/^[A-Za-z0-9_.-]+\.(svg|png|webp|jpe?g)$/i.test(f)){BAND_LOGO[k]="assets/bands/"+f;any=true}}
-  if(!any)return;rebuildBands();if(!$("schedView").hidden)scRender();if(!$("homeView").hidden)homeRender();if(!$("det").hidden)detRender()}).catch(()=>{});
 /* ---- 화면 전환 ---- */
 function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3","login"].includes(h)?h:"tier";
   $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);$("loginView").hidden=v!=="login";if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 앨범 재킷"],["login","로그인 · 계정","기록을 계정에 자동 저장하고 다른 기기에서 쓰기"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
