@@ -13,7 +13,24 @@
    PICTURE: 레벨 서열 보드 자체 + 상단 달성률 스택 바
    COLOUR and TYPE: 흰 바탕/밤엔 먹색, 난이도색(EASY 파랑·NORMAL 초록·HARD 주황·EXPERT 빨강), 클리어 하늘·FC 핑크·AP 금색
    LAYOUT: 제목·난이도·달성률 → 입력 도구 → 레벨 보드 → 추가·백업 */
-:root{color-scheme:dark;--bg:#0d1230;--card:#1a2150;--ink:#f2f4ff;--mute:#9ea8d4;--line:rgba(160,176,255,.2);--cl:#3aa7ff;--fc:#ff3d8b;--ap:#f2b705;--pink:#ff3d8b;--d:#e5364b}
+:root{color-scheme:dark;
+ /* 색 */
+ --bg:#0c1230;--bg2:#10173d;--card:#151d4a;--card2:#1e2860;--ink:#f1f4ff;--mute:#a4aedb;--line:rgba(150,170,255,.2);--edge:rgba(165,185,255,.32);
+ --ac:#9db7ff;--ac-ink:#152050;--pink:#ff5c9a;--lvR:#d93548;--d:#e5364b;
+ /* 기록 상태 */
+ --cl:#3aa7ff;--fc:#ff3d8b;--ap:#f2b705;
+ /* 난이도 (JS DIFFS와 같은 값) */
+ --df-e:#2f8fe0;--df-n:#3aa84a;--df-h:#f08a00;--df-x:#e5364b;
+ /* 간격 · 모서리 · 그림자 · 전환 */
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+ --r-s:8px;--r-m:12px;--r-l:16px;--sh-pop:0 10px 30px rgba(0,0,0,.35);--tr:.15s ease;
+ /* 글자 크기 */
+ --t-xs:12px;--t-s:13px;--t-b:15px;--t-m:17px;--t-l:20px;--t-h:clamp(26px,3.4vw,32px);
+ /* 레이아웃 */
+ --w:1240px;
+ --num:"Barlow Condensed","M PLUS Rounded 1c",sans-serif;
+ /* 이전 이름(다른 규칙이 쓰는 별칭) */
+ --glass:var(--card);--glass2:var(--card2);--grad:var(--ac);--gradT:var(--ac-ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -93,7 +110,7 @@ body.viewing .tools{top:58px}
 .chR>h1{font-size:30px;margin-top:4px}}
 .ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
 .ch h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--c)}
-.ch h2 small{font:600 13px/1.2 "Noto Sans KR";color:var(--mute);white-space:nowrap}
+.ch h2 small{font:600 13px/1.2 "Noto Sans KR",system-ui,sans-serif;color:var(--mute);white-space:nowrap}
 .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,1vw,10px);align-items:end}
 .col{display:grid;grid-template-rows:auto 180px auto auto;gap:4px;text-align:center}
 .col .cnt{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -178,68 +195,41 @@ body.viewing .tools{top:58px}
 </div>
 <div id="homeView" class="band">
 <style>
-.hmH{margin:0 0 4px;font:900 clamp(28px,5vw,42px)/1.1 "Noto Sans KR",sans-serif}
-.hmS{display:grid;gap:10px;margin:22px 0 0}.hmS h2{margin:0;font-size:15px;color:var(--mute);font-weight:800}
-.hmG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
-.hmC{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
-.hmC b{font-size:16px}.hmC small{color:var(--mute);font-size:13px;line-height:1.4}
 @media(min-width:601px){#tHome,#tData{display:none!important}}
-.hmHero{margin-bottom:22px}
-.hmHero{position:relative;margin:0 0 26px;padding:30px 0 6px}
-.hmGlow{position:absolute;inset:-60px -10vw auto -10vw;height:340px;background:radial-gradient(60% 100% at 30% 0,rgba(110,140,255,.35),transparent 70%),radial-gradient(40% 80% at 80% 10%,rgba(255,110,170,.16),transparent 70%);pointer-events:none;z-index:-1}
-.hmKick{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.06em;color:#a9c2ff}
-.hmHero .hmH{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:0 0 12px}
-.hmLead{margin:0;color:var(--mute);font-size:clamp(15px,2vw,17px);line-height:1.6}
-.hmCta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hmCta .pill{min-height:46px;padding:0 22px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
-.hmSec{margin-top:30px}.hmSH{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.hmSH h2{margin:0;font-size:19px}.hmSH a{font-size:13px;text-decoration:none}
-.hmNow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.hmEv{display:grid;gap:4px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--bc,#9aa3ad);background:var(--card);text-decoration:none;color:var(--ink)}
-.hmEv small{color:var(--mute);font-size:12px;font-weight:700}.hmEv b{font-size:15px;line-height:1.35}.hmEv em{font-style:normal;font:800 18px/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
-.hmEv:hover{border-color:#a9c2ff}
-.hmNew{display:flex;flex-wrap:wrap;gap:8px}
-.hmNew a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
-.hmNew a small{color:var(--mute);font-weight:600;font-size:12px}
-.hmNew a i{width:8px;height:8px;border-radius:50%;background:var(--bc,#9aa3ad)}
-.hmEmpty{color:var(--mute);font-size:14px}
-.hmStats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.hmSt{display:grid;gap:2px;min-width:112px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
-.hmSt b{font:800 26px/1.1 var(--num,"Barlow Condensed"),sans-serif}.hmSt small{font-size:12px;color:var(--mute)}
-.hmSt:hover{border-color:#a9c2ff}
-.hmLive b{color:#7dd3a8}
-.hmCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.hmCard{position:relative;display:grid;align-content:start;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card) 60%);overflow:hidden}
-.hmCard::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.12;pointer-events:none}
-.hmTop{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-.hmTop i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.hmTop svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hmTop span{display:grid;gap:2px}.hmTop b{font-size:20px}.hmTop small{color:var(--mute);font-size:13px}
-.hmChips{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}
-.hmChips a{padding:8px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
-.hmChips a:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
-@media(max-width:600px){.hmSt{min-width:0;flex:1;padding:10px 12px}.hmCard{padding:16px}}
-.hmBig .hmC{padding:20px 20px}.hmBig .hmC b{font-size:18px}
-.hmC:hover,.hmC:focus-visible{border-color:var(--ink)}
 </style>
-<div class="hmHero"><div class="hmGlow" aria-hidden="true"></div>
-<p class="hmKick">BanG Dream! 아워노트 · 팬 도구 모음</p>
-<h1 class="hmH">아워노트 도구</h1>
-<p class="hmLead">서열표 · 체감 · 기록 · 일정을 한곳에서.<br>내 기록은 이 기기에만 저장되고, 로그인하면 계정에도 저장돼요.</p>
-<div class="hmCta"><a class="pill" href="#tier">서열표 열기</a><a class="pill" href="#sched">이벤트 일정</a><a class="pill" href="#input">성과 입력</a></div>
-<div class="hmStats"><a href="#chart" class="hmSt"><b id="hmRec">0</b><small>기록한 채보</small></a><a href="#chart" class="hmSt"><b id="hmFc">0</b><small>FC 이상</small></a><a href="#chart" class="hmSt"><b id="hmAp">0</b><small>AP</small></a></div></div>
+<div class="hmProfile" id="hmProf">
+  <div class="hmAva" id="hmAva" aria-hidden="true"></div>
+  <div class="hmWho"><b id="hmName">플레이어</b><small id="hmSub"></small></div>
+  <a class="hmAcct" id="hmAcct" href="#login"><i aria-hidden="true"></i><span id="hmAcctT">이 기기에만 저장 중</span><em id="hmAcctB">로그인</em></a>
+</div>
+<section class="hmSum" aria-label="EXPERT 달성 현황">
+  <div class="hmSH"><h2>EXPERT 달성 현황</h2><a href="#chart">내 기록 ›</a></div>
+  <div class="nums">
+    <div class="n ap"><b id="hmAP">0</b><span>AP</span></div>
+    <div class="n fc"><b id="hmFC">0</b><span>FC</span></div>
+    <div class="n cl"><b id="hmCL">0</b><span>클리어</span></div>
+    <div class="n"><b id="hmNO">0</b><span>미기록</span></div>
+  </div>
+  <div class="bar" id="hmBar"></div>
+  <p class="hmEmpty" id="hmEmpty" hidden>아직 기록이 없어요. 성과 입력에서 곡을 눌러 첫 기록을 남겨 보세요.</p>
+</section>
+<nav class="hmQuick" aria-label="빠른 실행">
+  <a href="#tier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><b>서열표</b><small>난이도별 곡 보기</small></a>
+  <a href="#input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><b>성과 입력</b><small>플레이 결과 기록</small></a>
+  <a href="#sched"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>이벤트 일정</b><small>진행 중 · 예정</small></a>
+  <a href="#calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>정확도 계산</b><small>판정 개수로 계산</small></a>
+</nav>
+<div class="hmCols">
 <section class="hmSec"><div class="hmSH"><h2>지금 진행 중</h2><a href="#sched">전체 일정 ›</a></div><div class="hmNow" id="hmNow"></div></section>
 <section class="hmSec"><div class="hmSH"><h2>새로 추가된 곡</h2><a href="#tier">서열표에서 보기 ›</a></div><div class="hmNew" id="hmNew"></div></section>
-<section class="hmSec"><div class="hmSH"><h2>메뉴</h2></div></section>
-<div class="hmCards">
-<section class="hmCard" style="--c:#6ea8ff"><a class="hmTop" href="#grp1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></i><span><b>채보 관련</b><small>곡 난이도와 구간 살펴보기</small></span></a>
-<div class="hmChips"><a href="#tier">서열표</a><a href="#feel">체감 서열</a><a href="#gek">격주 구간</a></div></section>
-<section class="hmCard" style="--c:#ff6fa8"><a class="hmTop" href="#grp2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span><b>데이터 관련</b><small>내 기록 넣고 · 보고 · 보관하기</small></span></a>
-<div class="hmChips"><a href="#input">성과 입력</a><a href="#chart">내 기록</a><a href="#data">백업 · 설정</a><a href="#login">로그인</a></div></section>
-<section class="hmCard" style="--c:#f2b705"><a class="hmTop" href="#grp3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></i><span><b>기타 도구</b><small>계산기와 이벤트 일정</small></span></a>
-<div class="hmChips"><a href="#calc">정확도 계산</a><a href="#ofs">판정 보정</a><a href="#sched">이벤트 일정</a></div></section>
 </div>
+<section class="hmSec"><div class="hmSH"><h2>전체 메뉴</h2></div>
+<div class="hmMenu">
+<div><h3>채보</h3><a href="#tier">서열표</a><a href="#feel">체감 서열</a><a href="#gek">격주 구간</a></div>
+<div><h3>데이터</h3><a href="#input">성과 입력</a><a href="#chart">내 기록</a><a href="#data">백업 · 설정</a><a href="#login">로그인 · 계정</a></div>
+<div><h3>도구</h3><a href="#calc">정확도 계산</a><a href="#ofs">판정 보정</a><a href="#sched">이벤트 일정</a></div>
+</div></section>
 </div>
-
 <div id="grpView" class="band" hidden>
 <p class="sub" style="margin:0 0 8px"><a href="#home" id="grpBack">← 홈</a></p>
 <h1 class="hmH" id="grpT"></h1><p class="sub" id="grpD"></p>
@@ -253,7 +243,7 @@ body.viewing .tools{top:58px}
     <h2>계정 로그인 · 기록 자동 저장</h2>
     <p class="sub" style="font-size:13px;margin:0 0 8px">Google로 로그인하면 기록이 계정에 자동으로 저장되고, 다른 기기에서도 같은 기록을 쓸 수 있어요. 로그인하지 않아도 지금처럼 이 기기에만 저장돼요. 로그인하면 기록(서열표·체감·프로필)이 Google Firebase 서버에 저장되고, 본인 계정으로만 읽을 수 있어요.</p>
     <p class="sub" id="clWho" style="font-size:13px;margin:0 0 8px" hidden></p>
-    <div class="act"><button class="pill b-ap" aria-pressed="true" id="clIn">Google로 로그인</button><button class="pill" id="clSyncB" hidden>지금 동기화</button><button class="pill" id="clOut" hidden>로그아웃</button><button class="pill" id="clDel" hidden>계정 기록 삭제</button></div>
+    <div class="act"><button class="pill prim" id="clIn">Google로 로그인</button><button class="pill" id="clSyncB" hidden>지금 동기화</button><button class="pill" id="clOut" hidden>로그아웃</button><button class="pill" id="clDel" hidden>계정 기록 삭제</button></div>
     <div id="clConf" hidden style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px">
       <p class="sub" id="clConfT" style="font-size:13px;margin:0 0 8px"></p>
       <div class="act"><button class="pill" id="clUseCloud">계정 기록 불러오기</button><button class="pill" id="clUseLocal">이 기기 기록으로 덮어쓰기</button><button class="pill" id="clLater">나중에</button></div>
@@ -350,7 +340,8 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
   <div class="band">
     <div class="diffs" id="diffs" role="group" aria-label="난이도"></div>
     <div class="vseg" id="vseg" role="group" aria-label="보기 방식"><button data-v="tile" aria-pressed="false" aria-label="재킷 보기"><svg class="smT" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="lgT">재킷 보기</span></button><button data-v="list" aria-pressed="false" aria-label="목록 보기"><svg class="smT" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lgT">목록 보기</span></button></div>
-    <div class="grp" id="brush"><span>곡을 누르면</span>
+    <button class="pill" id="qrec" aria-pressed="false" title="켜면 곡을 탭할 때 바로 기록이 바뀌어요. 끄면 곡을 탭할 때 상세가 열려요.">빠른 기록</button>
+    <div class="grp" id="brush" hidden><span>탭하면</span>
       <button class="pill" data-b="cycle" aria-pressed="true">순환</button>
       <button class="pill b-cl" data-b="1" aria-pressed="false">클리어</button>
       <button class="pill b-fc" data-b="2" aria-pressed="false">FC</button>
@@ -385,7 +376,7 @@ input[type=search]{min-height:40px;font-size:16px;padding:0 14px;border-radius:9
 .song{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:500 14px/1.25 "M PLUS Rounded 1c","Noto Sans KR","Noto Sans Symbols",sans-serif;text-align:left;max-width:100%;transition:transform .12s}
 .song:active{transform:scale(.96)}
 .song .dot{flex:none;width:10px;height:10px;border-radius:50%}
-.song .tag{flex:none;font:800 11px/1 "Noto Sans KR";padding:3px 6px;border-radius:6px;margin-left:2px}
+.song .tag{flex:none;font:800 11px/1 "Noto Sans KR",system-ui,sans-serif;padding:3px 6px;border-radius:6px;margin-left:2px}
 .song.s1{border-color:var(--cl);background:color-mix(in srgb,var(--cl) 14%,var(--bg))}
 .song.s1 .tag{background:var(--cl);color:#fff}
 .song.s2{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 14%,var(--bg))}
@@ -487,16 +478,18 @@ html{overflow-x:hidden}.box{overflow:hidden}
   <div class="box">
     <h2>기록 백업</h2>
     <p class="sub" style="font-size:13px;margin:0 0 8px">파일 백업이 가장 확실해요(프로필 원본 사진까지 전부). 다른 기기로 빨리 옮길 땐 아래 코드를 쓰세요.</p>
-    <div class="act" style="margin:0 0 10px"><button class="pill b-ap" aria-pressed="true" id="fileOut">파일로 내보내기</button><button class="pill" id="fileIn">파일 불러오기</button><input type="file" id="fileInp" accept=".json,application/json" hidden></div>
+    <div class="act" style="margin:0 0 10px"><button class="pill prim" id="fileOut">파일로 내보내기</button><button class="pill" id="fileIn">파일 불러오기</button><input type="file" id="fileInp" accept=".json,application/json" hidden></div>
     <textarea id="code" aria-label="백업 코드" placeholder="여기에 백업 코드를 붙여넣고 불러오기"></textarea>
-    <div class="act"><button class="pill" id="copy">코드 복사</button><button class="pill" id="load">불러오기</button><button class="pill" id="reset">전체 초기화</button></div>
+    <div class="act"><button class="pill" id="copy">코드 복사</button><button class="pill" id="load">불러오기</button></div>
+    <p class="sub" style="font-size:12px;margin:10px 0 0"><b>백업</b>은 기록을 파일·코드로 보관하는 것이고, <b>불러오기</b>는 보관한 기록으로 이 기기의 기록을 바꾸는 것이에요.</p>
+    <div class="dng"><div><b>전체 초기화</b><small>이 기기의 기록을 모두 지워요. 바로 뒤에 "되돌리기"로 복구할 수 있어요.</small></div><button class="pill dangerB" id="reset">전체 초기화</button></div>
     <p class="msg" id="bMsg"></p>
   </div>
   <div class="box" id="artBox">
     <h2>앨범 재킷</h2>
     <p class="sub" style="font-size:13px;margin:0 0 6px">재킷이 없는 곡은 서열표에서 곡을 꾹 눌러(PC는 오른쪽 클릭) "내 이미지로 재킷 넣기"를 누르면 내 사진을 쓸 수 있어요. 이 브라우저에만 저장되고, 파일 백업에도 들어가요.</p>
     <label class="chk"><input type="checkbox" id="artOn">재킷 표시</label>
-    <div class="act" style="margin:4px 0 0"><button class="pill b-ap" aria-pressed="true" id="artLoad">재킷 불러오기</button><button class="pill" id="artMiss">재킷 없는 곡 내보내기</button></div>
+    <div class="act" style="margin:4px 0 0"><button class="pill prim" id="artLoad">재킷 불러오기</button><button class="pill" id="artMiss">재킷 없는 곡 내보내기</button></div>
     <div id="missBox" hidden style="margin-top:8px">
       <textarea id="missOut" readonly aria-label="재킷 없는 곡 목록" style="width:100%;min-height:160px"></textarea>
       <div class="act" style="margin:6px 0 0"><button class="pill" id="missCopy">복사</button><button class="pill" id="missSave">파일로 저장</button><button class="pill" id="missClose">닫기</button></div>
@@ -598,7 +591,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
     <h2 id="fMgH">여러 명 체감 평균</h2>
     <p class="sub">각자 체감을 나눈 뒤 <b>내 기록 → 공유 링크 만들기</b>로 링크를 만들어 모아 주세요. 링크들을 아래에 붙여 넣으면 곡마다 상 · 중 · 하 투표를 모아 평균을 내요. 링크에 든 기록은 바뀌지 않아요.</p>
     <textarea id="fMgIn" rows="4" placeholder="공유 링크를 붙여 넣으세요 (여러 개 OK, 줄바꿈이나 띄어쓰기로 구분)"></textarea>
-    <div class="fMgRow"><label><input type="checkbox" id="fMgMe" checked> 내 체감도 넣기</label><button class="pill b-ap" aria-pressed="true" id="fMgGo">평균 내기</button><button class="pill" id="fMgOff" hidden>내 체감으로 돌아가기</button></div>
+    <div class="fMgRow"><label><input type="checkbox" id="fMgMe" checked> 내 체감도 넣기</label><button class="pill prim" id="fMgGo">평균 내기</button><button class="pill" id="fMgOff" hidden>내 체감으로 돌아가기</button></div>
     <p class="ocrSt" id="fMgSt" aria-live="polite"></p>
   </section>
   <div id="fBoard"></div>
@@ -674,7 +667,7 @@ body.fDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .res{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden}
 .res .big{font:800 clamp(48px,10vw,84px)/1 "M PLUS Rounded 1c",sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px}
 .res .big small{font-size:.4em}
-.rank{display:inline-block;font:800 15px/1 "Noto Sans KR";padding:7px 12px;border-radius:99px;background:var(--line)}
+.rank{display:inline-block;font:800 15px/1 "Noto Sans KR",system-ui,sans-serif;padding:7px 12px;border-radius:99px;background:var(--line)}
 .rank.r3{background:linear-gradient(110deg,#f2b705,#ff9ad1,#8fd3ff);color:#221a00}.rank.r2{background:var(--fc);color:#fff}.rank.r1{background:var(--cl);color:#fff}
 .jbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:16px 0}
 .jbar i{display:block;height:100%}
@@ -776,7 +769,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="이미지 미리보기" hidden>
   <div class="imgw"><img id="ovImg" alt="내보낸 이미지 미리보기"></div>
   <div><div class="ovOpt"><label>곡 이름 <select id="ovLang"><option value="ko">한국어</option><option value="jp">일본어</option><option value="both">둘 다</option></select></label><label>화질 <select id="ovQ"><option value="1">보통(1배)</option><option value="2">선명(2배)</option><option value="3">최고(3배)</option></select></label></div><p id="ovMsg">저장이 안 되면 이미지를 길게 눌러 저장하세요.</p>
-  <div class="act"><button class="pill b-ap" aria-pressed="true" id="ovSave">PNG로 저장</button><button class="pill" id="ovClose">닫기</button></div></div>
+  <div class="act"><button class="pill prim" id="ovSave">PNG로 저장</button><button class="pill" id="ovClose">닫기</button></div></div>
 </div>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastU">되돌리기</button></div>
 
@@ -945,6 +938,7 @@ details.ofsCard:not([open]){padding-block:4px}
     <div>
       <h1>정확도 계산</h1>
       <p class="sub">판정 개수를 넣으면 정확도와 AP · FC 여부를 바로 보여줘요. 전부 PERFECT면 100%예요.</p>
+      <p class="step"><b>1</b>곡과 난이도 고르기 <small>(곡을 고르지 않고 총 노트 수만 넣어도 돼요)</small></p>
       <div class="pick">
         <input type="search" id="cQ" placeholder="곡 이름으로 찾기 (한국어 · 초성 OK)" aria-label="곡 찾기" style="width:100%;margin-bottom:6px">
         <select id="cSong" aria-label="곡 선택 (선택 사항)"></select>
@@ -952,6 +946,7 @@ details.ofsCard:not([open]){padding-block:4px}
         <input id="cTotal" type="number" min="0" inputmode="numeric" placeholder="총 노트 수 (곡을 고르면 자동 입력)" aria-label="총 노트 수">
       </div>
       <p class="sub" id="cSrc" style="font-size:12px;margin:4px 0 0" hidden>노트 수는 SPICA 공략 사이트 기준으로 자동 입력했어요. 다르면 직접 고쳐 주세요.</p>
+      <p class="step"><b>2</b>판정 개수 입력 <small>(− + 버튼으로 1씩 조절)</small></p>
       <div class="jd" id="jd"></div>
       <div class="act"><button class="pill" id="cClear">모두 0으로</button><button class="pill" id="cSave">서열표에 기록</button></div>
       <p class="msg" id="cMsg"></p>
@@ -980,181 +975,196 @@ details.ofsCard:not([open]){padding-block:4px}
   </div>
 </div>
 
-<style id="onTheme">
-/* 아워노트 느낌: 남색 무대 + 조명 줄기, 반투명 판, 라벤더→하늘 그라데이션 버튼, 반짝이(✦). 게임 그림·로고는 쓰지 않음 */
-:root{--glass:rgba(30,39,88,.82);--glass2:rgba(52,64,128,.62);--edge:rgba(190,205,255,.28);--grad:linear-gradient(180deg,#e3e9ff,#b8cbff);--gradT:#152050;--lvR:#d93548;--num:"Barlow Condensed","M PLUS Rounded 1c",sans-serif}
-html{background:#0d1230}
-body{background:radial-gradient(90% 50% at 50% -10%,rgba(60,78,160,.45) 0%,rgba(60,78,160,0) 70%),linear-gradient(180deg,#121940 0%,#0d1230 50%,#0b0f2a 100%) fixed}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+<style id="ds">
+/* ============================================================
+   디자인 시스템 (이 블록이 전체 사이트의 공통 스타일을 결정합니다)
+   - 값은 맨 위 :root 토큰만 사용
+   - 게임 그림·로고는 쓰지 않음
+   ============================================================ */
+html{background:var(--bg)}
+body{font-size:var(--t-b);
  background:
-  linear-gradient(112deg,transparent 0 32%,rgba(140,170,255,.04) 37%,transparent 43%),
-  linear-gradient(68deg,transparent 0 58%,rgba(160,150,255,.035) 63%,transparent 68%)}
-::selection{background:#7fa6ff;color:#0d1230}
-h1{font-weight:900;letter-spacing:-.01em}
-h1::before{content:"✦";display:inline-block;margin-right:.3em;font-size:.55em;vertical-align:.35em;color:#b9c9f5}
-.sub{color:var(--mute)}
-/* 판(카드) */
-.stats,.row,.box,.fRow,.irow,.ofsCard,.gkRow,.scCard,.lvjP,.sheet{background:var(--glass)!important;border:1px solid var(--edge)!important;box-shadow:none}
-.det>*:first-child{background:#1a2254!important;border:1px solid var(--edge)}
-.song,.fs,.moreIn a{background:rgba(14,20,56,.7)!important;border-color:var(--edge)}
-/* 버튼 */
-.pill{background:rgba(20,28,72,.75);border:1px solid var(--edge);color:var(--ink)}
-.pill:hover{border-color:#a9c2ff}
-.pill[aria-pressed=true]:not(.b-cl):not(.b-fc):not(.b-ap):not(.b-feel){background:var(--grad);color:var(--gradT);border-color:transparent}
-#fMgGo,#oApply,#shareBtn,.pill.prim{background:var(--grad)!important;color:var(--gradT)!important;border-color:transparent!important;box-shadow:none}
-.diff{background:rgba(14,20,56,.6);border-width:1.5px}
+  linear-gradient(180deg,rgba(12,18,48,0),var(--bg) 300px) top/100% 300px no-repeat,
+  linear-gradient(180deg,#1a2565,var(--bg) 300px) top/100% 300px no-repeat,var(--bg)}
+::selection{background:var(--ac);color:var(--bg)}
+a{color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
-input:not(#pName):not(#pRank):not(#pId),select,textarea{background:rgba(10,15,44,.8)!important;color:var(--ink)!important;border-color:var(--edge)!important}
+/* ---- 제목 ---- */
+h1{font-size:var(--t-h);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+h1::before,.brand::before{content:"";display:inline-block;width:6px;height:.82em;margin-right:.45em;background:var(--ac);transform:skewX(-18deg);vertical-align:middle;position:relative;top:-.06em;border-radius:1px}
+.brand::before{height:16px;width:5px;margin-right:9px;top:-1px}
+.sub{color:var(--mute);font-size:14px;line-height:1.6}
+
+/* ---- 카드(판) ---- */
+.stats,.row,.box,.fRow,.irow,.ofsCard,.gkRow,.scCard,.lvjP,.sheet,.hmEv,.hmSt,.hmProfile,.hmSum,.hmQuick a,.hmMenu>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:none}
+.stats{padding:var(--sp-4)}
+.stats h2{font-size:var(--t-s);font-weight:700;letter-spacing:.02em;color:var(--mute);margin:0 0 var(--sp-3)}
+.det>*:first-child{background:var(--card2);border:1px solid var(--line)}
+.song,.fs,.moreIn a{background:var(--bg2);border:1px solid var(--edge);border-radius:var(--r-m)}
+.song.s1{background:color-mix(in srgb,var(--cl) 20%,var(--bg2));border-color:var(--cl)}
+.song.s2{background:color-mix(in srgb,var(--fc) 20%,var(--bg2));border-color:var(--fc)}
+.song.s3{background:linear-gradient(120deg,rgba(242,183,5,.3),rgba(255,154,209,.2),rgba(143,211,255,.2)),var(--bg2);border-color:var(--ap)}
+
+/* ---- 버튼 ---- */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);border-radius:var(--r-s);background:rgba(255,255,255,.04);border:1px solid var(--edge);color:var(--ink);font-size:14px;font-weight:700;transition:border-color var(--tr),background var(--tr)}
+.pill:hover{border-color:var(--ac);background:rgba(157,183,255,.12)}
+.pill[aria-pressed=true]:not(.b-cl):not(.b-fc):not(.b-ap):not(.b-feel),.pill.on{background:#e3e9ff;color:var(--ac-ink);border-color:#e3e9ff}
+#fMgGo,#oApply,#shareBtn,.pill.prim{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
+.pill:disabled,button:disabled{opacity:.5;cursor:not-allowed}
+.diff{border-radius:var(--r-s);font-size:15px;font-weight:800;letter-spacing:.04em;background:transparent;border-width:1.5px}
+button,.btn{box-shadow:none}
+
+/* ---- 입력창 ---- */
+input:not(#pName):not(#pRank):not(#pId),select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:var(--r-s);font-size:var(--t-b)}
 #pName,#pRank,#pId{color:var(--ink)}
 input::placeholder,textarea::placeholder{color:#7f8ab8}
-/* 레벨: 빨간 Lv 배지 느낌 */
-.lv,.fHead{background:var(--lvR)!important}
+.tools,.iBar{background:rgba(12,18,48,.95);backdrop-filter:none}
+.ihead{background:transparent}
+.toast{background:#263072;color:#fff;border:1px solid var(--edge);border-radius:var(--r-s);font-size:14px}
+.moreIn{background:#18215a;border:1px solid var(--edge);border-radius:var(--r-m)}
+.moreIn svg{stroke:var(--ac)}.moreIn a[aria-current=page]{border-color:var(--ac)}
+
+/* ---- 레벨 배지 · 숫자 ---- */
+.lv,.fHead{background:var(--lvR)}
 .lv b,.fHead b{font-family:var(--num);font-style:italic;font-weight:800;letter-spacing:.01em}
 .lv b::before,.fHead b::before{content:"Lv.";font-size:.5em;margin-right:2px;font-style:italic;opacity:.9}
-/* 숫자는 게임처럼 굵은 좁은 글꼴 */
-.stats b,.scCard .cd,.ofsRes b,#detAcc,.cd{font-family:var(--num)}
-/* 위쪽 메뉴 */
-.brand::before{content:"✦";margin-right:6px;color:#b9c9f5}
-.tab{background:rgba(20,28,72,.7);border-color:var(--edge);color:#dfe5ff}
-.tab[aria-current=page]{background:var(--grad);color:var(--gradT);border-color:transparent}
-.tab svg{stroke:currentColor}
-.tools,.iBar{background:rgba(13,18,48,.85)!important;backdrop-filter:blur(10px)}
-.ihead{background:transparent!important}
-@media(max-width:600px){
- .nav{background:rgba(12,17,46,.9)!important;border-top:1px solid var(--edge)!important;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
- .tab,.tab[aria-current=page]{background:transparent!important;box-shadow:none!important;border:0}
- .tab{color:#8f9acb}
- .tab[aria-current=page]{color:#fff}
- .tab[aria-current=page] svg{stroke:#a9c2ff}
- .tab[aria-current=page]::after{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--grad)}
- .nav .tab{position:relative}
-}
-.moreIn{background:#18205a!important;border-color:var(--edge)!important}
-.moreIn svg{stroke:#a9c2ff}
-.moreIn a[aria-current=page]{border-color:#a9c2ff!important;box-shadow:none}
-.toast{background:#1d2660!important;color:#fff!important;border:1px solid var(--edge)}
-a{color:#a9c2ff}
-/* ---- 정리: 장식은 줄이되 아워노트 남색 분위기는 유지 ---- */
-:root{--bg:#0e1332;--card:#182047;--ink:#f2f4ff;--mute:#a3acd6;--line:rgba(170,185,255,.16);--glass:#182047;--glass2:#222c62;--edge:rgba(170,185,255,.22);--grad:linear-gradient(180deg,#e6ebff,#b9ccff);--gradT:#152050;--pink:#ff5c9a}
-html{background:#0e1332}
-body{background:radial-gradient(80% 380px at 50% -60px,rgba(92,116,220,.38),rgba(92,116,220,0)) no-repeat,#0e1332!important}
-body::before{display:none}
-::selection{background:#7fa6ff;color:#0d1230}
-h1::before,.brand::before{content:"✦"!important;color:#b9c9f5}
-h1{font-weight:800;letter-spacing:-.02em}
-a{color:#a9c2ff}
-.stats,.row,.box,.fRow,.irow,.ofsCard,.gkRow,.scCard,.lvjP,.sheet{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px}
-.det>*:first-child{background:#202a60!important;border:1px solid var(--line)}
-.song,.fs,.moreIn a{background:#121a42!important;border-color:rgba(190,205,255,.32)!important}
-.song.s1{background:color-mix(in srgb,var(--cl) 20%,#121a42)!important;border-color:var(--cl)!important}
-.song.s2{background:color-mix(in srgb,var(--fc) 20%,#121a42)!important;border-color:var(--fc)!important}
-.song.s3{background:linear-gradient(120deg,rgba(242,183,5,.30),rgba(255,154,209,.22),rgba(143,211,255,.22)),#121a42!important;border-color:var(--ap)!important}
-.moreIn{background:#1b2452!important;border-color:var(--edge)!important}
-.moreIn svg{stroke:#a9c2ff}
-.moreIn a[aria-current=page]{border-color:#a9c2ff!important}
-.pill{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink)}
-.pill:hover{border-color:#a9c2ff}
-.diff{background:transparent;border-width:1.5px}
-input:not(#pName):not(#pRank):not(#pId),select,textarea{background:#0f1538!important;border-color:var(--line)!important}
-.tools,.iBar{background:rgba(14,19,50,.92)!important}
-.toast{background:#242f6a!important;border-color:var(--edge)}
-@media(min-width:601px){
- .nav{padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:none;padding-inline:max(4vw,14px)}
- .nav .tab{background:transparent!important;border-color:transparent!important;color:var(--mute);font-weight:600}
- .nav .tab:hover{color:var(--ink);background:rgba(255,255,255,.06)!important}
- .nav .tab{border-radius:999px;padding:0 16px;min-height:40px}
- .nav .tab[aria-current=page]{background:rgba(169,194,255,.14)!important;color:#fff!important;border-color:rgba(169,194,255,.38)!important}
- .nav .tab[aria-current=page] svg{stroke:#a9c2ff}
- .nav .tab.koT,.nav .tab.more{border-color:var(--line)!important}
- .brand{margin-right:14px;font-size:17px}
-}
-@media(max-width:600px){
- .nav{background:rgba(14,19,50,.94)!important;border-top:1px solid var(--line)!important;box-shadow:none}
-}
-.hmC{background:var(--card);border-color:var(--line);transition:border-color .15s,transform .15s}
-.hmC:hover{border-color:#a9c2ff;transform:translateY(-1px)}
-.hmS h2{font-size:13px;letter-spacing:.02em}
-.hmH{font-weight:800}
-.hmH::before{content:"✦";margin-right:.3em;font-size:.55em;vertical-align:.35em;color:#b9c9f5}
-/* ---- 단순화: 설명문·필터·긴 메모는 접어 둠 ---- */
-.tip{margin:6px 0 0}.tip>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;color:var(--mute);font-size:13px;font-weight:600;min-height:28px}
-.tip>summary::-webkit-details-marker{display:none}.tip>summary::before{content:"ⓘ";color:#a9c2ff}
+.stats b,.scCard .cd,.ofsRes b,#detAcc,.cd,.hmSt b{font-family:var(--num)}
+.stats b,.nums b{font-size:34px;line-height:1.05}
+.n b{font-family:var(--num);font-size:34px;line-height:1.05;font-weight:700}
+.n.ap b{color:var(--ap)}.n.fc b{color:var(--fc)}.n.cl b{color:var(--cl)}
+.n span{font-size:var(--t-s);color:var(--mute)}
+
+/* ---- 접는 설명 · 필터 ---- */
+.tip{margin:6px 0 0}
+.tip>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;color:var(--mute);font-size:var(--t-s);font-weight:600;min-height:28px}
+.tip>summary::-webkit-details-marker{display:none}.tip>summary::before{content:"ⓘ";color:var(--ac)}
 .tip[open]>summary{color:var(--ink)}.tip>p{margin:6px 0 0!important;display:block!important}
-.flt>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;list-style:none}
+.flt>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);font-size:var(--t-b);font-weight:700;cursor:pointer;list-style:none}
+.flt>summary::-webkit-details-marker{display:none}
+.flt>summary small{font-size:var(--t-s);font-weight:500;color:var(--mute);text-align:right}
 .flt>summary::after{content:"▾";color:var(--mute);margin-left:6px}.flt[open]>summary::after{content:"▴"}
 .flt[open]>summary{margin-bottom:10px}
 .tools:has(.flt[open]){position:static}
-#fPickTy button{--lc:#8fb0ff;font-size:14px;min-height:42px;border-width:1.5px}#fPickTy{grid-template-columns:repeat(3,minmax(0,1fr))}
-.scCard .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
+#brush[hidden]{display:none}
+#qrec{min-height:40px;padding:0 14px}
+#fPickTy{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fPickTy button{--lc:#8fb0ff;font-size:14px;min-height:42px;border-width:1.5px;border-radius:var(--r-s)}
+.scCard .nt{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
 .scCard .nt.ex{-webkit-line-clamp:unset;display:block}.scCard .nt.fit{cursor:default}
-.scCard .nt:not(.ex)::after{content:"더 보기";position:absolute;right:0;bottom:0;padding-left:28px;font-size:12px;color:#a9c2ff;background:linear-gradient(90deg,transparent,var(--card) 40%)}
-/* ---- 정리 3: 아워노트 남색 톤 + 통일된 글자 크기 ---- */
-:root{--bg:#0c1230;--card:#151d4a;--ink:#f1f4ff;--mute:#a4aedb;--line:rgba(150,170,255,.2);--glass:#151d4a;--glass2:#1e2860;--edge:rgba(165,185,255,.32);--ac:#9db7ff;--pink:#ff5c9a;--t-s:13px;--t-b:15px;--t-m:17px}
-html{background:#0c1230}
-body{font-size:var(--t-b);background:
- linear-gradient(180deg,rgba(12,18,48,0),#0c1230 300px) top/100% 300px no-repeat,
- repeating-linear-gradient(135deg,rgba(160,180,255,.05) 0 2px,transparent 2px 16px) top/100% 300px no-repeat,
- linear-gradient(180deg,#1a2565,#0c1230 300px) top/100% 300px no-repeat,#0c1230!important}
-body::before,.hmGlow{display:none!important}
-/* 제목 앞 기울어진 막대(게임 UI 느낌) */
-h1::before,.hmH::before,.brand::before{content:""!important;display:inline-block;width:6px;height:.82em;margin-right:.45em;background:var(--ac);transform:skewX(-18deg);vertical-align:middle;position:relative;top:-.06em;border-radius:1px}
-.brand::before{height:16px;width:5px;margin-right:9px;top:-1px}
-h1{font-size:clamp(26px,3.4vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
-.hmHero .hmH{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.15}
-.hmKick{font-size:var(--t-s);letter-spacing:.04em;font-weight:700;color:var(--ac)}
-.hmHero{padding-top:18px}
-.hmLead{font-size:var(--t-b);line-height:1.65}
-.sub{font-size:14px;line-height:1.6}
-.tip>summary{font-size:var(--t-s);font-weight:600}
-.hmS h2,.hmSH h2,.hmSH h3{font-size:var(--t-m);font-weight:800;color:var(--ink)}
-.stats h2{font-size:var(--t-s);font-weight:700;letter-spacing:.02em}
-.stats b{font-size:34px;line-height:1.05}
-.stats,.row,.box,.fRow,.irow,.ofsCard,.gkRow,.scCard,.lvjP,.sheet,.hmC,.hmEv,.hmSt{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px;box-shadow:none!important}
-.hmEv{border-left:4px solid var(--bc,#9aa3ad)!important}
-.hmCard{border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card) 65%)!important;border:1px solid var(--line)}
-.hmC:hover{transform:none;border-color:var(--ac)}
-.det>*:first-child{background:#1f2965!important}
-.song,.fs,.moreIn a{background:#10173d!important;border-color:rgba(190,205,255,.34)!important;border-radius:10px}
-.song.s1{background:color-mix(in srgb,var(--cl) 20%,#10173d)!important}
-.song.s2{background:color-mix(in srgb,var(--fc) 20%,#10173d)!important}
-.song.s3{background:linear-gradient(120deg,rgba(242,183,5,.30),rgba(255,154,209,.2),rgba(143,211,255,.2)),#10173d!important}
-/* 버튼: 한 가지 크기·굵기 */
-.pill{border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--edge);color:var(--ink);font-size:14px;font-weight:700}
-.pill:hover{border-color:var(--ac);background:rgba(157,183,255,.12)}
-.pill.on,.pill[aria-pressed=true],.pill.act{background:#e3e9ff!important;color:#152050!important;border-color:#e3e9ff!important}
-.diff{border-radius:8px;font-size:15px;font-weight:800;letter-spacing:.04em}
-.hmCta .pill{font-size:15px}
-button,.btn{box-shadow:none}
-input:not(#pName):not(#pRank):not(#pId),select,textarea{background:#0c1230!important;border-color:var(--edge)!important;border-radius:8px;font-size:var(--t-b)}
-.tools,.iBar{background:rgba(12,18,48,.95)!important;backdrop-filter:none!important}
-.toast{background:#263072!important;border-radius:8px;font-size:14px}
-.moreIn{background:#18215a!important;border-radius:12px}
-.moreIn svg{stroke:var(--ac)}.moreIn a[aria-current=page]{border-color:var(--ac)!important}
-a{color:var(--ac)}
-.tip>summary::before{color:var(--ac)}
-.flt>summary{border-radius:8px;background:var(--card);font-size:var(--t-b);font-weight:700;min-height:44px}
-.flt>summary small{font-size:var(--t-s);font-weight:500;color:var(--mute);text-align:right}
-.scCard .nt{font-size:14px}
-.scCard .nt:not(.ex)::after{color:var(--ac);background:linear-gradient(90deg,transparent,var(--card) 40%)}
-.scCard .cd,.scCard .rem{color:var(--ink)!important}
-.hmNew>*,.hmChips>*{border-radius:8px!important}
-@media(max-width:600px){.hmCta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hmCta .pill{padding:0 6px;justify-content:center;font-size:14px;min-height:44px}h1{font-size:26px}}
+.scCard .nt:not(.ex)::after{content:"더 보기";position:absolute;right:0;bottom:0;padding-left:28px;font-size:var(--t-xs);color:var(--ac);background:linear-gradient(90deg,transparent,var(--card) 40%)}
+.scCard .cd,.scCard .rem{color:var(--ink)}
+
+/* ---- 상단 내비게이션 (PC) ---- */
 @media(min-width:601px){
- .nav{border-bottom:1px solid var(--line);background:rgba(14,20,58,.92)!important;box-shadow:none}
- .nav .tab{border-radius:0;border:0!important;border-bottom:3px solid transparent!important;background:transparent!important;color:var(--mute);font-size:15px;font-weight:700;padding:0 16px;min-height:42px}
- .nav .tab{display:inline-flex;align-items:center;gap:8px;line-height:1}
- .nav .tab:hover{color:var(--ink);background:transparent!important}
- .nav .tab[aria-current=page]{background:transparent!important;color:#fff!important;border-bottom-color:var(--ac)!important}
+ .nav{max-width:none;align-items:center;padding:0 max(4vw,14px);border-bottom:1px solid var(--line);background:var(--bg2);box-shadow:none}
+ .nav .tab{display:inline-flex;align-items:center;gap:8px;line-height:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--mute);font-size:var(--t-b);font-weight:700;padding:0 16px;min-height:54px;transition:color var(--tr)}
+ .nav .tab:hover{color:var(--ink);background:transparent}
+ .nav .tab[aria-current=page]{background:transparent;color:#fff;border-bottom-color:var(--ac)}
  .nav .tab[aria-current=page] svg{stroke:var(--ac)}
- .nav .tab.koT,.nav .tab.more{border:1px solid var(--edge)!important;border-radius:8px;min-height:38px;font-size:14px}
- .brand{font-size:17px;font-weight:800}
+ .nav .tab.koT,.nav .tab.more{border:1px solid var(--edge);border-radius:var(--r-s);min-height:38px;font-size:14px}
+ .brand{font-size:var(--t-m);font-weight:800;margin-right:var(--sp-4)}
 }
+/* ---- 하단 내비게이션 (모바일, safe-area 반영) ---- */
 @media(max-width:600px){
- .nav{background:rgba(14,20,58,.96)!important;border-top:1px solid var(--line)!important}
- .nav .tab{font-size:12px;font-weight:700}
+ .nav{background:rgba(14,20,58,.96);border-top:1px solid var(--line);box-shadow:none;padding-bottom:env(safe-area-inset-bottom)}
+ .nav .tab{position:relative;background:transparent;border:0;box-shadow:none;color:#8f9acb;font-size:var(--t-xs);font-weight:700}
  .nav .tab[aria-current=page]{color:#fff}
  .nav .tab[aria-current=page] svg{stroke:var(--ac)}
+ .nav .tab[aria-current=page]::after{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+ h1{font-size:26px}
 }
+
+/* ---- 홈 대시보드 ---- */
+.hmProfile{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4)}
+.hmAva{flex:none;width:52px;height:52px;border-radius:50%;background:var(--card2) center/cover;border:1px solid var(--edge);display:grid;place-items:center;font:800 22px/1 var(--num);color:var(--ac)}
+.hmWho{display:grid;gap:2px;flex:1}.hmWho b{font-size:var(--t-l);font-weight:800}.hmWho small{font-size:var(--t-s);color:var(--mute)}
+.hmAcct{display:inline-flex;align-items:center;gap:var(--sp-2);padding:8px 12px;border:1px solid var(--edge);border-radius:var(--r-s);color:var(--ink);text-decoration:none;font-size:var(--t-s);white-space:nowrap}
+.hmAcct i{width:8px;height:8px;border-radius:50%;background:#8a93b8}.hmAcct.on i{background:#4fd18b}
+.hmAcct em{font-style:normal;font-weight:800;color:var(--ac)}
+.hmAcct:hover{border-color:var(--ac)}
+.hmSum{margin-top:var(--sp-3);padding:var(--sp-4)}
+.hmSH{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--sp-3)}
+.hmSH h2{margin:0;font-size:var(--t-m);font-weight:800}.hmSH a{font-size:var(--t-s);text-decoration:none}
+.hmSum .nums{margin-bottom:var(--sp-3)}
+.hmEmpty{margin:var(--sp-3) 0 0;color:var(--mute);font-size:14px}
+.hmQuick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
+.hmQuick a{display:grid;gap:2px;padding:var(--sp-4);color:var(--ink);text-decoration:none;transition:border-color var(--tr)}
+.hmQuick a:hover{border-color:var(--ac)}
+.hmQuick svg{width:24px;height:24px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:var(--sp-2)}
+.hmQuick b{font-size:var(--t-m)}.hmQuick small{font-size:var(--t-s);color:var(--mute)}
+.hmCols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--sp-5);margin-top:var(--sp-5)}
+.hmSec{margin-top:var(--sp-5)}.hmCols .hmSec{margin-top:0}
+.hmNow{display:grid;gap:var(--sp-3)}
+.hmEv{display:grid;gap:4px;padding:var(--sp-3) var(--sp-4);border-left:4px solid var(--bc,#9aa3ad);color:var(--ink);text-decoration:none}
+.hmEv small{color:var(--mute);font-size:var(--t-xs);font-weight:700}.hmEv b{font-size:var(--t-b);line-height:1.35}.hmEv em{font-style:normal;font:800 var(--t-m)/1.2 var(--num)}
+.hmEv:hover{border-color:var(--ac)}
+.hmNew{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-content:flex-start}
+.hmNew a{display:inline-flex;align-items:center;gap:var(--sp-2);padding:8px 12px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.hmNew a small{color:var(--mute);font-weight:600;font-size:var(--t-xs)}
+.hmNew a i{width:8px;height:8px;border-radius:50%;background:var(--bc,#9aa3ad)}
+.hmNew a:hover{border-color:var(--ac)}
+.hmMenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.hmMenu>div{display:grid;align-content:start;gap:2px;padding:var(--sp-3) var(--sp-4)}
+.hmMenu h3{margin:0 0 4px;font-size:var(--t-s);color:var(--mute);font-weight:700;letter-spacing:.04em}
+.hmMenu a{display:flex;align-items:center;min-height:36px;color:var(--ink);text-decoration:none;font-size:var(--t-b);font-weight:600}
+.hmMenu a:hover{color:var(--ac)}
+@media(max-width:760px){
+ .hmCols{grid-template-columns:1fr;gap:var(--sp-5)}
+ .hmMenu{grid-template-columns:1fr}
+ .hmQuick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hmProfile{flex-wrap:wrap}.hmAcct{width:100%;justify-content:space-between}
+}
+
+/* ---- 그룹 페이지 · 링크 목록 ---- */
+.hmG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
+.hmC{display:grid;gap:3px;padding:var(--sp-4);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color var(--tr)}
+.hmC b{font-size:var(--t-m)}.hmC small{color:var(--mute);font-size:var(--t-s);line-height:1.45}
+.hmC:hover,.hmC:focus-visible{border-color:var(--ac)}
+#grpBack,.band .sub>a[href="#home"]{color:var(--mute);text-decoration:none;font-size:var(--t-s);font-weight:600}
+#grpBack:hover,.band .sub>a[href="#home"]:hover{color:var(--ink)}
+/* ---- 입력 순서 ---- */
+.step{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-b);font-weight:800}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-size:var(--t-s)}
+.step small{font-weight:500;color:var(--mute);font-size:var(--t-s)}
+/* ---- 위험 작업 ---- */
+.dng{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-4);padding:var(--sp-3);border:1px solid rgba(229,54,75,.5);border-radius:var(--r-s);background:rgba(229,54,75,.08)}
+.dng div{display:grid;gap:2px}.dng small{color:var(--mute);font-size:var(--t-s)}
+.dangerB{border-color:#e5364b;color:#ff8a98;flex:none}.dangerB:hover{background:rgba(229,54,75,.2);border-color:#e5364b}
+/* ---- 보정 ---- */
+.flt>summary>span{flex:none;white-space:nowrap}
+.flt>summary small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scCard .cd.soon{color:var(--ink)}
+.pill.prim:hover{background:#b9ccff;border-color:#b9ccff}
+
+/* ---- 움직임: 짧고 부드럽게 (모션 줄이기 설정이면 꺼짐) ---- */
+@keyframes vIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tilePop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[id$="View"]:not([hidden]){animation:vIn .24s ease-out backwards}
+#homeView>*{animation:vIn .32s ease-out backwards}
+#homeView>*:nth-child(2){animation-delay:.04s}#homeView>*:nth-child(3){animation-delay:.08s}#homeView>*:nth-child(4){animation-delay:.12s}#homeView>*:nth-child(5){animation-delay:.16s}#homeView>*:nth-child(6){animation-delay:.2s}
+.det:not([hidden]){animation:fadeIn .18s ease-out}
+.det:not([hidden]) .detIn{animation:sheetUp .24s ease-out}
+.moreSh:not([hidden]){animation:fadeIn .16s ease-out}
+.moreSh:not([hidden]) .moreIn{animation:popIn .2s ease-out}
+.toast:not([hidden]){animation:toastIn .2s ease-out}
+.flt[open]>.fltIn,.tip[open]>p{animation:vIn .2s ease-out}
+.hmEv{animation:rowIn .28s ease-out backwards}
+#hmBar i{transform-origin:left;animation:grow .6s ease-out backwards}
+.song{transition:transform .12s ease,background-color .2s,border-color .2s}
+.song:active{transform:scale(.96)}
+.song.pop{animation:tilePop .28s ease-out}
+.pill,.diff,.tab,.hmQuick a,.hmC,.hmNew a,.hmEv,.hmAcct,.vseg button,.cell,.irow button{transition:background-color var(--tr),border-color var(--tr),color var(--tr),transform .12s ease}
+.pill:active,.diff:active,.hmQuick a:active,.hmC:active{transform:scale(.97)}
+.hmQuick a:hover,.hmC:hover,.hmEv:hover{transform:translateY(-2px)}
+.bar i{transition:width .4s ease}
 </style>
 <script>
 {
@@ -1185,7 +1195,7 @@ let cloudHook=null;
 const store=()=>{if(view)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(cloudHook)cloudHook()};
 const save=()=>{st.updated=Date.now();store()};
 st.feel=st.feel||{};st.ftype=st.ftype||{};
-let brush="cycle",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind="all",bview="",stf="all";
+let brush="info",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind="all",bview="",stf="all";
 try{const v=localStorage.getItem(KEY+"-view");if(v==="tile"||v==="list")bview=v}catch(e){}
 try{const o=JSON.parse(localStorage.getItem(KEY+"-sort"));if(o){sortBy=o.s||sortBy;lvOrder=o.l||lvOrder;kind=o.k||kind}}catch(e){}
 try{const v=+localStorage.getItem(KEY+"-d");if(v>=0&&v<4&&localStorage.getItem(KEY+"-d")!==null)d=v}catch(e){}
@@ -1262,6 +1272,9 @@ $("aBand").innerHTML=Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">
 
 $("diffs").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;d=+b.dataset.d;try{localStorage.setItem(KEY+"-d",d)}catch(e){}render()});
 $("bands").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;band=b.dataset.k;$("bands").querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("qrec").addEventListener("click",()=>{const on=$("qrec").getAttribute("aria-pressed")!=="true";$("qrec").setAttribute("aria-pressed",on);$("brush").hidden=!on;brush=on?"cycle":"info";
+  $("brush").querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===brush));
+  toast(on?"빠른 기록 켜짐: 곡을 탭하면 기록이 바뀌어요":"빠른 기록 꺼짐: 곡을 탭하면 상세가 열려요",1)});
 $("brush").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;brush=b.dataset.b;$("brush").querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
 $("sort").value=sortBy;$("lvOrder").value=lvOrder;
@@ -1283,7 +1296,7 @@ $("board").addEventListener("click",e=>{
   const lb=e.target.closest(".lvbtn");if(lb){openSheet(+lb.dataset.lv);return}
   const b=e.target.closest(".song");if(!b)return;const id=b.dataset.id,cur=st.rec[id]||0,n=id.slice(0,id.lastIndexOf("|"));
   if(brush==="info"){openDet(n);return}
-  hist.push(JSON.stringify(st));const nv=brush==="cycle"?(cur+1)%4:+brush;setRec(n,d,nv);save();render();toast(`${n} ${DIFFS[d][0]} → ${LBL[nv]}`)});
+  hist.push(JSON.stringify(st));const nv=brush==="cycle"?(cur+1)%4:+brush;setRec(n,d,nv);save();render();{const t=[...document.querySelectorAll("#board .song")].find(x=>x.dataset.id===id);if(t)t.classList.add("pop")}toast(`${n} ${DIFFS[d][0]} → ${LBL[nv]}`)});
 
 /* ---- 곡 자세히 보기 ---- */
 let detN="",detList=[];
@@ -1913,7 +1926,7 @@ const stab=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?
 const clSig=x=>stab({rec:x.rec||{},extra:x.extra||[],acc:x.acc||{},feel:x.feel||{},ftype:x.ftype||{}});
 function clCore(){const p=st.profile?{...st.profile}:null;if(p)delete p.avaSrc;const o={rec:st.rec,extra:st.extra||[],acc:st.acc||{},feel:st.feel||{},ftype:st.ftype||{},profile:p};let s=JSON.stringify(o);if(s.length>280000&&p){delete p.ava;delete p.crop;s=JSON.stringify(o)}return s}
 function clUi(){const u=CL.user,on=!!u;{const s=$("tAcct").querySelector("span");if(s)s.textContent=on?"내 계정":"로그인"}$("clIn").hidden=on;$("clSyncB").hidden=!on;$("clOut").hidden=!on;$("clDel").hidden=!on;
-  const w=$("clWho");w.hidden=!on;if(on)w.textContent=`로그인됨: ${u.email||u.displayName||"Google 계정"}`;if(!on)$("clConf").hidden=true}
+  if(typeof homeRender==="function")homeRender();const w=$("clWho");w.hidden=!on;if(on)w.textContent=`로그인됨: ${u.email||u.displayName||"Google 계정"}`;if(!on)$("clConf").hidden=true}
 async function clLoad(){if(CL.fb)return CL.fb;
   const[a,b,c]=await Promise.all([import(FBU("app")),import(FBU("auth")),import(FBU("firestore"))]);
   const app=a.initializeApp(FB_CFG);CL.fb={a,b,c,auth:b.getAuth(app),db:c.getFirestore(app)};return CL.fb}
@@ -2239,7 +2252,7 @@ function ofsRec(){
   const big=key==="nt"&&Math.abs(to)>=.1?`<p class="sub">노트 타이밍이 ±0.10을 넘어가요. 노트가 보이는 위치와 판정이 많이 어긋날 수 있으니, 이 값을 채보 위치로 옮기고 노트 타이밍은 0 근처로 돌리는 것도 생각해 보세요.</p>`:"";
   box.innerHTML=`<div class="ofsRes"><p>${why} · FAST ${f} · SLOW ${s} (${ratio})</p>${bar}
     <b class="big">${name} ${cur.toFixed(2)} → ${to.toFixed(2)}</b><p>${sg(dir*step)} 만큼 ${dir>0?"올려":"내려"} 보세요. ${ofs.snd==="on"?"소리를 켜고 쳤으니 채보 위치를 바꿔요.":"소리를 끄고 쳤으니 노트 타이밍을 바꿔요."}</p>${big}${few}
-    <div class="act" style="margin:0"><button class="pill b-ap" aria-pressed="true" id="oApply">이 값으로 내 설정 바꾸기</button></div></div>`;
+    <div class="act" style="margin:0"><button class="pill prim" id="oApply">이 값으로 내 설정 바꾸기</button></div></div>`;
   $("oApply").onclick=()=>{ofs[key]=to;$(key==="cw"?"oCW":"oNT").value=to.toFixed(2);
     ofs.log.unshift({t:Date.now(),f,s,k:key,from:cur,to,song:$("oSong").value.trim()});ofs.log=ofs.log.slice(0,20);ofsSave();ofsLog();
     $("oF").value="";$("oS").value="";ofsRec();toast(`${name}을 ${to.toFixed(2)}로 기록했어요. 게임에서도 바꿔 주세요`,1)};
@@ -2402,13 +2415,29 @@ function koSet(v){if(nameKo===v)return;nameKo=v;try{localStorage.setItem(KEY+"-k
 $("koT").addEventListener("click",()=>koSet(!nameKo));
 $("moreSh").querySelector(".koRow").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-ko]");if(b)koSet(b.dataset.ko==="1")});
 koSync();
-/* ---- 화면 전환 ---- */
-function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3","login"].includes(h)?h:"tier";
-  $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);$("loginView").hidden=v!=="login";if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 앨범 재킷"],["login","로그인 · 계정","기록을 계정에 자동 저장하고 다른 기기에서 쓰기"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
-$("dataView").hidden=v!=="data";if(v==="home"){const r=Object.values(st.rec||{}),now=Date.now();$("hmRec").textContent=r.filter(x=>x>=1).length;$("hmFc").textContent=r.filter(x=>x>=2).length;$("hmAp").textContent=r.filter(x=>x>=3).length;const cur=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).sort((a,b)=>scEnd(a)-scEnd(b)).slice(0,3);
+/* ---- 홈 대시보드 ---- */
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cnt(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(REDUCE||from===to){el.textContent=to;return}
+  const t0=performance.now(),D=500;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function homeRender(){
+  if($("homeView").hidden)return;
+  const p=st.profile||{},songs=all(),now=Date.now();
+  $("hmName").textContent=p.name||"플레이어";
+  $("hmSub").textContent=[p.rank&&("Rank "+p.rank),p.id&&("ID "+p.id)].filter(Boolean).join(" · ")||"프로필은 내 기록에서 정할 수 있어요";
+  const av=$("hmAva");av.style.backgroundImage=p.ava?`url("${p.ava}")`:"";av.textContent=p.ava?"":(p.name||"P").trim().slice(0,1).toUpperCase();
+  {const on=!!(typeof CL!=="undefined"&&CL.user);$("hmAcct").classList.toggle("on",on);$("hmAcctT").textContent=on?"계정에 자동 저장 중":"이 기기에만 저장 중";$("hmAcctB").textContent=on?"내 계정":"로그인"}
+  const c=[0,0,0,0];for(const s of songs)c[Math.min(3,st.rec[s.n+"|3"]||0)]++;const tot=songs.length||1;
+  cnt($("hmAP"),c[3]);cnt($("hmFC"),c[2]);cnt($("hmCL"),c[1]);cnt($("hmNO"),c[0]);
+  $("hmBar").innerHTML=[[3,"--ap"],[2,"--fc"],[1,"--cl"]].map(([k,v])=>`<i style="width:${c[k]/tot*100}%;background:var(${v})" title="${["","클리어","FC","AP"][k]} ${c[k]}"></i>`).join("");
+  $("hmEmpty").hidden=Object.keys(st.rec||{}).length>0;
+  const cur=SCHED.filter(x=>scT(x.s)<=now&&now<=scEnd(x)).sort((a,b)=>scEnd(a)-scEnd(b)).slice(0,3);
   $("hmNow").innerHTML=cur.length?cur.map(x=>{const bc=BANDS[x.b]?BANDS[x.b][1]:"#9aa3ad",open=!x.e;return`<a class="hmEv" href="#sched" style="--bc:${bc}"><small>${SCK[x.k]||x.k}${x.b!=="etc"&&BANDS[x.b]?" · "+esc(BANDS[x.b][0]):""}</small><b>${esc(x.n)}</b><em>${open?"진행 중":scLeft(scEnd(x)-now)+" 남음"}</em></a>`}).join(""):'<p class="hmEmpty">지금 진행 중인 일정이 없어요.</p>';
   const nw=Object.entries(ADDED).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,6),bn=n=>{const r=BASE.find(t=>t[0]===n);return r&&BANDS[r[1]]?BANDS[r[1]][1]:"#9aa3ad"};
   $("hmNew").innerHTML=nw.map(([n,d])=>`<a href="#tier" style="--bc:${bn(n)}"><i></i>${esc(DN(n))}<small>${+d.slice(5,7)}/${+d.slice(8)}</small></a>`).join("")}
+/* ---- 화면 전환 ---- */
+function route(){const h=location.hash.slice(1),v=["calc","chart","input","feel","ofs","gek","sched","data","tier","home","grp1","grp2","grp3","login"].includes(h)?h:"tier";
+  $("homeView").hidden=v!=="home";$("grpView").hidden=!/^grp/.test(v);$("loginView").hidden=v!=="login";if(/^grp/.test(v)){const G={grp1:["채보 관련","곡 채보와 난이도를 살펴보는 곳",[["tier","서열표","곡별 기록을 서열표로 보고 이미지로 저장"],["feel","체감 서열","곡 체감 난이도를 정리하고 공유"],["gek","격주 구간","곡별 JUST · COMBO · LUCK"]]],grp2:["데이터 관련","내 기록을 넣고 보고 보관하는 곳",[["input","성과 입력","곡마다 내 성과 기록하기"],["chart","내 기록","내 프로필과 기록 통계 차트"],["data","데이터 · 설정","곡 추가 · 기록 백업 · 앨범 재킷"],["login","로그인 · 계정","기록을 계정에 자동 저장하고 다른 기기에서 쓰기"]]],grp3:["기타 도구","계산기와 일정 같은 도구 모음",[["calc","정확도 계산","판정 개수로 정확도 · 결과"],["ofs","판정 보정","FAST · SLOW로 추천값"],["sched","이벤트 일정","진행 중 · 예정 이벤트와 가챠"]]]}[v];$("grpT").textContent=G[0];$("grpD").textContent=G[1];$("grpL").innerHTML=G[2].map(x=>`<a class="hmC" href="#${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}
+$("dataView").hidden=v!=="data";if(v==="home")homeRender();
   $("ofsView").hidden=v!=="ofs";
   $("gekView").hidden=v!=="gek";$("schedView").hidden=v!=="sched";clearInterval(scTimer);if(v==="gek")gkRender();if(v==="sched"){scRender();scTimer=setInterval(scRender,3e4)}
   $("feelView").hidden=v!=="feel";if(v!=="feel"){fSel="";$("fPick").hidden=true}
