@@ -25,10 +25,10 @@ jobs:
   artwork:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main            # 다시 실행(Re-run)해도 항상 최신 main에서 돌아요
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: iTunes에서 재킷 주소 찾기
