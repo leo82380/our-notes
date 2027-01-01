@@ -58,9 +58,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 [data-game="gp"] .hmCols,[data-game="gp"] .hmMenu>div:nth-child(3){display:none!important}
 input[type=checkbox]{accent-color:#e8335f}
 @media(min-width:601px) and (max-width:960px){.nav .tab span,.nav .tab .lgT,.nav .tab .smT{display:none!important}.nav .tab{padding:0 10px!important}.nav .tab[aria-current],.nav .tab.on{gap:0}}
-@media(min-width:601px) and (max-width:1180px){.nav .tab{padding:0 8px!important;font-size:13px!important}[data-game="gp"] .nav{flex-wrap:nowrap}.gmBtn{width:88px!important}}
-.gmBtn{justify-content:center;width:104px;flex:0 0 auto;white-space:nowrap;margin-right:6px}
-.gmBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:800 13px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+@media(min-width:601px) and (max-width:1180px){.nav .tab{padding:0 8px!important;font-size:13px!important}[data-game="gp"] .nav{flex-wrap:nowrap}.gmBtn{width:100px!important}}
+.gmBtn{justify-content:center;width:120px;gap:6px;flex:0 0 auto;white-space:nowrap;margin-right:6px}
+.gmBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 14px/1 "Noto Sans KR",sans-serif;cursor:pointer}
 @media(max-width:600px){.nav .gmBtn{display:none}}
 .gmRow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 6px;font-weight:800;font-size:15px}
 </style>
@@ -770,7 +770,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <input type="search" id="iQ" placeholder="곡 검색 (한국어 · 초성 OK)" aria-label="곡 검색">
   </div></details>
   <div class="ilist">
-    <div class="ihead" aria-hidden="true"><span id="iCount">곡</span><span style="color:#2f8fe0">EASY</span><span style="color:#3aa84a">NORMAL</span><span style="color:#f08a00">HARD</span><span style="color:#e5364b">EXPERT</span></div>
+    <div class="ihead" aria-hidden="true"><span id="iCount">곡</span><span style="color:#2f8fe0">EASY</span><span style="color:#3aa84a">NORMAL</span><span style="color:#f08a00">HARD</span><span style="color:#e5364b">EXPERT</span><span class="spH">SPECIAL</span></div>
     <div id="iList" class="ilist"></div>
   </div>
 </div>
@@ -1222,6 +1222,65 @@ p>a[href^="https://bdon-spica"]{position:relative}
 .gkChip i{font-style:normal;color:var(--ac);margin-left:4px}
 .gkClr{border-color:var(--line);color:var(--mute)}
 </style>
+<style id="m3">
+/* Material 3 참고 다듬기: 톤 표면 · 상태 레이어 · 활성 표시 · 모양 단계 · 움직임 (색은 그대로) */
+:root{--m3-ease:cubic-bezier(.2,0,0,1);--m3-sec:color-mix(in srgb,var(--ac) 22%,transparent);--m3-sh1:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.1)}
+:root[data-game="gp"]{--m3-sec:color-mix(in srgb,var(--ac) 16%,transparent);--m3-sh1:0 1px 2px rgba(90,40,130,.14),0 1px 3px 1px rgba(90,40,130,.08)}
+button,.tab,.pill,.diff,.song,.fs,.gmCard{transition:background-color .2s var(--m3-ease),box-shadow .2s var(--m3-ease),border-color .2s var(--m3-ease),color .2s var(--m3-ease),transform .2s var(--m3-ease)}
+/* 상태 레이어: 올리면 8%, 누르면 12% */
+@media(hover:hover){.pill:hover,.tab:hover,.diff:hover,.song:hover,.gmCard:hover,.fs:hover,.seg2 button:hover,.vseg button:hover{box-shadow:inset 0 0 0 999px color-mix(in srgb,currentColor 8%,transparent)}}
+.pill:active,.tab:active,.diff:active,.song:active,.gmCard:active,.fs:active,.seg2 button:active,.vseg button:active{box-shadow:inset 0 0 0 999px color-mix(in srgb,currentColor 12%,transparent)}
+button:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* 버튼: 누르면 모양이 살짝 둥글어지는 대신 눌림만 */
+.pill{border-radius:10px;min-height:40px}
+/* 선택된 칩 = 보조 컨테이너(톤) */
+.pill[aria-pressed=true]:not([class*="b-"]){background:var(--m3-sec)!important;color:var(--ink)!important;border-color:transparent!important}
+[data-game="gp"] .pill[aria-pressed=true]:not([class*="b-"]){background:var(--m3-sec)!important;color:var(--ac)!important}
+[data-game="gp"] .diffs{grid-template-columns:repeat(5,minmax(0,1fr))}
+[data-game="gp"] .ihead,[data-game="gp"] .irow{grid-template-columns:minmax(0,1fr) repeat(5,clamp(44px,11vw,64px))}
+[data-game="gp"] .ihead .spH{display:inline}
+.ihead .spH{display:none;color:#b04be0}.irow .st.none{visibility:hidden}
+@media(max-width:600px){[data-game="gp"] .ihead,[data-game="gp"] .irow{grid-template-columns:repeat(5,minmax(0,1fr))}[data-game="gp"] .tools .diff{font-size:10.5px;letter-spacing:-.4px}}
+/* 상단 메뉴: 활성 = 톤 알약 */
+@media(min-width:601px){
+.nav{padding-block:10px!important;gap:8px!important;min-height:68px}
+.nav .tab.koT,.nav .tab.more{min-height:40px;padding:0 14px}
+.nav .tab{margin:0 1px}
+.nav{flex-wrap:nowrap!important}.nav>*{flex:0 0 auto}
+.nav .tab.koT{margin-left:auto!important}
+@media(min-width:601px) and (max-width:960px){.nav .tab[aria-current=page] span:not(.smT){display:inline!important}.nav .tab[aria-current=page] .lgT{display:none!important}.nav .tab[aria-current=page] .smT{display:inline!important}}
+@media(max-width:1360px){.nav{gap:4px!important}.nav .tab{padding:0 9px!important;font-size:13.5px!important;margin:0}.nav .tab.koT,.nav .tab.more{padding:0 10px!important}#brandT{width:132px!important;flex-basis:132px!important;font-size:16px}}
+@media(max-width:1180px){.nav .tab{padding:0 8px!important;gap:5px!important}#brandT{width:118px!important;flex-basis:118px!important}.gmBtn{width:100px!important}}
+.nav .tab{border:0;border-bottom:0!important;background:transparent;border-radius:999px;color:var(--mute);min-height:40px}
+.nav .tab.tool,.nav .tab:not(.acct):not(.more){color:var(--mute)}
+.nav .tab[aria-current=page]{background:var(--m3-sec)!important;color:var(--ink)!important;box-shadow:none}
+.nav .tab[aria-current=page] svg{stroke:var(--ac)}
+[data-game="gp"] .nav .tab[aria-current=page] svg{stroke:var(--ac)}
+
+}
+/* 모바일 하단 메뉴: 아이콘 뒤 알약 표시 */
+@media(max-width:600px){
+.nav .tab svg{width:24px;height:24px;box-sizing:content-box;padding:4px 16px;border-radius:999px;transition:background-color .2s var(--m3-ease)}
+.nav .tab{gap:0!important;font-size:12px;letter-spacing:.2px}
+.nav .tab[aria-current=page] svg{background:var(--m3-sec);stroke:var(--ink)}
+.nav .tab[aria-current=page]{font-weight:800}
+.nav .tab::before{display:none!important}
+}
+/* 카드: 톤 표면 + 큰 모서리, 두꺼운 테두리 줄이기 */
+.song.tile{border-radius:16px}
+.song.tile.s0{border-width:1px}
+.fHead,.lane{border-radius:0}
+.fRow,.lvRow,.tierRow{border-radius:16px;overflow:hidden}
+.tools{box-shadow:var(--m3-sh1);border-bottom:0}
+/* 난이도 버튼: 높이 통일, 선택 시 채움 */
+.diff{border-width:1px;border-radius:12px}
+.diff[aria-pressed=true]{box-shadow:var(--m3-sh1)}
+/* 큰 곡 목록은 페이드 없이 바로 */
+.gmCard{border-radius:20px}
+/* 토스트: 스낵바 모양 */
+.toast{border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.3);font-size:14px}
+</style>
+
 <script>
 {
 const GAME=(()=>{let u="";try{u=new URLSearchParams(location.search).get("game")||""}catch(e){}
@@ -1233,7 +1292,7 @@ const BANDS_ON={mygo:["MyGO!!!!!","#3388bb"],ave:["Ave Mujica","#8a1c3c"],yume:[
 const BANDS_GP={pop:["Poppin'Party","#ff4f8b"],ag:["Afterglow","#e0403e"],pp:["Pastel*Palettes","#54c7b0"],ro:["Roselia","#4a57c9"],hhw:["ハロー、ハッピーワールド！","#f3b72a"],ras:["RAISE A SUILEN","#7b4fb0"],mo:["Morfonica","#5f9cf0"],mygo:["MyGO!!!!!","#3388bb"],ave:["Ave Mujica","#8a1c3c"],etc:["콜라보 · 기타","#9aa3ad"]};
 const BANDS=GAME==="gp"?BANDS_GP:BANDS_ON;
 const BAND_MON=GAME==="gp"?{pop:"P",ag:"A",pp:"p",ro:"R",hhw:"H",ras:"S",mo:"m",mygo:"M",ave:"X"}:{mygo:"M",ave:"A",yume:"Y",mill:"m",dumb:"D"};
-const DIFFS=[["EASY","#2f8fe0"],["NORMAL","#3aa84a"],["HARD","#f08a00"],["EXPERT","#e5364b"]];
+const DIFFS=[["EASY","#2f8fe0"],["NORMAL","#3aa84a"],["HARD","#f08a00"],["EXPERT","#e5364b"]];if(GAME==="gp")DIFFS.push(["SPECIAL","#b04be0"]);const ND=DIFFS.length;
 // [곡, 밴드, 커버여부, EASY, NORMAL, HARD, EXPERT]
 const BASE_ON=[
 ["迷星叫","mygo",0,9,13,20,25],["壱雫空","mygo",0,7,14,21,27],["碧天伴走","mygo",0,7,12,19,27],["影色舞","mygo",0,6,11,18,25],["潜在表明","mygo",0,6,15,18,23],["音一会","mygo",0,8,13,18,25],["春日影(MyGO!!!!! ver.)","mygo",0,6,11,15,20],["詩超絆","mygo",0,11,14,19,26],["迷路日々","mygo",0,7,12,17,27],["無路矢","mygo",0,8,13,17,23],["名無声","mygo",0,6,10,20,25],["歩拾道","mygo",0,6,16,19,23],["端程山","mygo",0,10,13,19,24],["砂寸奏","mygo",0,6,13,20,24],["焚音打","mygo",0,10,15,23,29],["聿日箋秋","mygo",0,8,11,17,25],["往欄印","mygo",0,8,15,23,28],["証命讃歌","mygo",0,8,13,22,26],["世点彩","mygo",0,7,13,17,24],["回層浮","mygo",0,8,13,20,25],["春日影","etc",0,5,11,16,22],
@@ -1249,72 +1308,72 @@ const BASE_ON=[
 ];
 // 걸즈 밴드 파티 곡 목록 (난이도 EASY·NORMAL·HARD·EXPERT, Bestdori 공개 데이터 기준 일본판)
 const BASE_GP=[
-["Yes! BanG_Dream!","pop",0,5,10,17,22],["STAR BEAT!〜ホシノコドウ〜","pop",0,7,14,20,25],["ぽっぴん’しゃっふる","pop",0,7,11,18,24],["ティアドロップス","pop",0,9,13,19,25],["夏空 SUN! SUN! SEVEN!","pop",0,8,12,19,25],["God knows...","pop",0,10,15,23,28],
-["空色デイズ","pop",0,5,12,20,26],["ETERNAL BLAZE","ro",0,9,13,19,25],["Alchemy","pop",0,7,12,19,26],["Butter-Fly","ag",0,7,11,20,25],["走り始めたばかりのキミに","pop",0,7,12,20,25],["1000回潤んだ空","pop",0,6,12,21,26],
-["カルマ","ag",0,6,12,20,26],["Don’t say “lazy”","ag",0,8,12,20,26],["Hacking to the Gate","ro",0,7,12,18,25],["魂のルフラン","ro",0,6,12,19,25],["secret base ～君がくれたもの～","pp",0,5,12,21,25],["ドリームパレード","pp",0,6,13,20,26],
-["シュガーソングとビターステップ","hhw",0,9,14,21,28],["いーあるふぁんくらぶ","hhw",0,7,11,20,26],["シルエット","hhw",0,7,14,20,25],["ときめきエクスペリエンス！","pop",0,8,13,18,25],["キラキラだとか夢だとか ～Sing Girls～","pop",0,8,14,19,25],["That Is How I Roll!","ag",0,7,13,18,24],
-["True color","ag",0,6,13,18,25],["Scarlet Sky","ag",0,6,12,19,26],["BLACK SHOUT","ro",0,6,13,18,25],["Re:birth day","ro",0,7,11,21,29],["LOUDER","ro",0,7,12,21,27],["しゅわりん☆どり〜みん","pp",0,6,12,19,24],
-["パスパレボリューションず☆","pp",0,7,12,19,25],["はなまる◎アンダンテ","pp",0,8,14,19,25],["えがおのオーケストラっ！","hhw",0,6,11,18,23],["ハピネスっ！ハピィーマジカルっ♪","hhw",0,7,12,20,25],["ゴーカ！ごーかい！？ファントムシーフ！","hhw",0,7,14,21,28],["Happy Happy Party！","pop",0,6,12,19,23],
-["Don’t be afraid!","etc",0,6,12,18,25],["光るなら","pop",0,7,13,20,24],["前へススメ！","pop",0,6,13,20,26],["そばかす","pp",0,6,12,19,23],["夢みるSunflower","pop",0,7,13,19,25],["Little Busters!","pop",0,7,13,19,25],
-["キミにもらったもの","pop",0,6,13,18,21],["正解はひとつ!じゃない!!","etc",0,7,13,20,25],["天体観測","etc",0,7,14,19,26],["MOON PRIDE","pp",0,8,14,20,26],["どきどきSING OUT!","etc",0,8,14,20,24],["ハッピーサマーウェディング","hhw",0,8,14,20,26],
-["陽だまりロードナイト","ro",0,7,11,19,25],["great escape","ag",0,8,13,19,26],["紅蓮の弓矢","ro",0,10,14,21,27],["熱色スターマイン","ro",0,10,14,22,26],["花園電気ギター！！！","etc",0,10,14,20,26],["チョコレイトの低音レシピ","etc",0,6,13,19,25],
-["ふわふわ時間","pp",0,7,13,20,25],["ゆら・ゆらRing-Dong-Dance","pp",0,9,14,20,25],["夏のドーン！","pop",0,8,14,19,24],["ひまわりの約束","hhw",0,8,13,18,23],["The Everlasting Guilty Crown","ro",0,8,15,22,26],["八月のif","pop",0,7,13,19,24],
-["Hey-day狂騒曲（カプリチオ）","ag",0,10,15,22,28],["アスノヨゾラ哨戒班","ag",0,10,15,21,26],["only my railgun","pop",0,9,15,21,26],["YAPPY！SCHOOL CARNIVAL☆彡","hhw",0,9,14,20,25],["せかいのっびのびトレジャー！","hhw",0,8,14,22,26],["SURVIVOR ねばーぎぶあっぷ！","pp",0,10,15,22,26],
-["Red fraction","ro",0,8,14,20,26],["はなまるぴっぴはよいこだけ","pp",0,9,14,20,25],["Time Lapse","pop",0,9,15,21,26],["遠い音楽～ハートビート～","etc",0,7,13,20,25],["－HEROIC ADVENT－","ro",0,9,14,21,26],["Determination Symphony","ro",0,7,13,23,27],
-["ロメオ","hhw",0,6,13,20,25],["READY STEADY GO","ag",0,7,13,19,25],["世界は恋に落ちている","pp",0,7,14,18,23],["す、好きなんかじゃない！","etc",0,8,13,19,25],["千本桜","pop",0,8,14,21,26],["恋は渾沌の隷也","hhw",0,7,13,22,26],
-["プライド革命","ag",0,6,13,19,25],["深愛","ro",0,8,14,20,25],["ハッピーシンセサイザ","pp",0,7,12,20,27],["君じゃなきゃダメみたい","pop",0,8,14,19,26],["残酷な天使のテーゼ","ro",0,8,13,20,26],["Dragon Night","hhw",0,6,11,19,24],
-["Redo","ag",0,9,14,22,27],["クインティプル☆すまいる","etc",0,8,13,20,25],["クリスマスのうた","pop",0,8,13,20,25],["B.O.F","pop",0,6,12,20,25],["Y.O.L.O！！！！！","ag",0,8,14,21,27],["わちゃ・もちゃ・ぺったん行進曲","hhw",0,8,13,20,26],
-["CiRCLING","pop",0,8,14,20,25],["ONENESS","ro",0,8,13,20,27],["Opera of the wasteland","ro",0,8,14,22,28],["メランコリック","pop",0,8,13,19,24],["SAKURAスキップ","pp",0,8,13,20,25],["もういちど ルミナス","pp",0,6,12,19,25],
-["Shangri-La","ro",0,7,12,18,24],["Wonderland Girl","pp",0,8,14,20,25],["fantastic dreamer","hhw",0,8,14,20,25],["ハレ晴レユカイ","etc",0,9,14,22,26],["This game","ro",0,11,15,23,27],["GLAMOROUS SKY","pop",0,8,15,19,26],
-["軌跡","ro",0,6,11,18,21],["Light Delight","pop",0,9,14,22,26],["Jamboree!Journey!","ag",0,7,13,20,25],["私の心はチョココロネ","pop",0,9,13,18,22],["気まぐれロマンティック","pp",0,7,12,19,24],["イマジネーション","ag",0,9,14,22,26],
-["Neo-Aspect","ro",0,9,14,21,26],["Legendary","ro",0,8,13,20,25],["DAYS","pop",0,8,13,20,25],["COMIC PANIC!!!","ag",0,11,15,21,26],["二重の虹(ダブル レインボウ)","pop",0,9,14,20,25],["ふわふわ☆ゆめいろサンドイッチ","hhw",0,7,13,19,24],
-["みくみくにしてあげる♪【してやんよ】","pp",0,8,14,20,26],["天下トーイツA to Z☆","pp",0,8,13,22,26],["Believe in my existence","ro",0,10,14,21,26],["太陽曰く燃えよカオス","hhw",0,9,15,22,26],["六兆年と一夜物語","ro",0,8,14,23,29],["Fantastic future","pp",0,8,14,21,26],
-["最高(さあ行こう)！","pop",0,10,14,22,26],["ピコっと！パピっと！！ガルパ☆ピコ！！！","etc",0,9,14,21,26],["ハイファイブ∞あどべんちゃっ","hhw",0,9,14,21,26],["キミの記憶","ro",0,6,11,19,25],["Reach Out To The Truth","ag",0,9,14,20,26],["Life Will Change","pop",0,7,12,21,26],
-["夏祭り","pop",0,8,12,22,25],["シャルル","ro",0,8,13,20,25],["ロミオとシンデレラ","pop",0,7,14,20,25],["エイリアンエイリアン","hhw",0,10,15,22,25],["ロストワンの号哭","ag",0,10,14,23,26],["GO! GO! MANIAC","hhw",0,9,14,22,26],
-["Sanctuary","ro",0,9,14,20,25],["ガールズコード","pop",0,7,13,19,24],["ツナグ、ソラモヨウ","ag",0,9,14,20,26],["DISCOTHEQUE","pp",0,9,14,20,26],["新宝島","hhw",0,8,13,19,24],["ひとりじゃないんだから","etc",0,7,13,20,25],
-["ゼッタイ宣言～Recital～","pp",0,10,14,22,28],["R","ro",0,8,13,21,26],["キミがいなくちゃっ！","hhw",0,9,14,19,25],["君に届け","pop",0,7,13,20,25],["ゆりゆららららゆるゆり大事件","pp",0,7,14,20,25],["PASSIONATE ANTHEM","ro",0,9,14,21,27],
-["Crow Song","ag",0,8,14,22,26],["Home Street","pop",0,7,13,20,25],["ランブリングメモリー","ag",0,7,12,19,23],["エクストラ・マジック・アワー","hhw",0,8,13,20,27],["キズナミュージック♪","pop",0,9,14,20,24],["BRAVE JEWEL","ro",0,8,14,23,27],
-["R·I·O·T","ras",0,7,12,22,26],["ツキアカリのミチシルベ","ro",0,7,13,19,24],["奏（かなで）","pp",0,6,12,18,22],["瞬間センチメンタル","ag",0,8,14,21,26],["Wake up!","pop",0,7,14,21,26],["名前のない怪物","ro",0,7,12,21,26],
-["回レ！雪月花","hhw",0,10,15,23,27],["Q＆A　リサイタル！","pp",0,8,14,20,26],["Safe and Sound","ro",0,7,12,19,24],["ぎゅっDAYS♪","pp",0,11,15,22,26],["Jumpin'","pop",0,10,15,22,26],["はれやか すこやか ぴかりんりん♪","hhw",0,10,15,22,26],
-["らしさ","ag",0,7,13,21,26],["夜行性ハイズ","pop",0,7,12,20,25],["オトモダチフィルム","pop",0,9,14,20,25],["Ringing Bloom","ro",0,12,16,25,29],["Baby Sweet Berry Love","pp",0,8,13,20,26],["SAKURA MEMORIES","pop",0,7,13,19,25],
+["Yes! BanG_Dream!","pop",0,5,10,17,22,26],["STAR BEAT!〜ホシノコドウ〜","pop",0,7,14,20,25,26],["ぽっぴん’しゃっふる","pop",0,7,11,18,24,27],["ティアドロップス","pop",0,9,13,19,25,27],["夏空 SUN! SUN! SEVEN!","pop",0,8,12,19,25],["God knows...","pop",0,10,15,23,28,26],
+["空色デイズ","pop",0,5,12,20,26,27],["ETERNAL BLAZE","ro",0,9,13,19,25,26],["Alchemy","pop",0,7,12,19,26,26],["Butter-Fly","ag",0,7,11,20,25,26],["走り始めたばかりのキミに","pop",0,7,12,20,25,27],["1000回潤んだ空","pop",0,6,12,21,26],
+["カルマ","ag",0,6,12,20,26,26],["Don’t say “lazy”","ag",0,8,12,20,26,25],["Hacking to the Gate","ro",0,7,12,18,25],["魂のルフラン","ro",0,6,12,19,25,26],["secret base ～君がくれたもの～","pp",0,5,12,21,25],["ドリームパレード","pp",0,6,13,20,26],
+["シュガーソングとビターステップ","hhw",0,9,14,21,28,25],["いーあるふぁんくらぶ","hhw",0,7,11,20,26,26],["シルエット","hhw",0,7,14,20,25,23],["ときめきエクスペリエンス！","pop",0,8,13,18,25,26],["キラキラだとか夢だとか ～Sing Girls～","pop",0,8,14,19,25,26],["That Is How I Roll!","ag",0,7,13,18,24,26],
+["True color","ag",0,6,13,18,25,26],["Scarlet Sky","ag",0,6,12,19,26,26],["BLACK SHOUT","ro",0,6,13,18,25,26],["Re:birth day","ro",0,7,11,21,29,26],["LOUDER","ro",0,7,12,21,27],["しゅわりん☆どり〜みん","pp",0,6,12,19,24,25],
+["パスパレボリューションず☆","pp",0,7,12,19,25],["はなまる◎アンダンテ","pp",0,8,14,19,25],["えがおのオーケストラっ！","hhw",0,6,11,18,23,25],["ハピネスっ！ハピィーマジカルっ♪","hhw",0,7,12,20,25,26],["ゴーカ！ごーかい！？ファントムシーフ！","hhw",0,7,14,21,28,25],["Happy Happy Party！","pop",0,6,12,19,23],
+["Don’t be afraid!","etc",0,6,12,18,25,27],["光るなら","pop",0,7,13,20,24,25],["前へススメ！","pop",0,6,13,20,26],["そばかす","pp",0,6,12,19,23,25],["夢みるSunflower","pop",0,7,13,19,25],["Little Busters!","pop",0,7,13,19,25],
+["キミにもらったもの","pop",0,6,13,18,21],["正解はひとつ!じゃない!!","etc",0,7,13,20,25],["天体観測","etc",0,7,14,19,26,25],["MOON PRIDE","pp",0,8,14,20,26],["どきどきSING OUT!","etc",0,8,14,20,24],["ハッピーサマーウェディング","hhw",0,8,14,20,26],
+["陽だまりロードナイト","ro",0,7,11,19,25,25],["great escape","ag",0,8,13,19,26],["紅蓮の弓矢","ro",0,10,14,21,27,25],["熱色スターマイン","ro",0,10,14,22,26,26],["花園電気ギター！！！","etc",0,10,14,20,26],["チョコレイトの低音レシピ","etc",0,6,13,19,25],
+["ふわふわ時間","pp",0,7,13,20,25,24],["ゆら・ゆらRing-Dong-Dance","pp",0,9,14,20,25,27],["夏のドーン！","pop",0,8,14,19,24],["ひまわりの約束","hhw",0,8,13,18,23],["The Everlasting Guilty Crown","ro",0,8,15,22,26],["八月のif","pop",0,7,13,19,24],
+["Hey-day狂騒曲（カプリチオ）","ag",0,10,15,22,28,26],["アスノヨゾラ哨戒班","ag",0,10,15,21,26,27],["only my railgun","pop",0,9,15,21,26,25],["YAPPY！SCHOOL CARNIVAL☆彡","hhw",0,9,14,20,25],["せかいのっびのびトレジャー！","hhw",0,8,14,22,26,25],["SURVIVOR ねばーぎぶあっぷ！","pp",0,10,15,22,26,27],
+["Red fraction","ro",0,8,14,20,26],["はなまるぴっぴはよいこだけ","pp",0,9,14,20,25],["Time Lapse","pop",0,9,15,21,26],["遠い音楽～ハートビート～","etc",0,7,13,20,25],["－HEROIC ADVENT－","ro",0,9,14,21,26],["Determination Symphony","ro",0,7,13,23,27,26],
+["ロメオ","hhw",0,6,13,20,25,26],["READY STEADY GO","ag",0,7,13,19,25,26],["世界は恋に落ちている","pp",0,7,14,18,23,25],["す、好きなんかじゃない！","etc",0,8,13,19,25],["千本桜","pop",0,8,14,21,26,28],["恋は渾沌の隷也","hhw",0,7,13,22,26,27],
+["プライド革命","ag",0,6,13,19,25,26],["深愛","ro",0,8,14,20,25],["ハッピーシンセサイザ","pp",0,7,12,20,27,25],["君じゃなきゃダメみたい","pop",0,8,14,19,26],["残酷な天使のテーゼ","ro",0,8,13,20,26,25],["Dragon Night","hhw",0,6,11,19,24],
+["Redo","ag",0,9,14,22,27,26],["クインティプル☆すまいる","etc",0,8,13,20,25],["クリスマスのうた","pop",0,8,13,20,25],["B.O.F","pop",0,6,12,20,25],["Y.O.L.O！！！！！","ag",0,8,14,21,27,25],["わちゃ・もちゃ・ぺったん行進曲","hhw",0,8,13,20,26,25],
+["CiRCLING","pop",0,8,14,20,25],["ONENESS","ro",0,8,13,20,27,26],["Opera of the wasteland","ro",0,8,14,22,28,27],["メランコリック","pop",0,8,13,19,24],["SAKURAスキップ","pp",0,8,13,20,25],["もういちど ルミナス","pp",0,6,12,19,25],
+["Shangri-La","ro",0,7,12,18,24,23],["Wonderland Girl","pp",0,8,14,20,25,26],["fantastic dreamer","hhw",0,8,14,20,25],["ハレ晴レユカイ","etc",0,9,14,22,26,26],["This game","ro",0,11,15,23,27,26],["GLAMOROUS SKY","pop",0,8,15,19,26],
+["軌跡","ro",0,6,11,18,21],["Light Delight","pop",0,9,14,22,26],["Jamboree!Journey!","ag",0,7,13,20,25],["私の心はチョココロネ","pop",0,9,13,18,22,25],["気まぐれロマンティック","pp",0,7,12,19,24,25],["イマジネーション","ag",0,9,14,22,26,25],
+["Neo-Aspect","ro",0,9,14,21,26],["Legendary","ro",0,8,13,20,25],["DAYS","pop",0,8,13,20,25,25],["COMIC PANIC!!!","ag",0,11,15,21,26,28],["二重の虹(ダブル レインボウ)","pop",0,9,14,20,25],["ふわふわ☆ゆめいろサンドイッチ","hhw",0,7,13,19,24],
+["みくみくにしてあげる♪【してやんよ】","pp",0,8,14,20,26],["天下トーイツA to Z☆","pp",0,8,13,22,26,25],["Believe in my existence","ro",0,10,14,21,26],["太陽曰く燃えよカオス","hhw",0,9,15,22,26],["六兆年と一夜物語","ro",0,8,14,23,29,29],["Fantastic future","pp",0,8,14,21,26],
+["最高(さあ行こう)！","pop",0,10,14,22,26],["ピコっと！パピっと！！ガルパ☆ピコ！！！","etc",0,9,14,21,26],["ハイファイブ∞あどべんちゃっ","hhw",0,9,14,21,26,25],["キミの記憶","ro",0,6,11,19,25],["Reach Out To The Truth","ag",0,9,14,20,26],["Life Will Change","pop",0,7,12,21,26,26],
+["夏祭り","pop",0,8,12,22,25,26],["シャルル","ro",0,8,13,20,25,26],["ロミオとシンデレラ","pop",0,7,14,20,25],["エイリアンエイリアン","hhw",0,10,15,22,25],["ロストワンの号哭","ag",0,10,14,23,26,25],["GO! GO! MANIAC","hhw",0,9,14,22,26,28],
+["Sanctuary","ro",0,9,14,20,25],["ガールズコード","pop",0,7,13,19,24],["ツナグ、ソラモヨウ","ag",0,9,14,20,26],["DISCOTHEQUE","pp",0,9,14,20,26,25],["新宝島","hhw",0,8,13,19,24,24],["ひとりじゃないんだから","etc",0,7,13,20,25,26],
+["ゼッタイ宣言～Recital～","pp",0,10,14,22,28,29],["R","ro",0,8,13,21,26,29],["キミがいなくちゃっ！","hhw",0,9,14,19,25],["君に届け","pop",0,7,13,20,25],["ゆりゆららららゆるゆり大事件","pp",0,7,14,20,25],["PASSIONATE ANTHEM","ro",0,9,14,21,27],
+["Crow Song","ag",0,8,14,22,26],["Home Street","pop",0,7,13,20,25],["ランブリングメモリー","ag",0,7,12,19,23],["エクストラ・マジック・アワー","hhw",0,8,13,20,27],["キズナミュージック♪","pop",0,9,14,20,24,26],["BRAVE JEWEL","ro",0,8,14,23,27],
+["R·I·O·T","ras",0,7,12,22,26,27],["ツキアカリのミチシルベ","ro",0,7,13,19,24],["奏（かなで）","pp",0,6,12,18,22],["瞬間センチメンタル","ag",0,8,14,21,26,26],["Wake up!","pop",0,7,14,21,26],["名前のない怪物","ro",0,7,12,21,26],
+["回レ！雪月花","hhw",0,10,15,23,27,26],["Q＆A　リサイタル！","pp",0,8,14,20,26],["Safe and Sound","ro",0,7,12,19,24],["ぎゅっDAYS♪","pp",0,11,15,22,26],["Jumpin'","pop",0,10,15,22,26],["はれやか すこやか ぴかりんりん♪","hhw",0,10,15,22,26],
+["らしさ","ag",0,7,13,21,26,26],["夜行性ハイズ","pop",0,7,12,20,25],["オトモダチフィルム","pop",0,9,14,20,25],["Ringing Bloom","ro",0,12,16,25,29,28],["Baby Sweet Berry Love","pp",0,8,13,20,26],["SAKURA MEMORIES","pop",0,7,13,19,25],
 ["革命デュアリズム","etc",0,11,15,21,26],["檄！帝国華撃団","etc",0,10,14,20,26],["Returns","pop",0,7,14,19,25],["NO GIRL NO CRY","pop",0,9,14,20,24],["Dreamers Go!","pop",0,8,14,20,25],["StaRt","hhw",0,8,14,21,26],
-["ON YOUR MARK","ag",0,9,15,23,26],["いつも通りのBrand new days","ag",0,9,14,20,25],["きゅ〜まい＊flower","pp",0,9,14,21,26],["FIRE BIRD","ro",0,9,14,20,27],["緋色の空","ro",0,9,15,20,25],["えがお･シング･あ･ソング","hhw",0,8,14,21,26],
+["ON YOUR MARK","ag",0,9,15,23,26,27],["いつも通りのBrand new days","ag",0,9,14,20,25,26],["きゅ〜まい＊flower","pp",0,9,14,21,26,27],["FIRE BIRD","ro",0,9,14,20,27,29],["緋色の空","ro",0,9,15,20,25],["えがお･シング･あ･ソング","hhw",0,8,14,21,26,28],
 ["Daydream café","pop",0,10,14,21,25],["ノーポイッ！","hhw",0,8,14,20,25],["ときめきポポロン♪","pp",0,7,13,20,25],["ワクワクmeetsトリップ","pp",0,8,12,20,25],["UNSTOPPABLE","ras",0,8,14,21,26],["午夜の待ち合わせ","ag",0,7,14,22,26],
 ["チェリボム","pop",0,7,15,21,26],["にこ×にこ＝ハイパースマイルパワー！","hhw",0,9,14,20,26],["春擬き","pp",0,7,13,19,25],["ディスカバリー！","pop",0,7,14,20,25],["約束","ro",0,7,13,20,25],["恋愛裁判","hhw",0,9,14,20,25],
-["アニバーサリー","pop",0,8,14,20,25],["A DECLARATION OF ×××","ras",0,8,14,21,26],["海色","ro",0,9,15,20,27],["青い栞","ag",0,7,13,19,24],["1/3の純情な感情","ras",0,7,13,20,25],["Easy come, Easy go！","ag",0,7,13,20,27],
-["上海ハニー","hhw",0,9,13,20,26],["ミュージック・アワー","pop",0,8,13,19,25],["あっつあつ 常夏 らぶ☆サマー！","pp",0,9,14,21,26],["切ないSandglass","pop",0,7,13,19,25],["スマイルブーケで た〜まや〜！","hhw",0,8,13,19,24],["からくりピエロ","pp",0,7,13,20,25],
-["“UNIONS” Road","ro",0,9,14,20,26],["アイのシナリオ","ag",0,8,14,21,26],["ファティマ","ro",0,8,15,22,26],["Hello! Wink!","pop",0,8,15,22,26],["What's the POPIPA!?","pop",0,11,15,22,26],["コレカラ","hhw",0,8,13,19,25],
-["Sasanqua","ag",0,7,14,20,26],["激動","ras",0,9,13,20,26],["ブルーバード","pop",0,10,14,20,25],["ゆめゆめグラデーション","pp",0,7,13,20,26],["Paradisus-Paradoxum","ro",0,11,15,22,28],["Stay Alive","pp",0,7,12,19,23],
-["おもいでイルミネーション","hhw",0,9,13,21,25],["全力少年","hhw",0,9,14,19,25],["イニシャル","pop",0,10,14,21,26],["天ノ弱","ag",0,11,15,23,28],["White Afternoon","pop",0,7,12,19,24],["創聖のアクエリオン","etc",0,7,13,19,25],
-["GO!!!","etc",0,11,16,22,26],["花ハ踊レヤいろはにほ","pp",0,8,14,21,25],["夢を撃ち抜く瞬間に！","pop",0,7,13,19,25],["開けたらDream!","pop",0,9,14,22,25],["甲賀忍法帖","ro",0,9,15,21,26],["Wonderful Sweet!","pp",0,10,14,21,26],
-["Step×Step！","pop",0,7,14,19,25],["Song I am.","ro",0,8,15,23,27],["ドレミファロンド","hhw",0,8,12,20,24],["EXPOSE ‘Burn out!!!’","ras",0,9,15,22,26],["TWiNKLE CiRCLE","etc",0,9,15,21,25],["Break your desire","ro",0,8,15,21,27],
-["I love your way！","ag",0,9,14,23,26],["インフェルノ","ag",0,8,14,21,26],["ロキ","ag",0,8,14,21,26],["POP TEAM EPIC","hhw",0,7,13,19,25],["Daylight -デイライト-","mo",0,8,14,22,26],["金色へのプレリュード","mo",0,8,14,20,25],
-["メリッサ","mo",0,8,13,19,25],["Bad Apple!! feat. nomico","ro",0,11,15,20,26],["chAngE","mo",0,8,14,20,26],["ルカルカ★ナイトフィーバー","pp",0,8,14,21,26],["群青日和","pop",0,8,13,19,26],["うぃーきゃん☆フレフレっ！","hhw",0,9,15,20,26],
-["ブルームブルーム","mo",0,9,14,21,26],["Winking☆Cheer","pp",0,7,13,19,23],["ミライトレイン","pop",0,9,14,19,25],["Avant-garde HISTORY","ro",0,9,14,21,26],["UNION","pop",0,10,14,21,26],["大盛り一丁！ガルパ☆ピコ","etc",0,10,15,21,26],
-["秒針を噛む","mo",0,8,14,20,26],["RED RED RED","ag",0,8,13,19,26],["Blessing Chord","ro",0,8,14,21,26],["ヒトリノ夜","ras",0,9,14,19,25],["ノスタルジックレインフォール","pp",0,8,13,19,25],["final phase","pop",0,8,13,21,26],
-["LEVEL5 -judgelight-","mo",0,8,13,20,25],["カサブタ","ag",0,9,13,19,25],["Breakthrough!","pop",0,9,14,21,25],["flame of hope","mo",0,10,15,23,27],["えがお、み～っけた！","hhw",0,7,12,18,24],["右肩の蝶","ro",0,7,13,21,25],
-["深海少女","mo",0,8,13,20,25],["劣等上等","ras",0,10,15,22,28],["I knew it!","ag",0,9,14,22,27],["ウィーアー！","hhw",0,9,14,21,25],["青と夏","pop",0,9,15,21,26],["恋しさと せつなさと 心強さと","ras",0,8,13,19,24],
-["Beautiful Birthday","ras",0,9,14,21,26],["!NVADE SHOW!","ras",0,9,15,22,27],["Power of LOVE!!!","pp",0,8,14,20,26],["ZEAL of proud","ro",0,9,15,22,27],["ブリキノダンス","ras",0,8,14,21,26],["ONE OF US","ag",0,10,15,22,26],
-["Photograph","pop",0,7,12,20,25],["Nevereverland","mo",0,10,15,22,27],["セツナトリップ","pop",0,9,15,22,27],["おジャ魔女カーニバル!!","hhw",0,9,13,20,25],["DANCE! おジャ魔女","pp",0,8,13,19,25],["Rolling star","ag",0,8,15,22,26],
-["ハーモニー・デイ","mo",0,9,14,21,25],["mind of Prominence","ras",0,9,15,21,27],["sister's noise","ro",0,8,12,20,25],["TITLE IDOL","pp",0,8,14,19,25],["SENSENFUKOKU","ag",0,9,15,21,28],["好き！雪！本気マジック","hhw",0,8,14,19,25],
-["SAVIOR OF SONG","etc",0,9,14,20,28],["ムーンライト伝説","etc",0,7,13,19,24],["ドラマツルギー","etc",0,8,14,21,26],["Northern lights","ag",0,7,13,20,26],["Keep Heart","ro",0,11,15,23,27],["CQCQ","mo",0,8,14,21,25],
+["アニバーサリー","pop",0,8,14,20,25],["A DECLARATION OF ×××","ras",0,8,14,21,26],["海色","ro",0,9,15,20,27],["青い栞","ag",0,7,13,19,24],["1/3の純情な感情","ras",0,7,13,20,25,24],["Easy come, Easy go！","ag",0,7,13,20,27],
+["上海ハニー","hhw",0,9,13,20,26],["ミュージック・アワー","pop",0,8,13,19,25],["あっつあつ 常夏 らぶ☆サマー！","pp",0,9,14,21,26,26],["切ないSandglass","pop",0,7,13,19,25],["スマイルブーケで た〜まや〜！","hhw",0,8,13,19,24],["からくりピエロ","pp",0,7,13,20,25],
+["“UNIONS” Road","ro",0,9,14,20,26],["アイのシナリオ","ag",0,8,14,21,26],["ファティマ","ro",0,8,15,22,26],["Hello! Wink!","pop",0,8,15,22,26,27],["What's the POPIPA!?","pop",0,11,15,22,26],["コレカラ","hhw",0,8,13,19,25],
+["Sasanqua","ag",0,7,14,20,26,25],["激動","ras",0,9,13,20,26,27],["ブルーバード","pop",0,10,14,20,25],["ゆめゆめグラデーション","pp",0,7,13,20,26],["Paradisus-Paradoxum","ro",0,11,15,22,28],["Stay Alive","pp",0,7,12,19,23],
+["おもいでイルミネーション","hhw",0,9,13,21,25],["全力少年","hhw",0,9,14,19,25,25],["イニシャル","pop",0,10,14,21,26,28],["天ノ弱","ag",0,11,15,23,28,29],["White Afternoon","pop",0,7,12,19,24],["創聖のアクエリオン","etc",0,7,13,19,25],
+["GO!!!","etc",0,11,16,22,26],["花ハ踊レヤいろはにほ","pp",0,8,14,21,25,24],["夢を撃ち抜く瞬間に！","pop",0,7,13,19,25],["開けたらDream!","pop",0,9,14,22,25],["甲賀忍法帖","ro",0,9,15,21,26],["Wonderful Sweet!","pp",0,10,14,21,26],
+["Step×Step！","pop",0,7,14,19,25],["Song I am.","ro",0,8,15,23,27],["ドレミファロンド","hhw",0,8,12,20,24],["EXPOSE ‘Burn out!!!’","ras",0,9,15,22,26,27],["TWiNKLE CiRCLE","etc",0,9,15,21,25],["Break your desire","ro",0,8,15,21,27],
+["I love your way！","ag",0,9,14,23,26],["インフェルノ","ag",0,8,14,21,26],["ロキ","ag",0,8,14,21,26,27],["POP TEAM EPIC","hhw",0,7,13,19,25,26],["Daylight -デイライト-","mo",0,8,14,22,26,27],["金色へのプレリュード","mo",0,8,14,20,25],
+["メリッサ","mo",0,8,13,19,25,26],["Bad Apple!! feat. nomico","ro",0,11,15,20,26],["chAngE","mo",0,8,14,20,26],["ルカルカ★ナイトフィーバー","pp",0,8,14,21,26],["群青日和","pop",0,8,13,19,26],["うぃーきゃん☆フレフレっ！","hhw",0,9,15,20,26],
+["ブルームブルーム","mo",0,9,14,21,26,25],["Winking☆Cheer","pp",0,7,13,19,23],["ミライトレイン","pop",0,9,14,19,25],["Avant-garde HISTORY","ro",0,9,14,21,26],["UNION","pop",0,10,14,21,26],["大盛り一丁！ガルパ☆ピコ","etc",0,10,15,21,26],
+["秒針を噛む","mo",0,8,14,20,26,25],["RED RED RED","ag",0,8,13,19,26],["Blessing Chord","ro",0,8,14,21,26,27],["ヒトリノ夜","ras",0,9,14,19,25,24],["ノスタルジックレインフォール","pp",0,8,13,19,25],["final phase","pop",0,8,13,21,26],
+["LEVEL5 -judgelight-","mo",0,8,13,20,25],["カサブタ","ag",0,9,13,19,25],["Breakthrough!","pop",0,9,14,21,25],["flame of hope","mo",0,10,15,23,27,27],["えがお、み～っけた！","hhw",0,7,12,18,24],["右肩の蝶","ro",0,7,13,21,25],
+["深海少女","mo",0,8,13,20,25,26],["劣等上等","ras",0,10,15,22,28],["I knew it!","ag",0,9,14,22,27],["ウィーアー！","hhw",0,9,14,21,25],["青と夏","pop",0,9,15,21,26],["恋しさと せつなさと 心強さと","ras",0,8,13,19,24],
+["Beautiful Birthday","ras",0,9,14,21,26],["!NVADE SHOW!","ras",0,9,15,22,27],["Power of LOVE!!!","pp",0,8,14,20,26],["ZEAL of proud","ro",0,9,15,22,27],["ブリキノダンス","ras",0,8,14,21,26,28],["ONE OF US","ag",0,10,15,22,26],
+["Photograph","pop",0,7,12,20,25],["Nevereverland","mo",0,10,15,22,27,28],["セツナトリップ","pop",0,9,15,22,27,30],["おジャ魔女カーニバル!!","hhw",0,9,13,20,25],["DANCE! おジャ魔女","pp",0,8,13,19,25],["Rolling star","ag",0,8,15,22,26],
+["ハーモニー・デイ","mo",0,9,14,21,25],["mind of Prominence","ras",0,9,15,21,27],["sister's noise","ro",0,8,12,20,25],["TITLE IDOL","pp",0,8,14,19,25],["SENSENFUKOKU","ag",0,9,15,21,28,30],["好き！雪！本気マジック","hhw",0,8,14,19,25],
+["SAVIOR OF SONG","etc",0,9,14,20,28,27],["ムーンライト伝説","etc",0,7,13,19,24,25],["ドラマツルギー","etc",0,8,14,21,26],["Northern lights","ag",0,7,13,20,26],["Keep Heart","ro",0,11,15,23,27],["CQCQ","mo",0,8,14,21,25],
 ["Sweets BAN!","pop",0,9,14,20,25],["にこにこねくと！","hhw",0,8,13,19,24],["OUTSIDER RODEO","ras",0,7,15,22,27],["Make it!","pp",0,8,14,20,25],["オレンジ (ハロハピ)","hhw",0,7,13,19,25],["夜に駆ける","pp",0,9,14,21,26],
-["イエスタデイ","pop",0,7,12,19,24],["サムライハート(Some Like It Hot!!)","ag",0,8,14,22,26],["SHINY DAYS","hhw",0,7,12,19,23],["アゲハ蝶","mo",0,7,13,20,25],["DAYBREAK FRONTLINE","ras",0,7,13,21,26],["Synchrogazer","ro",0,9,15,22,26],
+["イエスタデイ","pop",0,7,12,19,24],["サムライハート(Some Like It Hot!!)","ag",0,8,14,22,26],["SHINY DAYS","hhw",0,7,12,19,23,26],["アゲハ蝶","mo",0,7,13,20,25,23],["DAYBREAK FRONTLINE","ras",0,7,13,21,26],["Synchrogazer","ro",0,9,15,22,26],
 ["るんっ♪てぃてぃー！","pp",0,9,14,20,25],["EXIST","ras",0,7,13,20,26],["Live Beyond!!","pop",0,8,15,21,26],["Sonorous","mo",0,7,13,20,25],["Proud of oneself","ro",0,9,15,21,27],["V.I.P","mo",0,7,13,21,26],
 ["Original Call","ro",0,7,13,20,25],["ハウトゥー世界征服","ag",0,8,14,21,26],["鳥の詩","ro",0,8,15,21,26],["CORE PRIDE","ras",0,7,14,21,26],["Happy Girl","hhw",0,9,15,21,25],["春〜spring〜","pop",0,7,13,19,25],
 ["ラムのラブソング","pp",0,9,14,20,25],["overtuRe","ro",0,9,14,22,27],["My Dearest","ro",0,9,15,21,26],["Domination to world","ras",0,9,15,22,27],["カナユメ","ag",0,7,12,19,24],["ないすみちゅっ！","hhw",0,9,15,21,26],
-["徒花ネクロマンシー","pp",0,9,14,20,26],["大河よ共に泣いてくれ","pop",0,9,14,21,26],["Sing Alive","ro",0,8,14,21,27],["ヒューマノイド","ag",0,7,14,23,27],["Sprechchor","ro",0,7,14,19,25],["Secret Dawn","mo",0,7,13,20,25],
-["灼熱 Bonfire!","ras",0,7,13,21,26],["ここから先は歌にならない","pop",0,8,14,20,26],["Singing “OURS”","ro",0,7,13,19,25],["DAYS of DASH","etc",0,7,13,20,25],["COLORFUL BOX","mo",0,7,14,20,25],["絆色のアンサンブル","etc",0,7,14,21,26],
-["夏に閉じこめて","pop",0,9,15,20,26],["競宴Red×Violet","etc",0,9,15,23,28],["Trouble Joyful!!","ag",0,8,14,22,26],["ラスハピーポー！","etc",0,8,15,21,27],["ン・パカマーチ","hhw",0,7,13,19,23],["HELL! or HELL?","ras",0,11,16,25,28],
+["徒花ネクロマンシー","pp",0,9,14,20,26,27],["大河よ共に泣いてくれ","pop",0,9,14,21,26],["Sing Alive","ro",0,8,14,21,27,28],["ヒューマノイド","ag",0,7,14,23,27],["Sprechchor","ro",0,7,14,19,25],["Secret Dawn","mo",0,7,13,20,25],
+["灼熱 Bonfire!","ras",0,7,13,21,26,27],["ここから先は歌にならない","pop",0,8,14,20,26],["Singing “OURS”","ro",0,7,13,19,25],["DAYS of DASH","etc",0,7,13,20,25],["COLORFUL BOX","mo",0,7,14,20,25],["絆色のアンサンブル","etc",0,7,14,21,26],
+["夏に閉じこめて","pop",0,9,15,20,26],["競宴Red×Violet","etc",0,9,15,23,28],["Trouble Joyful!!","ag",0,8,14,22,26],["ラスハピーポー！","etc",0,8,15,21,27],["ン・パカマーチ","hhw",0,7,13,19,23],["HELL! or HELL?","ras",0,11,16,25,28,30],
 ["Sacred world","ras",0,8,14,22,26],["KING","ro",0,9,14,23,27],["きらっ☆と キミフェス！","hhw",0,7,13,19,25],["TOMORROW","etc",0,6,12,20,26],["ピコたるもの、ふぃーばー！","etc",0,7,14,22,26],["fly with the night","mo",0,8,13,20,26],
 ["ナカナ イナ カナイ","etc",0,6,11,18,21],["ファンサ","etc",0,8,13,19,25],["あの夢をなぞって","etc",0,8,14,21,25],["ぼなぺてぃーと♡Ｓ","etc",0,7,13,20,26],["パッパレ☆人生！バーン万歳！","pp",0,9,14,22,26],["勇気Limit！","pop",0,8,14,21,26],
-["Off we go.","ag",0,9,14,21,26],["Our Carol","ro",0,6,12,19,24],["Fateful...","mo",0,7,13,19,24],["Embrace of light","ras",0,6,11,18,22],["ベノム","ag",0,8,14,20,25],["優勝 feat.Afterglow","etc",0,7,14,21,25],
+["Off we go.","ag",0,9,14,21,26],["Our Carol","ro",0,6,12,19,24],["Fateful...","mo",0,7,13,19,24],["Embrace of light","ras",0,6,11,18,22],["ベノム","ag",0,8,14,20,25,27],["優勝 feat.Afterglow","etc",0,7,14,21,25],
 ["COLORS","etc",0,7,12,19,25],["Keep the Heat and Fire Yourself Up","ras",0,9,14,21,26],["SPARK-AGAIN","ro",0,8,14,21,26],["イントロダクション","pop",0,7,14,21,26],["怪物","pop",0,6,13,21,26],["CORUSCATE -DNA-","ras",0,7,13,21,26],
-["ヒトリゴト","etc",0,7,13,20,26],["もういちど ルミナス（コラボver）","etc",0,7,14,20,26],["DEPARTURES","ras",0,7,12,19,24],["曇天","etc",0,8,13,22,27],["グッバイ宣言","etc",0,10,15,22,27],["シル・ヴ・プレジデント (コラボ 1)","etc",0,8,13,21,26],
-["ぽっぴん'どりーむ！","pop",0,8,15,21,26],["星の約束","pop",0,7,14,21,26],["ハッピー☆マテリアル","hhw",0,9,14,20,26],["現るっ！大怪盗ハロハッピー！","hhw",0,8,14,21,26],["Listen!!","ag",0,9,15,22,26],["Sparkling Daydream","pp",0,7,14,20,25],
-["Brand new Pastel Road！","pp",0,7,13,20,25],["Just Awake","ras",0,10,15,22,27],["One step at a time","mo",0,7,13,20,25],["Repaint","ras",0,8,15,22,27],["CATASTROPHE BANQUET","etc",0,9,14,22,29],["月光花","mo",0,8,13,20,24],
-["CiRCLE THANKS MUSiC♪","etc",0,8,14,21,25],["ヴァンパイア","pop",0,8,13,21,26],["メンタルチェンソー","ag",0,9,15,23,27],["春を告げる","pp",0,7,13,20,26],["Realize","ro",0,7,14,21,27],["くちづけDiamond","hhw",0,7,14,20,25],
-["unravel","mo",0,8,13,21,26],["脳漿炸裂ガール","ras",0,8,14,22,27],["閃光 (Roselia)","ro",0,8,14,21,26],["廻廻奇譚","ro",0,9,15,22,26],["DRIVE US CRAZY","ras",0,11,15,23,27],["サクラゼンセン","ag",0,7,13,20,25],
+["ヒトリゴト","etc",0,7,13,20,26],["もういちど ルミナス（コラボver）","etc",0,7,14,20,26],["DEPARTURES","ras",0,7,12,19,24],["曇天","etc",0,8,13,22,27,28],["グッバイ宣言","etc",0,10,15,22,27],["シル・ヴ・プレジデント (コラボ 1)","etc",0,8,13,21,26],
+["ぽっぴん'どりーむ！","pop",0,8,15,21,26],["星の約束","pop",0,7,14,21,26],["ハッピー☆マテリアル","hhw",0,9,14,20,26],["現るっ！大怪盗ハロハッピー！","hhw",0,8,14,21,26],["Listen!!","ag",0,9,15,22,26],["Sparkling Daydream","pp",0,7,14,20,25,27],
+["Brand new Pastel Road！","pp",0,7,13,20,25],["Just Awake","ras",0,10,15,22,27],["One step at a time","mo",0,7,13,20,25],["Repaint","ras",0,8,15,22,27,29],["CATASTROPHE BANQUET","etc",0,9,14,22,29],["月光花","mo",0,8,13,20,24,23],
+["CiRCLE THANKS MUSiC♪","etc",0,8,14,21,25],["ヴァンパイア","pop",0,8,13,21,26],["メンタルチェンソー","ag",0,9,15,23,27],["春を告げる","pp",0,7,13,20,26],["Realize","ro",0,7,14,21,27,28],["くちづけDiamond","hhw",0,7,14,20,25],
+["unravel","mo",0,8,13,21,26],["脳漿炸裂ガール","ras",0,8,14,22,27,29],["閃光 (Roselia)","ro",0,8,14,21,26],["廻廻奇譚","ro",0,9,15,22,26],["DRIVE US CRAZY","ras",0,11,15,23,27,29],["サクラゼンセン","ag",0,7,13,20,25],
 ["Freedom","etc",0,8,13,20,25],["THE HISTORIC...","ro",0,8,14,20,26],["Light a fire","ras",0,6,13,19,24],["青空のラプソディ","etc",0,7,14,21,26],["秘密の扉から会いにきて","pp",0,10,14,22,26],["あこがれacross","pp",0,8,14,20,26],
 ["おもいやりハーモニー","hhw",0,8,12,19,23],["Cry Baby","ras",0,7,14,20,26],["トーキョーワンダー。","ag",0,7,13,20,25],["ハレハレ☆フォーチュン","pp",0,9,14,20,25],["SWITCH ON NOW","ag",0,8,15,22,27],["メギツネ","ras",0,9,14,22,26],
 ["ボクノート","mo",0,6,12,19,23],["Happy! Happier! Happiest!","hhw",0,7,13,21,26],["ヒャダインのじょーじょーゆーじょー","hhw",0,8,15,23,28],["Preserved Roses","etc",0,8,14,21,26],["ROZEN HORIZON","ro",0,11,15,23,28],["SOUL SOLDIER","ras",0,9,15,22,28],
@@ -1324,41 +1383,41 @@ const BASE_GP=[
 ["Punchline Halloween!!!","ag",0,9,14,21,28],["Future Place","pop",0,8,14,21,25],["Dear Gleam","ro",0,11,15,23,27],["だから、ひとりじゃない","pp",0,7,12,20,24],["Nameless Story","mo",0,9,14,22,28],["Storyteller","hhw",0,8,14,20,25],
 ["DEAD HEAT BEAT","ras",0,11,16,23,28],["ミックスナッツ","hhw",0,7,12,21,27],["VORACITY","etc",0,7,13,21,26],["えがお、あーゆーれでぃ???","hhw",0,8,13,20,25],["スターナイトスノウ","pop",0,6,12,19,25],["シル・ヴ・プレジデント (コラボ 2)","etc",0,7,14,21,25],
 ["もってけ！セーラーふく","etc",0,8,14,21,26],["乙女はサイコパス","etc",0,8,13,20,26],["群青","etc",0,8,14,20,25],["フォニイ","etc",0,8,14,21,26],["閃光 (コラボ)","etc",0,8,14,22,27],["転生林檎","etc",0,7,15,22,26],
-["Five Letters","pop",0,5,13,20,25],["IGNITE GLOW","ag",0,7,13,21,26],["Sweet Cheers!","mo",0,7,13,21,25],["ようこそジャパリパークへ","hhw",0,6,14,21,25],["一逢のFull Glory","ro",0,8,14,21,26],["YELL","etc",0,6,12,19,23],
+["Five Letters","pop",0,5,13,20,25],["IGNITE GLOW","ag",0,7,13,21,26,28],["Sweet Cheers!","mo",0,7,13,21,25],["ようこそジャパリパークへ","hhw",0,6,14,21,25],["一逢のFull Glory","ro",0,8,14,21,26],["YELL","etc",0,6,12,19,23],
 ["See you! 〜それぞれの明日へ〜","etc",0,6,12,19,24],["RiNG A BELL","pop",0,7,14,20,25],["新時代","ro",0,7,13,20,26],["五等分の気持ち","etc",0,7,13,21,26],["命に嫌われている。","ag",0,8,13,21,27],["＊ ～アスタリスク～","pop",0,8,14,21,26],
-["ALIVE","mo",0,9,13,21,25],["ダーリンダンス","hhw",0,8,15,22,27],["神っぽいな","ras",0,8,15,23,27],["Glee! Glee! Glee!","etc",0,8,13,20,25],["Made My Day","ag",0,9,14,21,27],["迷星叫","mygo",0,6,13,19,26],
+["ALIVE","mo",0,9,13,21,25],["ダーリンダンス","hhw",0,8,15,22,27],["神っぽいな","ras",0,8,15,23,27],["Glee! Glee! Glee!","etc",0,8,13,20,25],["Made My Day","ag",0,9,14,21,27],["迷星叫","mygo",0,6,13,19,26,27],
 ["新しい季節に","pop",0,8,14,21,25],["花呼ぶ声","etc",0,8,15,21,27],["Call the shots","ro",0,9,15,22,28],["最強☆ソング","pop",0,8,14,21,26],["ヒロイン育成計画","pop",0,7,14,20,25],["DANCING DARING","ras",0,8,14,21,26],
 ["少女レイ","etc",0,7,13,20,26],["チューリングラブ","etc",0,7,14,21,26],["踊","etc",0,7,13,20,25],["アイウエ","hhw",0,7,13,21,26],["Angel's Ladder","mo",0,9,15,22,27],["惑星ループ","etc",0,8,13,20,26],
 ["心絵","pop",0,7,13,20,25],["酔いどれ知らず","ro",0,9,15,22,26],["キミを れっつ・はぶ・ふぁん♪","hhw",0,10,15,21,26],["-N-E-M-E-S-I-S-","ras",0,7,14,21,26],["ダンスホール","hhw",0,7,13,19,25],["CHAINSAW BLOOD","ag",0,9,14,21,25],
-["ファイトソング","ro",0,7,12,23,26],["オドループ","pop",0,7,14,21,26],["ペトリコール・オベーション","ag",0,9,15,21,26],["Sunlit Musical","ro",0,7,12,22,26],["壱雫空","mygo",0,8,14,21,26],["栞","mygo",0,7,12,19,23],
+["ファイトソング","ro",0,7,12,23,26],["オドループ","pop",0,7,14,21,26],["ペトリコール・オベーション","ag",0,9,15,21,26],["Sunlit Musical","ro",0,7,12,22,26],["壱雫空","mygo",0,8,14,21,26,29],["栞","mygo",0,7,12,19,23],
 ["QUEEN","mo",0,7,13,21,26],["碧天伴走","mygo",0,8,14,22,27],["Get Wild","ras",0,7,12,20,25],["愛のしるし","hhw",0,6,11,18,22],["HOT LIMIT","pop",0,5,12,22,25],["私色きらめき日和","etc",0,7,12,22,25],
-["Ever Sky Blue","mo",0,7,12,21,26],["極彩色","ag",0,7,12,21,26],["詩超絆","mygo",0,7,14,20,26],["ボクらの夏's☆ショーたいむっ！！","hhw",0,7,14,21,26],["ふぁいぶスマイル◯オールインっ！","hhw",0,7,12,20,27],["迷路日々","mygo",0,7,14,21,27],
+["Ever Sky Blue","mo",0,7,12,21,26],["極彩色","ag",0,7,12,21,26],["詩超絆","mygo",0,7,14,20,26,28],["ボクらの夏's☆ショーたいむっ！！","hhw",0,7,14,21,26],["ふぁいぶスマイル◯オールインっ！","hhw",0,7,12,20,27],["迷路日々","mygo",0,7,14,21,27],
 ["燦々","ag",0,11,16,24,28],["ほな！","pop",0,9,15,23,27],["チルドレンレコード(Re:boot)","ag",0,9,15,24,27],["音がえしのセレナーデ","mo",0,6,11,18,24],["Ave Mujica","ave",0,8,14,23,28],["祝福","mo",0,8,14,22,26],
 ["可愛くてごめん","etc",0,8,13,19,25],["エゴロック","hhw",0,8,14,23,28],["D-tecnoLife","ras",0,6,13,21,26],["サウダージ","ag",0,7,13,20,26],["ヒバナ-Reloaded-","ro",0,9,15,24,29],["トウキョウ・シャンディ・ランデヴ","pop",0,7,13,22,26],
-["Be born","etc",0,8,14,22,27],["影色舞","mygo",0,7,13,22,26],["歌いましょう鳴らしましょう","mygo",0,7,13,22,26],["THRONE OF ROSE","ro",0,9,14,21,27],["聖少女領域","etc",0,7,13,21,25],["猛独が襲う","mygo",0,7,14,21,25],
+["Be born","etc",0,8,14,22,27],["影色舞","mygo",0,7,13,22,26],["歌いましょう鳴らしましょう","mygo",0,7,13,22,26],["THRONE OF ROSE","ro",0,9,14,21,27],["聖少女領域","etc",0,7,13,21,25],["猛独が襲う","mygo",0,7,14,21,25,26],
 ["swim","mygo",0,8,14,23,26],["ヴィラン","ag",0,6,13,19,25],["everyday flower","pp",0,7,12,19,25],["BATTLE CRY","ras",0,7,13,21,27],["裸の勇者","ras",0,6,13,20,26],["That's why I'm here","ag",0,7,14,21,26],
-["テレキャスタービーボーイ","ag",0,9,15,23,26],["処救生","mygo",0,6,14,20,25],["Chu Chueen!","pop",0,7,14,24,28],["Merry Merry Thanks!!","mo",0,7,13,19,25],["東京テディベア","ro",0,6,12,20,26],["青春 To Be Continued","pop",0,7,14,21,25],
+["テレキャスタービーボーイ","ag",0,9,15,23,26,28],["処救生","mygo",0,6,14,20,25],["Chu Chueen!","pop",0,7,14,24,28],["Merry Merry Thanks!!","mo",0,7,13,19,25,25],["東京テディベア","ro",0,6,12,20,26,28],["青春 To Be Continued","pop",0,7,14,21,25],
 ["覚悟のLiberation","ro",0,7,13,20,26],["らいふ・いず・みゅーじかるっ♪♪♪","hhw",0,6,12,19,25],["擬態ごっこ","etc",0,7,13,21,27],["Stellar Stellar","etc",0,6,12,18,26],["粉雪","ag",0,7,12,18,22],["Overdose","mo",0,6,12,19,25],
 ["魔法少女とチョコレゐト","pp",0,7,13,20,26],["slash","ro",0,6,11,19,24],["私は最強","pop",0,7,12,20,25],["強風オールバック","hhw",0,6,13,19,25],["ホワイトノイズ","mygo",0,7,12,19,25],["カオスが極まる","ag",0,10,16,24,28],
 ["第ゼロ感","ras",0,6,12,19,25],["グッド・バイ","etc",0,7,13,21,27],["Radiate Warriors","pp",0,7,12,20,25],["Fleur","etc",0,7,12,19,25],["Ahoy!! 我ら宝鐘海賊団☆","etc",0,8,14,22,26],["Lioness' Pride","etc",0,7,12,19,25],
 ["合縁事変","etc",0,7,12,18,26],["A Sunset So Bright","ag",0,10,15,23,27],["どりーみんチュチュ","etc",0,8,13,19,24],["Ray of hope","ras",0,6,11,21,26],["輪符雨","mygo",0,7,13,20,25],["蒼穹へのトレイル","mo",0,9,14,20,26],
-["ドラマチック！アライブ","pp",0,9,12,20,26],["ReReReエボリューションず☆","pp",0,7,12,19,25],["VIOLET LINE","ro",0,8,14,24,29],["Always recall.","ro",0,7,14,20,27],["誓いのWingbeat","mo",0,11,16,25,29],["アイドル","pp",0,9,14,21,25],
+["ドラマチック！アライブ","pp",0,9,12,20,26],["ReReReエボリューションず☆","pp",0,7,12,19,25],["VIOLET LINE","ro",0,8,14,24,29],["Always recall.","ro",0,7,14,20,27],["誓いのWingbeat","mo",0,11,16,25,29,30],["アイドル","pp",0,9,14,21,25],
 ["青のすみか","ag",0,8,12,20,25],["乙女解剖","ro",0,8,13,19,25],["ノンブレス・オブリージュ","mygo",0,9,14,21,26],["きゅうくらりん","hhw",0,8,14,22,28],["かくれんぼ","mo",0,9,13,19,25],["ボッカデラベリタ","ras",0,6,12,19,26],
 ["怪獣の花唄","pop",0,7,13,20,25],["「僕は...」","mygo",0,6,13,19,25],["トレモロアイズ","pop",0,7,13,19,24],["むすんでわらって","hhw",0,6,12,20,26],["両翼のBrilliance","mo",0,7,14,20,26],["Life on the Lotus","ras",0,7,13,21,27],
-["フレっとパレットFight Song!!","pp",0,7,13,19,25],["トリドリ＊パレット","pp",0,8,13,20,24],["メランコリックララバイ","mo",0,8,14,21,25],["V.I.P MONSTER","ras",0,8,14,23,28],["サンバロハッピ〜！","hhw",0,6,12,19,25],["SOUVENIR","pop",0,6,13,20,25],
+["フレっとパレットFight Song!!","pp",0,7,13,19,25],["トリドリ＊パレット","pp",0,8,13,20,24],["メランコリックララバイ","mo",0,8,14,21,25],["V.I.P MONSTER","ras",0,8,14,23,28,29],["サンバロハッピ〜！","hhw",0,6,12,19,25],["SOUVENIR","pop",0,6,13,20,25],
 ["Floral Haven","ro",0,9,14,22,27],["逆光","ag",0,6,12,19,26],["Glowing After","ag",0,7,13,21,26],["Wreath of Brave","mo",0,6,13,21,26],["ギミー！レボリューション","hhw",0,9,13,21,25],["雨上がり、キミと","pop",0,7,12,20,26],
 ["SOULSOUP","ras",0,7,13,22,26],["Sage der Rosen","ro",0,8,12,23,26],["ココ☆ナツ","pp",0,8,14,20,26],["礎の花冠","ro",0,7,15,21,26],["Listen to Smile!","hhw",0,7,12,19,24],["Surges","etc",0,7,12,24,27],
 ["With〜きみとわたしたちの物語〜","pp",0,7,15,19,25],["Start as Usual","ag",0,7,14,21,26],["Bad Kids All Bet","ras",0,7,12,20,25],["名無声","mygo",0,7,13,20,27],["花咲く未来に","pop",0,6,12,21,25],["ちゅ、多様性。","pop",0,6,13,20,25],
 ["勇者","mo",0,6,12,20,25],["オトナブルー","pp",0,7,12,20,25],["人マニア","ro",0,7,12,20,26],["クラクラ","hhw",0,7,13,20,26],["Bling-Bang-Bang-Born","ras",0,7,14,21,26],["カゲロウデイズ","ag",0,7,13,22,26],
 ["雑踏、僕らの街","mygo",0,9,15,24,28],["輪舞-revolution","mo",0,7,12,19,25],["過惰幻","mygo",0,5,11,18,23],["ティリカモニカリラ","mo",0,8,14,19,27],["サインはB","pp",0,7,14,23,26],["FRONTIER FANTASIA","ro",0,7,13,20,26],
 ["ファタール","ro",0,7,14,22,26],["すきっちゅーの！","pp",0,8,13,19,25],["ハイタッチ／＼びりーばーず☆","hhw",0,7,14,20,25],["歩拾道","mygo",0,6,12,19,23],["DOKI DOKI SCARY","pop",0,7,12,21,26],["遥か彼方","mygo",0,8,14,21,26],
-["ホワイト ノスタルジア","pp",0,7,12,20,24],["“Say cheese!!!!!”","ag",0,7,14,22,26],["VIVID FIRST TIME","ras",0,7,13,23,26],["Subtitle","mygo",0,6,12,18,24],["迷星叫(パラレルver.)","etc",0,6,13,19,26],["TARINAI","pop",0,8,15,21,27],
+["ホワイト ノスタルジア","pp",0,7,12,20,24],["“Say cheese!!!!!”","ag",0,7,14,22,26],["VIVID FIRST TIME","ras",0,7,13,23,26],["Subtitle","mygo",0,6,12,18,24],["迷星叫(パラレルver.)","etc",0,6,13,19,26],["TARINAI","pop",0,8,15,21,27,28],
 ["愛包ダンスホール","etc",0,8,13,22,26],["WELCOME TO PANDEMONIUM","ras",0,7,13,22,26],["幾億光年","etc",0,7,12,19,24],["Tempest","mo",0,9,15,24,28],["シカ色デイズ","etc",0,7,12,22,25],["STEP by STEP UP↑↑↑↑","pop",0,7,13,20,25],
 ["悪魔の子","etc",0,5,11,18,23],["マルカリアンチェイン","etc",0,6,11,19,24],["KiLLKiSS","ave",0,8,15,24,28],["Blessing Chord(パラレルver.)","etc",0,8,14,21,26],["Georgette Me, Georgette You","ave",0,7,12,19,25],["JUST THE WAY I AM","ras",0,9,15,24,27],
 ["Steer to Utopia","mo",0,8,14,24,28],["れっつ・スマイル・すとり〜みんぐっ♪","hhw",0,8,13,21,26],["Grateful Melting","ro",0,7,12,21,26],["花笑みのデュオ","ag",0,7,14,23,27],["春日影","etc",0,7,13,19,24],["音一会","mygo",0,9,13,22,26],
 ["とっておきAnswer","pop",0,8,13,23,26],["Imprisoned XII","ave",0,6,11,19,24],["Crucifix X","ave",0,7,12,20,25],["HOWLING AMBITION","ras",0,7,13,22,26],["はいよろこんで","hhw",0,7,12,21,26],["ひとりじゃないんだから(パラレルver.)","etc",0,7,13,20,25],
 ["最上級にかわいいの！","pp",0,7,12,22,25],["オレンジ (Afterglow)","ag",0,7,12,22,25],["Reweave","ro",0,8,14,23,27],["フィクション","pop",0,9,12,22,26],["第六感","ras",0,7,12,21,25],["だれかの心臓になれたなら","mygo",0,9,13,23,26],
-["えがおのオーケストラっ！(パラレルver.)","etc",0,6,11,18,23],["八芒星ダンス","ave",0,8,13,22,27],["聿日箋秋","mygo",0,8,13,21,25],["焚音打","mygo",0,11,16,24,28],["顔","ave",0,7,12,21,26],["天球(そら)のMúsica","ave",0,8,13,22,27],
+["えがおのオーケストラっ！(パラレルver.)","etc",0,6,11,18,23],["八芒星ダンス","ave",0,8,13,22,27],["聿日箋秋","mygo",0,8,13,21,25],["焚音打","mygo",0,11,16,24,28,30],["顔","ave",0,7,12,21,26],["天球(そら)のMúsica","ave",0,8,13,22,27],
 ["デイオフ・ラフ・ラブ・サンクス","pp",0,7,13,19,25],["again","mo",0,7,12,22,26],["Second to None","ro",0,10,15,24,27],["やっほー！いっぽ！わんだふぉー！","hhw",0,8,13,23,26],["Portray Empathy","mo",0,7,14,20,26],["REIGNING","ras",0,8,14,21,26],
 ["Y.O.L.O！！！！！(パスパレver.)","pp",0,9,14,23,28],["Bunny Girl","ag",0,7,14,19,25],["Dazzle the Destiny","ro",0,8,14,21,27],["最高到達点","hhw",0,7,12,19,24],["潜在表明","mygo",0,6,13,20,25],["雪華は無常に微笑む","etc",0,7,13,20,25],
 ["Against the Light","ag",0,9,15,23,27],["Tomorrow’s Door","pop",0,7,13,22,25],["愛唄","ag",0,6,11,19,24],["Polyphonyscape","mo",0,7,12,22,27],["ロケットサイダー","pop",0,8,13,23,27],["黒のバースデイ","ave",0,9,14,23,27],
@@ -1367,14 +1426,14 @@ const BASE_GP=[
 ["Color of Us","mo",0,8,12,22,26],["往欄印","mygo",0,9,15,24,28],["スタ〜リング ☆じぶん☆","hhw",0,7,13,21,26],["とーくとぅみー・とーくとぅゆー","hhw",0,7,15,22,28],["百花繚乱","ras",0,8,14,22,26],["スキ×すき×カラフリィ","pp",0,7,12,19,24],
 ["Resonant Strings","mo",0,8,14,24,27],["'FIGHT' ADDICT","ras",0,8,14,22,26],["Feel so good!","ag",0,7,14,23,26],["季節は次々死んでいく","ag",0,7,13,21,26],["ビューティ・フォー","mo",0,9,14,24,27],["オン・ザ・フロントライン","mo",0,7,13,23,27],
 ["BROKEN GAMES","ras",0,7,12,20,25],["恋愛サーキュレーション","pp",0,6,11,19,24],["Fallen","ro",0,9,14,24,27],["怪獣","hhw",0,7,13,21,25],["POP IN 2","pop",0,7,13,22,26],["エガクミライ","mygo",0,6,12,18,24],
-["Velonica","mygo",0,7,12,20,26],["Masquerade Rhapsody Request","ave",0,8,14,22,27],["Part of the Life","ag",0,7,12,22,26],["BIBIBABI BRAVER","ras",0,7,13,23,27],["元祖！バンドリちゃんのテーマ","etc",0,8,13,24,28],["世界中の青空をあつめて","pop",0,7,12,22,26],
+["Velonica","mygo",0,7,12,20,26],["Masquerade Rhapsody Request","ave",0,8,14,22,27],["Part of the Life","ag",0,7,12,22,26],["BIBIBABI BRAVER","ras",0,7,13,23,27],["元祖！バンドリちゃんのテーマ","etc",0,8,13,24,28,29],["世界中の青空をあつめて","pop",0,7,12,22,26],
 ["きみCharmin'","pp",0,7,11,20,24],["Sincerely","ro",0,7,12,19,24],["じょいふる","etc",0,7,12,21,26],["♡桃色片想い♡","etc",0,7,12,19,24],["Fear Nothing","ro",0,8,13,23,26],["白い雪のプリンセスは","mo",0,7,13,22,27],
 ["まぶしいねっ☆ そのえがお！","hhw",0,7,12,19,24],["恋人がサンタクロース","pop",0,7,12,20,24],["スマイリーキャロル","hhw",0,8,13,22,26],["ミラクルペイント","hhw",0,7,14,23,26],["Singer","etc",0,7,14,22,26],["手を叩け今ここで祈るだけ願うだけ","etc",0,7,13,22,26],
 ["端程山","mygo",0,7,12,20,25],["Drown Out the Noise and Push Through the Trash","ras",0,8,14,23,28],["I wonder","etc",0,6,12,19,25],["マツケンサンバII","hhw",0,6,12,20,24],["Same Blue","etc",0,7,13,21,26],["デビルじゃないもん","etc",0,7,12,21,26],
 ["イケナイ太陽","etc",0,7,12,19,25],["きゅ〜まい＊flower(パラレルver.)","etc",0,9,14,21,26],["Determination Symphony(パラレルver.)","etc",0,7,13,23,27],["熱色スターマイン(パラレルver.)","etc",0,10,14,22,26],["Shining Leaves","mo",0,7,12,19,25],["START!! True dreams","pop",0,7,12,20,25],
 ["RUNAWAY STAR","ras",0,7,13,23,27],["Choco Typhooooon!!","ag",0,7,14,22,27],["どきどきデエト","pop",0,7,12,21,25],["Mystic Light Quest","etc",0,8,13,22,27],["Wonder Night Land","etc",0,7,12,20,26],["Talk to My Tone","ro",0,5,11,19,24],
 ["Thanks to you.","pp",0,6,12,20,26],["かぽーんっと極楽☆ 湯〜とぴあ！","hhw",0,8,13,22,27],["MATSURI BAYASHI","pop",0,6,12,21,26],["メロウ","mo",0,7,12,19,25],["DAY×DAY","ag",0,8,13,21,26],["革命道中","ras",0,7,12,20,26],
-["HONEY","ro",0,6,11,20,25],["金曜日のおはよう","pp",0,7,12,20,25],["許婚っきゅん","hhw",0,7,13,20,25],["過去を喰らう","mygo",0,7,14,23,27],["Game Changer","pop",0,12,16,25,29],["COMIC PANIC!!!(パラレルver.)","etc",0,11,15,21,26],
+["HONEY","ro",0,6,11,20,25],["金曜日のおはよう","pp",0,7,12,20,25],["許婚っきゅん","hhw",0,7,13,20,25],["過去を喰らう","mygo",0,7,14,23,27],["Game Changer","pop",0,12,16,25,29,30],["COMIC PANIC!!!(パラレルver.)","etc",0,11,15,21,26],
 ["灼熱 Bonfire!(パラレルver.)","etc",0,7,13,21,26],["Painting New Dawn","mo",0,7,12,21,26],["ときめきエクスペリエンス！ (月島まりなver.)","etc",0,7,13,20,25],["ヒカリへ","pp",0,7,12,19,22],["証は赫く","ag",0,8,13,24,28],["WHAT AN EXPLOSION","ras",0,8,15,24,28],
 ["絶対零度","ras",0,9,15,24,28],["舞台に立って","pop",0,8,13,21,25],["XV","ro",0,7,12,21,26],["超最強","pp",0,6,11,20,24],["ランデヴー","ag",0,6,11,18,24],["無路矢","mygo",0,7,12,18,25],
 ["ココロのちず","hhw",0,7,12,19,25],["胡蝶翔る星月夜","mo",0,7,12,22,26],["Come to see YOU!!","pp",0,7,12,20,25],["ほれぼれっ☆すまいるゴール！","hhw",0,7,14,20,25],["Amore","pop",0,7,14,20,24],["who we aRe","ro",0,8,14,22,26],
@@ -1403,7 +1462,7 @@ st.feel=st.feel||{};st.ftype=st.ftype||{};
 let brush="info",band="all",q="",d=3,hist=[],sortBy="band",lvOrder="desc",kind="all",bview="",stf="all";
 try{const v=localStorage.getItem(KEY+"-view");if(v==="tile"||v==="list")bview=v}catch(e){}
 try{const o=JSON.parse(localStorage.getItem(KEY+"-sort"));if(o){sortBy=o.s||sortBy;lvOrder=o.l||lvOrder;kind=o.k||kind}}catch(e){}
-try{const v=+localStorage.getItem(KEY+"-d");if(v>=0&&v<4&&localStorage.getItem(KEY+"-d")!==null)d=v}catch(e){}
+try{const v=+localStorage.getItem(KEY+"-d");if(v>=0&&v<ND&&localStorage.getItem(KEY+"-d")!==null)d=v}catch(e){}
 /* ---- 한국어 · 초성 검색 ---- */
 const KO={"HAMUTAROU TOTTOKOUTA":"하무타로 돗토코우타,햄토리 똣토코우타,ハム太郎 とっとこうた,ハム太郎とっとこうた,hamutaro,hamtaro","Beautiful Fin":"뷰티풀 핀,아름다운 지느러미,美しい鰭,うつくしいひれ,우츠쿠시이 히레","Henceforth":"헨스포스,헨스포쓰,henceforth,오렌지스타,orangestar","黒のバースデイ(MyGO!!!!! ver.)":"검은 버스데이 (MyGO!!!!! ver.),검은 버스데이 마이고,쿠로노 바스데이 (MyGO!!!!! ver.)","潜在表明(Ave Mujica ver.)":"잠재표명 (Ave Mujica ver.),잠재표명 아베무지카,센자이효메이 (Ave Mujica ver.)","オーバーライド":"오버라이드 (일가 Dumb Rock! cover),오버라이드,override,아사히,일가","ライド・オン・プライド！":"라이드 온 프라이드!,ライドオンプライド,ride on pride","ずうっといっしょ！":"쭈욱 함께!,ずっといっしょ,zuutto issho","叶有灯":"캔들,candle","DIVINE":"디바인,divine","迷星叫":"미성규,마요이우타,헤매는 별","壱雫空":"한 방울,히토시즈쿠,일하공","碧天伴走":"벽천반주,푸른 하늘,헤키텐반소","影色舞":"영색무,카게이로마이,그림자 춤","潜在表明":"잠재표명,센자이효메이","音一会":"음일회,오토이치에","春日影(MyGO!!!!! ver.)":"봄볕 (MyGO!!!!! ver.),봄볕 마이고,하루히카게 (MyGO!!!!! ver.),하루히카게 마이고","詩超絆":"시초반,우타코바나","迷路日々":"미로일일,미로,메이로히비","無路矢":"무로시,무로야","名無声":"명무성,이름 없는 목소리,나나시","歩拾道":"보습도","端程山":"단정산","砂寸奏":"사촌주,사스라이,방랑","焚音打":"분음타,타네비,불씨","聿日箋秋":"율일전추,일일천추,이치지츠센슈","往欄印":"왕래,오라이","証命讃歌":"증명찬가,쇼메이산카","世点彩":"세피아,세점채","回層浮":"회층부","春日影":"봄볕,하루히카게,크라이식","ないものねだり":"생떼부리기,없는 것 투정,나이모노네다리","青春コンプレックス":"청춘 콤플렉스,세이슌 콤플렉스","シャルル":"샤를","ホワイトノイズ":"화이트 노이즈","空に歌えば":"하늘에 노래하면,소라니 우타에바","過去を喰らう":"과거를 먹다,과거를 삼키다","ノンブレス・オブリージュ":"논브레스 오블리주","Ave Mujica":"아베 무지카,아베무지카","KiLLKiSS":"킬키스,킬 키스","Imprisoned XII":"임프리즌드","Crucifix X":"크루시픽스","八芒星ダンス":"팔망성 댄스,팔망성","顔":"얼굴,카오","天球(そら)のMúsica":"천구의 무지카,소라노 무지카","Symbol I : △":"심볼 1,심볼1","Symbol II : 🜁":"심볼 2,심볼2","Symbol III : ▽":"심볼 3,심볼3","Symbol IV : 🜃":"심볼 4,심볼4","Ether":"에테르,이더","黒のバースデイ":"검은 버스데이,쿠로노 바스데이","Choir 'S' Choir":"콰이어스 콰이어,콰이어","Mas?uerade Rhapsody Re?uest":"마스커레이드 랩소디 리퀘스트,마스커레이드","碧い瞳の中に":"푸른 눈동자 속에","The Whole Blue World":"더 홀 블루 월드","神の名を":"신의 이름을","ふたつの月 ~Deep Into The Forest~":"두 개의 달,후타츠노 츠키","堕天":"타천,다텐","残酷な天使のテーゼ":"잔혹한 천사의 테제","暗黒天国":"암흑천국","KINGS":"킹스","ファタール":"파탈","怪物":"괴물,카이부츠","Abracadabra":"아브라카다브라","†animaるパーティ†開催中†":"아니마루 파티 개최중,아니마루 파티","エンプティパペット":"엠프티 퍼펫","限界現実サバイブ天使":"한계현실 서바이브 천사","ビッグマウス":"빅 마우스,빅마우스","夢現妄想世界":"몽현망상세계","コハク":"코하쿠,호박","真夜中遊園地":"한밤중 유원지","チューニング":"튜닝","超惑星Xへの旅":"초행성 X로의 여행","TearJerker":"티어저커","Face The Next":"페이스 더 넥스트","in my words":"인 마이 워즈","愛は衝動":"사랑은 충동","これはぼくたちの生存のあらすじ":"이것은 우리들이 살아남는 줄거리","うちゅうのふしぎ":"우주의 신비","夢我夢中":"꿈에 푹 빠져,무가무추","新人類は仮想世界の夢を見るか？":"신인류는 가상세계의 꿈을 꾸는가,신인류","KEEP ON":"킵 온","オリオンをなぞる":"오리온을 덧그리다,오리온","唱":"쇼,창","UNDEAD":"언데드","六兆年と一夜物語":"육조 년과 하룻밤 이야기","ちゅ、多様性。":"츄 다양성","起死開戦":"기사개전","カーネーションの咲く日に":"카네이션이 피는 날에,카네이션","鳴らす":"울림,나라스","everscape":"에버스케이프","Odd Dice":"오드 다이스","反照は背理":"반조는 배리","ロウワー":"로워","Pretender":"프리텐더","青のすみか":"푸르름이 사는 곳,푸른 보금자리,아오노 스미카","unravel":"언래블","Stellar Stellar":"스텔라 스텔라","ドラマツルギー":"드라마투르기","ホーミー・タイッ！！":"호미 타이","ピースフル・ピーシーズ！":"피스풀 피시즈","Keep on Riddim":"킵 온 리딤","ジャイアント・キラー・チューン":"자이언트 킬러 튠","アイライク・ユアライク":"아이 라이크 유어 라이크","イケナイ太陽":"이케나이 타이요,안 되는 태양","革命道中":"혁명도중","Mela!":"멜라","サムライハート(Some Like It Hot!!)":"사무라이 하트","微笑みの爆弾":"미소의 폭탄","ハレ晴レユカイ":"하레하레 유카이,맑음맑음 유쾌"};
 const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
@@ -1450,7 +1509,7 @@ function render(){
   document.documentElement.style.setProperty("--d",DIFFS[d][1]);
   $("diffs").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===d));
   $("sTitle").textContent=DIFFS[d][0]+" 달성 현황";
-  const f=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
+  const f=all().filter(s=>s.L[d]&&(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
   const R=s=>st.rec[s.n+"|"+d]||0,SOK=s=>{const v=R(s);return stf==="none"?v===0:stf==="nofc"?v<2:stf==="noap"?v<3:true},fb=f.filter(SOK);
   const lvs=[...new Set(fb.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
   const A=s=>(st.acc||{})[s.n+"|"+d]||0,bi=Object.keys(BANDS),F=s=>FL(s.n+"|"+d)||9;
@@ -1496,7 +1555,7 @@ $("lvOrder").addEventListener("change",e=>{lvOrder=e.target.value;sortSave();ren
 let cascade=false;try{cascade=localStorage.getItem(KEY+"-cascade")==="1"}catch(e){}
 const LBL=["미기록","클리어","FC","AP"];
 function setRec(n,di,v){const id=n+"|"+di;if(v)st.rec[id]=v;else delete st.rec[id];
-  if(cascade&&v>=2)for(let k=0;k<di;k++){const j=n+"|"+k;if((st.rec[j]||0)<v)st.rec[j]=v}}
+  if(cascade&&v>=2&&di<4)for(let k=0;k<di;k++){const j=n+"|"+k;if((st.rec[j]||0)<v)st.rec[j]=v}}
 let tt;function toast(m,noUndo){$("toastT").textContent=m;$("toastU").hidden=!!noUndo;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4000)}
 function undo(){if(!hist.length)return false;st=JSON.parse(hist.pop());save();render();iRender();fRender();if(!$("chartView").hidden){profile();charts()}return true}
 $("toastU").addEventListener("click",()=>{undo();$("toast").hidden=true});
@@ -1516,7 +1575,7 @@ function detRender(){const s=all().find(x=>x.n===detN);if(!s){$("det").hidden=tr
   {const k=JP.test(s.n)?koName(s.n):"",a=nameKo&&k?k:s.n,b=nameKo&&k?s.n:k;$("detNm").innerHTML=esc(a)+(b?`<small class="detKo">${esc(b)}</small>`:"")}
   const added=GAME==="gp"?"":s.t?(typeof s.t==="number"?new Date(s.t).toISOString().slice(0,10):s.t)+" 추가":"출시 때부터";
   $("detMeta").innerHTML=`<span class="dot" style="background:${bc}"></span>${esc(BANDS[s.b][0])}${GAME==="gp"?"":` · ${s.c?"커버":"오리지널"} · ${added}`}${isNew(s)?' <span class="nw">NEW</span>':""}`;
-  $("detRows").innerHTML=DIFFS.map(([dn,dc],k)=>{const id=s.n+"|"+k,v=st.rec[id]||0,ac=(st.acc||{})[id],fl=FL(id),pt=v>=2?Math.round(s.L[k]*RMUL[v]):0;
+  $("detRows").innerHTML=DIFFS.map(([dn,dc],k)=>{if(!s.L[k])return "";const id=s.n+"|"+k,v=st.rec[id]||0,ac=(st.acc||{})[id],fl=FL(id),pt=v>=2?Math.round(s.L[k]*RMUL[v]):0;
     return `<div class="detRow${k===d?" cur":""}" style="--dc:${dc}"><div class="detH"><b>${dn}</b><span class="detLv">Lv ${s.L[k]}</span><span>${nt[k]?nt[k].toLocaleString()+" 노트":GAME==="gp"?"":"노트 수 모름"}</span></div>
       <div class="detSeg" role="group" aria-label="${dn} 기록">${["미기록","C","FC","AP"].map((t,x)=>`<button data-k="${k}" data-v="${x}" class="sv${x}" aria-pressed="${x===v}">${t}</button>`).join("")}</div>
       <div class="detS"><span>최고 정확도 <b>${ac!=null?ac.toFixed(2)+"%":"—"}</b></span><span>체감 <b>${fl?FEEL[fl]:"—"}</b></span><span>R 점수 <b>${pt||"—"}</b></span></div></div>`}).join("");
@@ -1583,13 +1642,13 @@ $("iCascade").checked=cascade;
 function iRender(){
   if($("inputView").hidden)return;
   let f=all().filter(s=>(iBand==="all"||s.b===iBand)&&kindOk(s,iKind)&&SM(s.n,iQ));
-  const R=(s,k)=>st.rec[s.n+"|"+k]||0,P=s=>[0,1,2,3].reduce((a,k)=>a+R(s,k),0);
+  const R=(s,k)=>st.rec[s.n+"|"+k]||0,P=s=>DIFFS.map((_,k)=>k).reduce((a,k)=>a+R(s,k),0);
   const C={game:(a,b)=>a.L[3]-b.L[3]||gi(a)-gi(b),name:(a,b)=>a.n.localeCompare(b.n,"ja"),lv3:(a,b)=>b.L[3]-a.L[3],lv3a:(a,b)=>a.L[3]-b.L[3],lv2:(a,b)=>b.L[2]-a.L[2],
     todo:(a,b)=>(R(a,3)?1:0)-(R(b,3)?1:0)||b.L[3]-a.L[3],best:(a,b)=>R(b,3)-R(a,3)||b.L[3]-a.L[3],prog:(a,b)=>P(a)-P(b)||b.L[3]-a.L[3]}[iSort];
   if(C)f=f.slice().sort(C);
   $("iCount").textContent=`${f.length}곡`;
   $("iFltSum").textContent=[$("iBand").options[$("iBand").selectedIndex].text,$("iKind").options[$("iKind").selectedIndex].text,$("iSort").options[$("iSort").selectedIndex].text,iQ?`"${iQ}"`:""].filter(Boolean).join(" · ");
-  $("iList").innerHTML=f.length?f.map(s=>`<div class="irow"><span class="nm">${ijk(s)}<span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(DN(s.n))}</span>${isNew(s)?'<span class="nw">NEW</span>':""}</span>${s.L.map((l,di)=>{const v=st.rec[s.n+"|"+di]||0;
+  $("iList").innerHTML=f.length?f.map(s=>`<div class="irow"><span class="nm">${ijk(s)}<span class="dot" style="background:${BANDS[s.b][1]}"></span><span>${esc(DN(s.n))}</span>${isNew(s)?'<span class="nw">NEW</span>':""}</span>${DIFFS.map((_,di)=>{const l=s.L[di],v=st.rec[s.n+"|"+di]||0;if(!l)return `<span class="st none" aria-hidden="true"></span>`;
     return `<button class="st s${v}" data-n="${esc(s.n)}" data-d="${di}" aria-label="${esc(DN(s.n))} ${DIFFS[di][0]} 레벨 ${l} ${LBL[v]}"><b>${v?TAG[v]:l}</b><small>${v?"Lv."+l:"–"}</small></button>`}).join("")}</div>`).join(""):`<p class="empty">조건에 맞는 곡이 없어요.</p>`;
 }
 $("iList").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const n=b.dataset.n,di=+b.dataset.d,cur=st.rec[n+"|"+di]||0;
@@ -1690,7 +1749,7 @@ calc();
 function charts(){
   const songs=all(),acc=st.acc||{};
   $("charts").innerHTML=DIFFS.map(([dn,dc],di)=>{
-    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b);
+    const lvs=[...new Set(songs.filter(s=>s.L[di]).map(s=>s.L[di]))].sort((a,b)=>a-b);
     let tc=[0,0,0,0];
     const cols=lvs.map(l=>{const g=songs.filter(s=>s.L[di]===l),c=[0,0,0,0],as=[];
       g.forEach(s=>{const id=s.n+"|"+di;c[st.rec[id]||0]++;if(acc[id])as.push(acc[id])});c.forEach((v,i)=>tc[i]+=v);
@@ -1711,7 +1770,7 @@ function profile(){
   $("pR").textContent=playerR();
   const songs=all(),row=(min)=>DIFFS.map((_,di)=>`<td>${songs.filter(s=>(st.rec[s.n+"|"+di]||0)>=min).length}</td>`).join("");
   $("sumB").innerHTML=`<tr><th><span class="bd p" title="ALL PERFECT">P</span></th>${row(3)}</tr><tr><th><span class="bd f" title="FULL COMBO (AP 포함)">F</span></th>${row(2)}</tr><tr><th><span class="bd c" title="CLEAR (FC·AP 포함)">C</span></th>${row(1)}</tr>`;
-  $("sumF").innerHTML=`<tr><th>All</th>${DIFFS.map(()=>`<td>${songs.length}</td>`).join("")}</tr>`;
+  $("sumF").innerHTML=`<tr><th>All</th>${DIFFS.map((_,di)=>`<td>${songs.filter(s=>s.L[di]).length}</td>`).join("")}</tr>`;
 }
 for(const[k,id]of[["name","pName"],["rank","pRank"],["id","pId"]])$(id).addEventListener("input",e=>{P()[k]=e.target.value.trim();store()});
 /* 프로필 사진 위치 편집 */
@@ -1809,7 +1868,7 @@ function tile(c,x,y,T,s,im,o={}){
 const tileGrid=(n,LW,cols,gap)=>{const T=Math.floor((LW-gap*(cols-1))/cols);return{T,rows:Math.ceil(n/cols),H:Math.ceil(n/cols)*(T+CAPH+gap)-gap}};
 
 async function drawTier(){
-  const songs0=all().filter(s=>(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
+  const songs0=all().filter(s=>s.L[d]&&(band==="all"||s.b===band)&&kindOk(s,kind)&&SM(s.n,q));
   if(songs0.length>250&&!songs0.some(s=>st.rec[s.n+"|"+d]))throw new Error("기록한 곡이 없어요. 밴드를 고르거나 검색으로 곡을 줄인 뒤 저장해 주세요");
   const onlyRec=songs0.length>250&&songs0.some(s=>st.rec[s.n+"|"+d]),songs=onlyRec?songs0.filter(s=>st.rec[s.n+"|"+d]):songs0;
   const lvs=[...new Set(songs.map(s=>s.L[d]))].sort((a,b)=>lvOrder==="asc"?a-b:b-a);
@@ -1840,7 +1899,7 @@ async function drawTier(){
 
 /* 레이팅(비공식, 셐포스 방식): 채보 점수 = 레벨 × 배율 (FC 7.5, AP 8, 반올림), 베스트 30개 합계. 클리어는 제외 */
 const RMUL=[0,0,7.5,8],BEST_N=30;
-function bestList(){const out=[];for(const s of all())for(let k=0;k<4;k++){const v=st.rec[s.n+"|"+k]||0;if(v>=2)out.push({s,k,v,lv:s.L[k],pt:Math.round(s.L[k]*RMUL[v])})}
+function bestList(){const out=[];for(const s of all())for(let k=0;k<ND;k++){if(!s.L[k])continue;const v=st.rec[s.n+"|"+k]||0;if(v>=2)out.push({s,k,v,lv:s.L[k],pt:Math.round(s.L[k]*RMUL[v])})}
   return out.sort((a,b)=>b.pt-a.pt||b.lv-a.lv||b.v-a.v||a.k-b.k)}
 const playerR=()=>bestList().slice(0,BEST_N).reduce((a,b)=>a+b.pt,0);
 const loadImg=(src,cors)=>new Promise(r=>{if(!src)return r(null);const i=new Image();if(cors)i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";
@@ -1855,7 +1914,7 @@ async function drawProfile(){
   const STC=["",X.cl,X.fc,X.ap],STL=["","C","FC","AP"];
   const COLS=6,TG=16,TW=(IW-TG*(COLS-1))/COLS,TH=TW+74,BROWS=Math.max(1,Math.ceil(best.length/COLS));
   const HEAD=250,CARDS=252,CH=268,CHG=16,GAP=26;
-  const H=PD+HEAD+GAP+CARDS+GAP+CH*2+CHG+GAP+70+(best.length?44+bandExtra(best.map(b=>b.s),IW):0)+BROWS*(TH+TG)+80;
+  const H=PD+HEAD+GAP+CARDS+GAP+CH*Math.ceil(ND/2)+CHG*(Math.ceil(ND/2)-1)+GAP+70+(best.length?44+bandExtra(best.map(b=>b.s),IW):0)+BROWS*(TH+TG)+80;
   const{cv,c}=mkCv(W,H);
   const card=(x,y,w,h,col)=>{c.fillStyle=col||G.card;rrect(c,x,y,w,h,22);c.fill();c.strokeStyle="rgba(190,205,255,.26)";c.lineWidth=1.5;c.stroke()};
   // 배경
@@ -1868,7 +1927,7 @@ async function drawProfile(){
   else{c.fillStyle=G.mute;c.font=font(30,700);c.textAlign="center";c.fillText("♪",ax+AS/2,ay+AS/2+10)}c.restore();
   c.strokeStyle=G.pink;c.lineWidth=5;c.beginPath();c.arc(ax+AS/2,ay+AS/2,AS/2+5,0,7);c.stroke();
   const tx=ax+AS+36,RW=330,nameW=IW-(tx-PD)-RW-60;
-  c.textAlign="left";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("✦ OUR NOTES · PLAYER CARD",tx,y+72);
+  c.textAlign="left";c.fillStyle=G.pink;c.font=font(20,800);c.fillText(GAME==="gp"?"✦ GIRLS BAND PARTY · PLAYER CARD":"✦ OUR NOTES · PLAYER CARD",tx,y+72);
   c.fillStyle=G.ink;c.font=font(52,900);c.fillText(clip(c,p.name||"닉네임",nameW),tx,y+134);
   const t=st.updated?new Date(st.updated):null,z=n=>String(n).padStart(2,"0");
   c.fillStyle=G.mute;c.font=font(24);
@@ -1878,13 +1937,13 @@ async function drawProfile(){
   const rx=PD+IW-RW-34,ry=y+34,rh=HEAD-68;
   const rg=c.createLinearGradient(rx,ry,rx+RW,ry+rh);rg.addColorStop(0,G.violet);rg.addColorStop(1,G.pink);
   c.fillStyle=rg;rrect(c,rx,ry,RW,rh,20);c.fill();
-  c.fillStyle="#141b42";rrect(c,rx+4,ry+4,RW-8,rh-8,17);c.fill();
+  c.fillStyle=GAME==="gp"?"#f6e9fb":"#141b42";rrect(c,rx+4,ry+4,RW-8,rh-8,17);c.fill();
   c.textAlign="center";c.fillStyle=G.pink;c.font=font(20,800);c.fillText("PLAYER R",rx+RW/2,ry+46);
   c.fillStyle=G.ink;c.font=fontN(92,800);c.fillText(R.toLocaleString(),rx+RW/2,ry+122);
   c.fillStyle=G.mute;c.font=font(17);c.fillText(`베스트 ${BEST_N}채보 합 · 비공식`,rx+RW/2,ry+rh-22);
   y+=HEAD+GAP;
   // ---- 난이도 카드 4장
-  const CW4=(IW-TG*3)/4;
+  const CW4=(IW-TG*(ND-1))/ND;
   DIFFS.forEach(([dn,dc],i)=>{
     const x=PD+i*(CW4+TG);card(x,y,CW4,CARDS);
     c.save();rrect(c,x,y,CW4,CARDS,22);c.clip();c.fillStyle=dc;c.fillRect(x,y,CW4,10);c.restore();
@@ -1905,13 +1964,13 @@ async function drawProfile(){
     const px=PD+(di%2)*(PW+CHG),py=y+Math.floor(di/2)*(CH+CHG);card(px,py,PW,CH);
     c.textAlign="left";c.fillStyle=dc;c.font=font(20,900);c.fillText(dn,px+22,py+38);const dw=c.measureText(dn).width;
     c.fillStyle=G.mute;c.font=font(15);c.fillText("레벨별 달성",px+22+dw+12,py+38);
-    const lvs=[...new Set(songs.map(s=>s.L[di]))].sort((a,b)=>a-b),gx=px+22,gw=PW-44,gy=py+58,gh=CH-58-44;
+    const lvs=[...new Set(songs.filter(s=>s.L[di]).map(s=>s.L[di]))].sort((a,b)=>a-b),gx=px+22,gw=PW-44,gy=py+58,gh=CH-58-44;
     const slot=gw/lvs.length,bw=Math.min(34,slot*.68);
     lvs.forEach((l,i)=>{const g=songs.filter(s=>s.L[di]===l),k=[0,0,0,0];g.forEach(s=>k[st.rec[s.n+"|"+di]||0]++);
       const cx=gx+slot*i+slot/2,x0=cx-bw/2;c.fillStyle=G.card2;rrect(c,x0,gy,bw,gh,6);c.fill();
       c.save();rrect(c,x0,gy,bw,gh,6);c.clip();let yy=gy+gh;[[3,X.ap],[2,X.fc],[1,X.cl]].forEach(([v,col])=>{const h=gh*k[v]/g.length;c.fillStyle=col;c.fillRect(x0,yy-h,bw,h);yy-=h});c.restore();
       c.textAlign="center";c.fillStyle=G.mute;c.font=font(slot<30?13:15,700);c.fillText(l,cx,gy+gh+24)})});
-  y+=CH*2+CHG+GAP;
+  y+=CH*Math.ceil(ND/2)+CHG*(Math.ceil(ND/2)-1)+GAP;
   // ---- 베스트 33
   c.textAlign="left";c.fillStyle=G.ink;c.font=fontN(44,800);c.fillText(`BEST ${BEST_N}`,PD,y+40);const bw0=c.measureText(`BEST ${BEST_N}`).width;
   c.fillStyle=G.mute;c.font=font(18);c.fillText(`FC · AP 채보 중 점수 높은 순  ·  점수 = 레벨 × (FC 7.5 · AP 8)`,PD+bw0+18,y+38);
@@ -2076,12 +2135,12 @@ async function unpackShare2(code){
 }
 /* v3: v2와 같은 정보 전부 + 같은 레벨끼리 모이게 순서를 고정(레벨이 나중에 바뀌어도 링크는 그대로) + 정확도 짧게. 새 곡은 뒤에 붙음 */
 const SORD=[[20,37,43,61,68,84,86,92,96,97,3,4,6,10,11,13,23,24,40,41,45,46,48,49,53,58,62,72,83,85,95,1,2,8,18,21,25,26,27,30,32,33,34,50,51,52,54,57,65,66,69,71,75,78,80,81,87,90,93,98,99,5,9,15,16,17,19,22,28,29,31,35,36,38,39,56,59,63,64,70,73,76,77,79,88,94,0,47,55,60,67,74,82,91,12,14,42,44,89,7],[37,43,10,68,85,96,3,6,15,20,31,33,36,39,45,46,52,61,84,95,2,8,23,30,49,50,53,54,56,58,71,72,73,93,97,98,0,5,9,12,13,17,18,19,21,22,24,26,28,29,35,38,40,41,44,48,51,57,62,64,66,70,75,76,77,79,83,86,87,88,94,1,7,27,47,55,59,60,63,65,67,74,78,80,90,91,92,99,4,14,16,25,32,34,42,69,81,89,11,82],[6,37,43,20,23,31,68,71,85,8,9,15,18,30,32,33,38,48,50,51,52,57,61,73,84,93,94,95,96,97,98,99,3,4,5,24,34,39,41,45,46,47,53,55,63,64,66,79,86,87,88,2,7,11,12,26,35,44,54,56,58,59,65,69,72,76,83,0,10,13,19,22,27,36,40,49,62,74,78,80,90,92,1,21,28,29,60,75,77,17,25,42,70,81,89,91,14,16,67,82],[6,23,37,43,85,94,20,30,68,84,4,9,11,31,48,61,72,73,92,95,96,97,99,12,13,18,24,33,38,50,57,64,66,74,76,86,98,0,3,5,10,15,19,21,22,26,34,36,41,46,49,51,52,53,59,63,65,71,79,87,93,7,17,25,27,32,35,39,40,45,47,54,55,58,60,62,69,75,78,83,88,89,90,1,2,8,28,44,56,67,70,91,16,29,42,77,80,81,82,14]];
-const ordOf=(k,N)=>{const o=SORD[k].filter(i=>i<N);for(let i=SORD[k].length;i<N;i++)o.push(i);return o};
+const ordOf=(k,N)=>{const sd=GAME==="gp"?[]:SORD[k];const o=sd.filter(i=>i<N);for(let i=sd.length;i<N;i++)o.push(i);return o};
 function coreBytes(){
   const N=BASE.length,b=[N];
-  const plane=m=>{for(let k=0;k<4;k++){const o=ordOf(k,N);for(let i=0;i<N;i+=4){let v=0;for(let q=0;q<4&&i+q<N;q++)v|=((m[BASE[o[i+q]][0]+"|"+k]||0)&3)<<(q*2);b.push(v)}}};
+  const plane=m=>{for(let k=0;k<ND;k++){const o=ordOf(k,N);for(let i=0;i<N;i+=4){let v=0;for(let q=0;q<4&&i+q<N;q++)v|=((m[BASE[o[i+q]][0]+"|"+k]||0)&3)<<(q*2);b.push(v)}}};
   plane(st.rec);plane(st.feel||{});
-  const ac=[];for(let k=0;k<4;k++)BASE.forEach((r,i)=>{const a=(st.acc||{})[r[0]+"|"+k];if(a)ac.push([k*N+i,Math.max(0,Math.min(10000,Math.round(a*100)))])});
+  const ac=[];for(let k=0;k<ND;k++)BASE.forEach((r,i)=>{const a=(st.acc||{})[r[0]+"|"+k];if(a)ac.push([k*N+i,Math.max(0,Math.min(10000,Math.round(a*100)))])});
   b.push(ac.length>>8,ac.length&255);let pv=0;
   ac.forEach(([j,a])=>{const d=j-pv,m=10000-a;pv=j;if(d<255)b.push(d);else b.push(255,d>>8,d&255);if(m<128)b.push(m);else b.push(128|m>>8,m&255)});
   const p=st.profile||{};for(const f of["name","rank","id"]){const u=[...TE.encode(String(p[f]||""))].slice(0,60);b.push(u.length,...u)}
@@ -2090,9 +2149,9 @@ function coreBytes(){
 }
 function parseCore(b){let o=0;const r=()=>{if(o>=b.length)throw new Error("short");return b[o++]};
   const N=r();if(N>BASE.length)throw new Error("songs");
-  const plane=()=>{const m={};for(let k=0;k<4;k++){const od=ordOf(k,N);for(let i=0;i<N;i+=4){const v=r();for(let q=0;q<4&&i+q<N;q++){const x=(v>>(q*2))&3;if(x)m[BASE[od[i+q]][0]+"|"+k]=x}}}return m};
+  const plane=()=>{const m={};for(let k=0;k<ND;k++){const od=ordOf(k,N);for(let i=0;i<N;i+=4){const v=r();for(let q=0;q<4&&i+q<N;q++){const x=(v>>(q*2))&3;if(x)m[BASE[od[i+q]][0]+"|"+k]=x}}}return m};
   const rec=plane(),feel=plane(),na=(r()<<8)|r(),acc={};let pv=0;
-  for(let j=0;j<na;j++){let d=r();if(d===255)d=(r()<<8)|r();pv+=d;let m=r();if(m&128)m=((m&127)<<8)|r();const i=pv%N,k=Math.floor(pv/N);if(BASE[i]&&k<4)acc[BASE[i][0]+"|"+k]=(10000-m)/100}
+  for(let j=0;j<na;j++){let d=r();if(d===255)d=(r()<<8)|r();pv+=d;let m=r();if(m&128)m=((m&127)<<8)|r();const i=pv%N,k=Math.floor(pv/N);if(BASE[i]&&k<ND)acc[BASE[i][0]+"|"+k]=(10000-m)/100}
   const profile={};for(const f of["name","rank","id"]){const L=r();profile[f]=TD.decode(new Uint8Array(b.slice(o,o+L)));o+=L}
   const t=((r()<<24)|(r()<<16)|(r()<<8)|r())>>>0;
   return[{rec,feel,acc,profile,extra:[],updated:t*6e4},o];
@@ -2246,7 +2305,7 @@ const FCOL=["#8b8794","#e5364b","#d97a00","#2f9a42"],FORD=[1,2,3,0];
 let fBand="all",fLv="all",fKind="all",fSel="",fUserAll=false;const fMore={};
 $("fDiffs").innerHTML=DIFFS.map(([n,c],i)=>`<button class="diff" style="--c:${c}" data-d="${i}" aria-pressed="false">${n}</button>`).join("");
 $("fBand").innerHTML=`<option value="all">전체 밴드</option>`+Object.entries(BANDS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join("");
-const fSongs=()=>all().filter(s=>(fBand==="all"||s.b===fBand)&&kindOk(s,fKind));
+const fSongs=()=>all().filter(s=>s.L[d]&&(fBand==="all"||s.b===fBand)&&kindOk(s,fKind));
 /* ---- 여러 명 체감 평균 (공유 링크 모아 합치기) ---- */
 let fAvg=null;
 try{$("fMgIn").value=localStorage.getItem(KEY+"-mg")||""}catch(e){}
@@ -2412,7 +2471,7 @@ $("fRoomIn").addEventListener("keydown",e=>{if(e.key==="Enter")rmJoin($("fRoomIn
 function feelCode(map){return "체감:"+btoa(unescape(encodeURIComponent(JSON.stringify(map)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function feelImport(raw){let o;try{o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(3).replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){throw 0}
   if(!o||typeof o!=="object")throw 0;const ok=new Set(all().map(x=>x.n)),add={};let n=0;
-  for(const [k,v] of Object.entries(o)){const i=k.lastIndexOf("|"),nm=k.slice(0,i),di=+k.slice(i+1);if(i>0&&ok.has(nm)&&di>=0&&di<=3&&Number.isInteger(v)&&v>0&&v<=23&&v%10<=3){add[k]=v;n++}}
+  for(const [k,v] of Object.entries(o)){const i=k.lastIndexOf("|"),nm=k.slice(0,i),di=+k.slice(i+1);if(i>0&&ok.has(nm)&&di>=0&&di<ND&&Number.isInteger(v)&&v>0&&v<=23&&v%10<=3){add[k]=v;n++}}
   if(!n)throw 0;hist.push(JSON.stringify(st));st.feel=st.feel||{};st.ftype=st.ftype||{};for(const [k,v] of Object.entries(add)){if(v%10)st.feel[k]=v%10;const t=Math.floor(v/10);if(t)st.ftype[k]=t}save();refreshAll();return n}
 $("fShNote").addEventListener("click",async e=>{if(e.target.closest("#fShOut")&&fSh){const c=feelCode(fSh.map);try{await navigator.clipboard.writeText(c);toast("체감 코드를 복사했어요. 내 기록 → 백업의 불러오기에 붙여넣으세요")}catch(x){prompt("이 코드를 복사해 두세요",c)}return}
   if(e.target.closest("#fRoomNick")){const v=prompt("방에서 보일 이름",rmNick());if(v!==null){try{localStorage.setItem(KEY+"-nick",v.trim().slice(0,12))}catch(x){}shNote();rmPing()}return}
