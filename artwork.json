@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:18:22.526Z",
+ "updated": "2027-01-01T12:37:46.932Z",
  "source": "iTunes Search API (country=jp)",
  "songs": {
   "迷星叫": {
@@ -387,16 +387,22 @@
    "u": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/62/8b/d5628b36-9375-bbd4-483a-ac642b28cdec/198704278358_Cover.jpg/200x200bb.jpg",
    "l": "https://music.apple.com/jp/album/ave-mujica/1783405584?i=1783405594&uo=4"
   },
-  "黒のバースデイ(MyGO!!!!! ver.)": null
+  "黒のバースデイ(MyGO!!!!! ver.)": null,
+  "HAMUTAROU TOTTOKOUTA": null,
+  "Beautiful Fin": null,
+  "Henceforth": {
+   "u": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/21/fb/bc21fbd5-d3c1-5b01-fd57-fefd9ce367a0/823375674740_Cover.jpg/200x200bb.jpg",
+   "l": "https://music.apple.com/jp/album/henceforth-cover/6850487282?i=6850487289&uo=4"
+  }
  },
  "notFound": {
   "ないものねだり": [
-   "ないものねだり / KANA-BOON",
    "ないものねだり / 乃木坂46",
+   "ないものねだり / KANA-BOON",
    "ないものねだり / GO!GO!7188",
    "ないものねだり (Cover ver.) / Rino Watanabe",
    "ないものねだり (Cover) / ノートンビート",
-   "(MyGO!!!!! 전체 목록 142개 확인)"
+   "(MyGO!!!!! 전체 목록 144개 확인)"
   ],
   "青春コンプレックス": [
    "青春コンプレックス / 結束バンド",
@@ -404,7 +410,7 @@
    "青春コンプレックス / GakuChannel",
    "青春コンプレックス / Okea",
    "青春コンプレックス / 雑音のない世界",
-   "(MyGO!!!!! 전체 목록 142개 확인)"
+   "(MyGO!!!!! 전체 목록 144개 확인)"
   ],
   "シャルル": [
    "シャルル (Cover) / CocoTsuki",
@@ -412,15 +418,15 @@
    "シャルル (Cover ver.) / 平間美賀",
    "シャルル / 富士葵",
    "シャルル / 96猫",
-   "(MyGO!!!!! 전체 목록 142개 확인)"
+   "(MyGO!!!!! 전체 목록 144개 확인)"
   ],
   "ホワイトノイズ": [
-   "ホワイトノイズ (Cover) / オルゴール・ポップスメドレー",
    "ホワイトノイズ / Official髭男dism",
    "ホワイトノイズ / ラグジュアリー オルゴール",
    "ホワイトノイズ / Blue Mash",
    "ホワイトノイズ / SIX LOUNGE",
-   "(MyGO!!!!! 전체 목록 142개 확인)"
+   "ホワイトノイズ (Cover) / オルゴール・ポップスメドレー",
+   "(MyGO!!!!! 전체 목록 144개 확인)"
   ],
   "空に歌えば": [
    "空に歌えば / amazarashi",
@@ -428,7 +434,7 @@
    "空に歌えば / Nothingman",
    "空に歌えば / リラクシュ",
    "空に歌えば(TV edit.) / amazarashi",
-   "(MyGO!!!!! 전체 목록 142개 확인)"
+   "(MyGO!!!!! 전체 목록 144개 확인)"
   ],
   "残酷な天使のテーゼ": [
    "残酷な天使のテーゼ (Cover) / Photon Maiden",
@@ -439,25 +445,25 @@
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "ファタール": [
+   "ファタール (Cover) / Party DJ's",
    "ファタール (Cover) / Roselia",
    "ファタール (Cover) / 彷徨 鈴",
-   "ファタール (Cover) / Party DJ's",
-   "ファタール (Cover) / オルゴール・ポップスメドレー",
    "ファタール (Cover Ver.) [Mixed] / minamo",
+   "ファタール - Fatal / GEMN, 中島健人 & キタニタツヤ",
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "怪物": [
    "怪物 (Cover) / Poppin'Party",
    "怪物 (Cover) / Relax Lab",
    "怪物 (Cover) / Abyssmare",
-   "怪物 (Cover) / Party DJ's",
    "怪物 (Cover) / Unvision",
+   "怪物 (Cover) / ムギタロー",
    "(Ave Mujica 전체 목록 98개 확인)"
   ],
   "ちゅ、多様性。": [
    "ちゅ、多様性。 (Cover) / Poppin'Party",
-   "ちゅ、多様性。 (Cover) / Party DJ's",
    "ちゅ、多様性 (Cover) / 松チョコ",
+   "ちゅ、多様性。 (Cover) / Party DJ's",
    "ちゅ、多様性。 (Cover) / J-POP CHANNEL PROJECT",
    "ちゅ、多様性。 / コロムビア・オーケストラ",
    "(夢限大みゅーたいぷ 전체 목록 97개 확인)"
@@ -468,7 +474,7 @@
    "ロウワー (feat. 重音テト) [Cover] / タカオカミズキ",
    "ロウワー (feat. 青❘Sei) [ピャーノー・ボーカル・カバー] / Project Epsilon",
    "ロウワー (feat. 宵崎奏, 朝比奈まふゆ, 東雲絵名, 暁山瑞希 & MEIKO) / 25時、ナイトコードで。",
-   "(millsage 전체 목록 21개 확인)"
+   "(millsage 전체 목록 23개 확인)"
   ],
   "Pretender": [
    "PRETENDER (Cover) / Relax Lab",
@@ -476,20 +482,20 @@
    "Pretender (Cover ver.) / acane",
    "Pretender (Cover) / オルゴール・ポップスメドレー",
    "Pretender (Cover) / Dan098",
-   "(millsage 전체 목록 21개 확인)"
+   "(millsage 전체 목록 23개 확인)"
   ],
   "ハレ晴レユカイ": [
    "ハレ晴レユカイ (Cover) / ストロボサイダー",
-   "ハレ晴レユカイ / Ayasa",
    "ハレ晴レユカイ(カバー) / 下川みくに",
    "ハレ晴レユカイ / 平野 綾, 茅原実里 & 後藤邑子",
+   "ハレ晴レユカイ / Ayasa",
    "ハレ晴レユカイ / アーリャ(CV:上坂すみれ)",
    "(一家Dumb Rock! 전체 목록 25개 확인)"
   ],
   "ずうっといっしょ！": [
    "ずうっといっしょ! (Cover) / 青木葉",
-   "ずうっといっしょ! (Cover) / San Han KikanZ",
    "ずうっといっしょ! (カバー) / しゅーず",
+   "ずうっといっしょ! (Cover) / San Han KikanZ",
    "ずうっといっしょ! / キタニタツヤ",
    "ずうっといっしょ! / 麻婆豆腐",
    "(夢限大みゅーたいぷ 전체 목록 97개 확인)"
@@ -500,7 +506,23 @@
    "春日影 (MyGO!!!!! ver.) / MyGO!!!!!",
    "歩拾道 / MyGO!!!!!",
    "証命讃歌 / MyGO!!!!!",
-   "(MyGO!!!!! 전체 목록 142개 확인)"
+   "(MyGO!!!!! 전체 목록 144개 확인)"
+  ],
+  "HAMUTAROU TOTTOKOUTA": [
+   "これはぼくたちの生存のあらすじ / 夢限大みゅーたいぷ",
+   "TearJerker / 夢限大みゅーたいぷ",
+   "愛は衝動 / 夢限大みゅーたいぷ",
+   "in my words / 夢限大みゅーたいぷ",
+   "Face The Next / 夢限大みゅーたいぷ",
+   "(夢限大みゅーたいぷ 전체 목록 97개 확인)"
+  ],
+  "Beautiful Fin": [
+   "Beautiful / ラナ・デル・レイ",
+   "美しい鰭 (Cover) / millsage",
+   "起死開戦 / millsage",
+   "Odd Dice / millsage",
+   "反照は背理 / millsage",
+   "(millsage 전체 목록 23개 확인)"
   ]
  }
 }
